@@ -216,7 +216,7 @@ final class HotkeyTests: XCTestCase {
         XCTAssertEqual(h.display, "⌃⌥⇧⌘Space")
         XCTAssertEqual(h.storageString, "control+option+shift+command+space")
         XCTAssertEqual(Hotkey.parse(h.storageString), h)
-        XCTAssertEqual(Hotkey.defaultHome.display, "⌃⌥Space")
+        XCTAssertEqual(Hotkey.defaultHome.display, "⌃⌥⌘Space")
         for (code, _) in Hotkey.keys {
             let k = Hotkey(keyCode: code, modifiers: [.control])
             XCTAssertEqual(Hotkey.parse(k.storageString), k, k.storageString)
@@ -250,8 +250,9 @@ final class HotkeyTests: XCTestCase {
     func testSystemShortcutsFromSymbolicHotKeys() {
         let list = SystemShortcut.fromSymbolicHotKeys(Self.systemEntries)
         XCTAssertEqual(list.count, 6)
-        XCTAssertEqual(list[1].hotkey, .defaultHome)
-        XCTAssertEqual(list[1].name, SystemShortcut.knownNames[.defaultHome])
+        let ctrlOptSpace = Hotkey(keyCode: 49, modifiers: [.control, .option])
+        XCTAssertEqual(list[1].hotkey, ctrlOptSpace)
+        XCTAssertEqual(list[1].name, SystemShortcut.knownNames[ctrlOptSpace])
         XCTAssertEqual(list[3].hotkey, Hotkey(keyCode: 126, modifiers: [.control]))
         XCTAssertFalse(list[4].enabled)
         XCTAssertEqual(list[5].name, L("a macOS keyboard shortcut"))
@@ -259,12 +260,13 @@ final class HotkeyTests: XCTestCase {
 
     func testConflicts() {
         let system = SystemShortcut.fromSymbolicHotKeys(Self.systemEntries)
-        // The default collides with "Select the next input source" when that is on: a warning, not a block.
-        let p = HotkeyCheck.problems(.defaultHome, system: system)
+        // ⌃⌥Space collides with "Select the next input source" when that is on: a warning, not a block.
+        let p = HotkeyCheck.problems(Hotkey(keyCode: 49, modifiers: [.control, .option]), system: system)
         XCTAssertEqual(p.count, 1)
         guard case .system = p.first else { return XCTFail("\(p)") }
         XCTAssertFalse(p[0].isBlocking)
         XCTAssertTrue(HotkeyCheck.problems(.defaultHome, system: []).isEmpty)
+        XCTAssertTrue(HotkeyCheck.problems(.defaultHome, system: system).isEmpty)  // the default avoids it
         // Turned-off system shortcuts don't count.
         XCTAssertTrue(HotkeyCheck.problems(Hotkey(keyCode: 4, modifiers: [.control, .option]), system: system).isEmpty)
         XCTAssertEqual(HotkeyCheck.problems(Hotkey(keyCode: 0, modifiers: []), system: []), [.needsModifier])

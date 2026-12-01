@@ -45,8 +45,8 @@ public struct Hotkey: Hashable, Sendable, Codable, CustomStringConvertible {
 
     public init(keyCode: UInt32, modifiers: Modifiers) { self.keyCode = keyCode; self.modifiers = modifiers }
 
-    /// ⌃⌥Space: Hue's default for the Home overlay.
-    public static let defaultHome = Hotkey(keyCode: 49, modifiers: [.control, .option])
+    /// ⌃⌥⌘Space: Hue's default for the Home overlay (⌃⌥Space is taken by macOS input source switching on many Macs).
+    public static let defaultHome = Hotkey(keyCode: 49, modifiers: [.control, .option, .command])
 
     // MARK: Keys
 
@@ -250,7 +250,7 @@ public enum HotkeyCheck {
     /// Alternatives offered when the chosen shortcut conflicts, in order of preference.
     public static let candidates: [Hotkey] = [
         .defaultHome,
-        Hotkey(keyCode: 49, modifiers: [.control, .option, .command]),
+        Hotkey(keyCode: 49, modifiers: [.control, .option]),
         Hotkey(keyCode: 49, modifiers: [.option, .shift]),
         Hotkey(keyCode: 4, modifiers: [.control, .option]),
         Hotkey(keyCode: 4, modifiers: [.control, .option, .command]),
