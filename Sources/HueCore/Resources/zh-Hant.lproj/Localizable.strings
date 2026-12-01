@@ -36,6 +36,10 @@
 	<string>以玻璃相框展示你的照片。</string>
 	<key>Add</key>
 	<string>加入</string>
+	<key>Add App</key>
+	<string>加入 App</string>
+	<key>Add Favorite</key>
+	<string>加入喜好項目</string>
 	<key>Add Widget</key>
 	<string>加入小工具</string>
 	<key>Add a command or an https:// URL.</key>
@@ -46,6 +50,8 @@
 	<string>加入小工具</string>
 	<key>Add and approve sources under “Custom data”.</key>
 	<string>請在「自訂資料」中加入並核准來源。</string>
+	<key>Add at least one app first.</key>
+	<string>請先加入至少一個 App。</string>
 	<key>Add repositories (owner/name) in the widget's settings.</key>
 	<string>請在小工具的設定中加入儲存庫（owner/name）。</string>
 	<key>Add your first widget</key>
@@ -82,10 +88,14 @@
 	<string>「App管理」權限…</string>
 	<key>App Store</key>
 	<string>App Store</string>
+	<key>App names</key>
+	<string>App 名稱</string>
 	<key>Applied</key>
 	<string>已套用</string>
 	<key>Apply</key>
 	<string>套用</string>
+	<key>Apply Home Screen</key>
+	<string>套用主畫面</string>
 	<key>Apply to this app</key>
 	<string>套用到此 App</string>
 	<key>Apply… (password)</key>
@@ -98,8 +108,12 @@
 	<string>已核准</string>
 	<key>Approve…</key>
 	<string>核准…</string>
+	<key>Apps</key>
+	<string>App</string>
 	<key>Apps owned by the system (App Store apps, many installers) are changed through the standard macOS administrator prompt. You type your password into the system dialog; Hue never sees or stores it.</key>
 	<string>系統擁有的 App（App Store App、許多安裝程式安裝的 App）會透過 macOS 標準的管理者提示來更改。密碼是輸入在系統對話框中，Hue 不會看到也不會儲存。</string>
+	<key>Arrange app icons on your desktop like an iPhone home screen</key>
+	<string>像 iPhone 主畫面一樣在桌面上排列 App 圖像</string>
 	<key>Arrangement</key>
 	<string>排列方式</string>
 	<key>Arrangement only applies to “My desktop widgets”. Presets are always centered.</key>
@@ -107,6 +121,8 @@
 	<key>Auto re-apply is off.</key>
 	<string>自動重新套用已關閉。</string>
 	<key>Backdrop</key>
+	<string>背景</string>
+	<key>Background</key>
 	<string>背景</string>
 	<key>Background picture</key>
 	<string>背景圖片</string>
@@ -122,6 +138,12 @@
 	<string>模糊的桌面背景</string>
 	<key>Book: chapter 4</key>
 	<string>讀書：第 4 章</string>
+	<key>Bottom</key>
+	<string>下</string>
+	<key>Bottom left</key>
+	<string>左下</string>
+	<key>Bottom right</key>
+	<string>右下</string>
 	<key>Builds</key>
 	<string>建置</string>
 	<key>By default only the clock, weather, system and photo widgets are shown. Calendar is redacted to a count (“3 events today”, no titles). Coding plan usage, GitHub and custom JSON widgets are hidden until you turn them on.</key>
@@ -142,8 +164,12 @@
 	<string>已取消，沒有更改任何圖像。</string>
 	<key>Caption</key>
 	<string>說明文字</string>
+	<key>Center</key>
+	<string>置中</string>
 	<key>Centered</key>
 	<string>置中</string>
+	<key>Change your desktop picture?</key>
+	<string>要更改桌面圖片嗎？</string>
 	<key>Charging</key>
 	<string>充電中</string>
 	<key>Check again</key>
@@ -190,6 +216,8 @@
 	<string>時鐘</string>
 	<key>Clock + Weather</key>
 	<string>時鐘 + 天氣</string>
+	<key>Clock tile</key>
+	<string>時鐘方塊</string>
 	<key>Clock, Weather + System</key>
 	<string>時鐘、天氣 + 系統</string>
 	<key>Cloudy</key>
@@ -198,6 +226,10 @@
 	<string>程式方案用量（ccbar）</string>
 	<key>Color</key>
 	<string>顏色</string>
+	<key>Colors from your Hue theme</key>
+	<string>來自 Hue 主題的顏色</string>
+	<key>Columns: %lld</key>
+	<string>欄數：%lld</string>
 	<key>Come back to Hue. It checks again automatically.</key>
 	<string>回到 Hue 後會自動再次檢查。</string>
 	<key>Copy the newest version and your current widgets</key>
@@ -208,8 +240,12 @@
 	<string>無法啟動：%@</string>
 	<key>Could not turn on auto re-apply: %@</key>
 	<string>無法開啟自動重新套用：%@</string>
+	<key>Couldn't apply the Home Screen: %@</key>
+	<string>無法套用主畫面：%@</string>
 	<key>Couldn't find “%@”.</key>
 	<string>找不到「%@」。</string>
+	<key>Couldn't save the Home Screen: %@</key>
+	<string>無法儲存主畫面：%@</string>
 	<key>Couldn't save widgets: %@</key>
 	<string>無法儲存小工具：%@</string>
 	<key>Current step</key>
@@ -234,18 +270,24 @@
 	<string>刪除 Hue.saver 與其顯示的檔案。如果目前的螢幕保護程式是 Hue，請在「系統設定」中選擇其他螢幕保護程式。</string>
 	<key>Design review</key>
 	<string>設計審查</string>
+	<key>Desktop</key>
+	<string>桌面</string>
 	<key>Desktop Widgets</key>
 	<string>桌面小工具</string>
 	<key>Desktop widgets and the lock screen, in the style of your Hue theme</key>
 	<string>桌面小工具與鎖定螢幕，採用你的 Hue 主題風格</string>
 	<key>Digital</key>
 	<string>數字</string>
+	<key>Dock</key>
+	<string>Dock</string>
 	<key>Dock restarted.</key>
 	<string>已重新啟動 Dock。</string>
 	<key>Done</key>
 	<string>完成</string>
 	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
 	<string>完成，圖像已更改。隨時可用「全部復原」恢復原始圖像。</string>
+	<key>Drag to reorder</key>
+	<string>拖移以重新排列</string>
 	<key>Drag widgets on the desktop; they snap to the grid. Positions are saved for each display.</key>
 	<string>在桌面上拖移小工具，它們會對齊格線。位置會依每台顯示器分別儲存。</string>
 	<key>Drawn by Hue</key>
@@ -280,8 +322,14 @@
 	<string>錶面</string>
 	<key>Failed %lld: %@</key>
 	<string>%lld 個失敗：%@</string>
+	<key>Favorites</key>
+	<string>喜好項目</string>
+	<key>Fill</key>
+	<string>填滿</string>
 	<key>Filter</key>
 	<string>篩選</string>
+	<key>Finder restarts to hide the desktop files.</key>
+	<string>Finder 會重新啟動以隱藏桌面檔案。</string>
 	<key>Fog</key>
 	<string>霧</string>
 	<key>Follow Hue theme (%@)</key>
@@ -310,6 +358,8 @@
 	<string>GitHub 星星</string>
 	<key>Glass frame</key>
 	<string>玻璃相框</string>
+	<key>Glass panel behind the icons</key>
+	<string>圖像後方的玻璃面板</string>
 	<key>Glass quality %lld/100</key>
 	<string>玻璃品質 %lld/100</string>
 	<key>Glass quality %lld/100: %@</key>
@@ -326,12 +376,20 @@
 	<string>漸層</string>
 	<key>Grid</key>
 	<string>格線</string>
+	<key>Grid and dock row</key>
+	<string>格狀排列與 Dock 列</string>
+	<key>Grid with clock</key>
+	<string>附時鐘的格狀排列</string>
 	<key>H:%lld°  L:%lld°</key>
 	<string>高 %lld°  低 %lld°</string>
 	<key>Hidden while locked</key>
 	<string>鎖定時隱藏</string>
 	<key>Hide</key>
 	<string>隱藏</string>
+	<key>Hide automatically</key>
+	<string>自動隱藏</string>
+	<key>Hide desktop files while the Home Screen is on</key>
+	<string>主畫面開啟時隱藏桌面檔案</string>
 	<key>Hide guide</key>
 	<string>隱藏指南</string>
 	<key>Hide the app details</key>
@@ -340,6 +398,10 @@
 	<string>隱藏這些步驟</string>
 	<key>Highlights</key>
 	<string>亮部</string>
+	<key>Home Screen</key>
+	<string>主畫面</string>
+	<key>Home Screen applied</key>
+	<string>已套用主畫面</string>
 	<key>Hue</key>
 	<string>Hue</string>
 	<key>Hue adds a screen saver with your widgets in Liquid Glass. Set up copies it to your Mac and opens Screen Saver settings, where you choose “Hue” yourself. Hue never changes your screen saver or lock settings.</key>
@@ -352,10 +414,16 @@
 	<string>Hue 無法將「%@」讀取為影像。請使用 PNG、JPEG、HEIC、SVG 或 ICNS。</string>
 	<key>Hue has no record of changing %@.</key>
 	<string>Hue 沒有更改過「%@」的紀錄。</string>
+	<key>Hue keeps running while the Home Screen is on, so the icons stay clickable.</key>
+	<string>主畫面開啟期間 Hue 會保持執行，讓圖像可以點按。</string>
 	<key>Hue looks the city up with Open-Meteo. It never uses your Mac's location.</key>
 	<string>Hue 透過 Open-Meteo 查詢城市，絕不會使用你 Mac 的位置。</string>
 	<key>Hue only writes each app's Finder icon. It never changes the app's code, and **Restore all** puts every icon back.</key>
 	<string>Hue 只會寫入每個 App 在 Finder 中的圖像，絕不會更改 App 的程式碼，而且**全部復原**可將所有圖像恢復原狀。</string>
+	<key>Hue saves your whole Dock setup first, and Restore puts it back exactly. The Dock's own background is drawn by macOS and can't be changed.</key>
+	<string>Hue 會先儲存你的整個 Dock 設定，「復原」會原樣還原。Dock 本身的背景由 macOS 繪製，無法更改。</string>
+	<key>Hue sets a new desktop picture on each display and remembers the current one for Restore.</key>
+	<string>Hue 會為每部顯示器設定新的桌面圖片，並記住目前的圖片以便復原。</string>
 	<key>Hue will re-apply your icons after app updates. Look for the palette in the menu bar.</key>
 	<string>App 更新後，Hue 會重新套用你的圖像。請留意選單列中的調色盤圖像。</string>
 	<key>Hue will run this every %lld s as you, with a time limit of %@ s:</key>
@@ -370,8 +438,12 @@
 	<string>圖像</string>
 	<key>Icon Composer</key>
 	<string>Icon Composer</string>
+	<key>Icon size</key>
+	<string>圖像大小</string>
 	<key>Icon: the picture itself, fitted into the squircle. Glyph: the shape that Clear, Clear Dark, Tinted, Dark and Metal put on their glass plate.</key>
 	<string>圖像：圖片本身，縮放後放入圓角方形中。圖形：透明、深色透明、色調、深色與金屬風格放在玻璃底板上的形狀。</string>
+	<key>Icons</key>
+	<string>圖像</string>
 	<key>If the Dock still shows old icons, use Restart Dock.</key>
 	<string>如果 Dock 仍顯示舊圖像，請使用「重新啟動 Dock」。</string>
 	<key>Image</key>
@@ -394,12 +466,18 @@
 	<string>安裝 Hue 的螢幕保護程式並打開「螢幕保護程式」設定</string>
 	<key>Its settings are deleted. You can add it again from the gallery.</key>
 	<string>其設定已刪除。你可以從圖庫再次加入。</string>
+	<key>Keep as is</key>
+	<string>保持不變</string>
+	<key>Keep this app in the Dock</key>
+	<string>將此 App 保留在 Dock 中</string>
 	<key>Label</key>
 	<string>標籤</string>
 	<key>Large</key>
 	<string>大</string>
 	<key>Layout</key>
 	<string>佈局</string>
+	<key>Left</key>
+	<string>左</string>
 	<key>Left out %lld that may not look good.</key>
 	<string>已排除 %lld 個可能不好看的 App。</string>
 	<key>Light</key>
@@ -426,12 +504,16 @@
 	<string>玻璃效果差</string>
 	<key>Lunch with Aki</key>
 	<string>和 Aki 吃午餐</string>
+	<key>Make this your desktop picture with clickable icons</key>
+	<string>將此設為桌面圖片，圖像可以點按</string>
 	<key>Medium</key>
 	<string>中</string>
 	<key>Memory</key>
 	<string>記憶體</string>
 	<key>Metal</key>
 	<string>金屬</string>
+	<key>Minimal</key>
+	<string>極簡</string>
 	<key>Mono</key>
 	<string>單色</string>
 	<key>More</key>
@@ -466,6 +548,8 @@
 	<string>今天沒有行程</string>
 	<key>No more events</key>
 	<string>沒有其他行程</string>
+	<key>No photo</key>
+	<string>無照片</string>
 	<key>No result from the helper.</key>
 	<string>輔助程式沒有傳回結果。</string>
 	<key>No value at “%@”.</key>
@@ -500,6 +584,8 @@
 	<string>預設為關閉：Hue 會自行繪製所有風格。如果開啟此選項，且你的 Mac 上有 Icon Composer（隨附於 Xcode，或為 Apple 的免費 App），Hue 會請 Apple 自己的工具繪製透明、深色透明、色調與深色風格。Hue 不包含也不會下載任何 Apple 工具。</string>
 	<key>Older styles (Metal)</key>
 	<string>舊版風格（金屬）</string>
+	<key>On</key>
+	<string>已開啟</string>
 	<key>On battery</key>
 	<string>使用電池</string>
 	<key>On power</key>
@@ -516,6 +602,8 @@
 	<string>只允許 https:// URL（%@）。</string>
 	<key>Only needed above 60 requests an hour. Stored in your Keychain; a read-only token without scopes is enough.</key>
 	<string>每小時超過 60 次請求時才需要。會儲存在你的鑰匙圈中；不含任何權限範圍的唯讀權杖就足夠了。</string>
+	<key>Only the picture changes. The apps' own icons stay as they are.</key>
+	<string>只會更改圖片，App 本身的圖像保持不變。</string>
 	<key>Open App Management settings</key>
 	<string>打開「App管理」設定</string>
 	<key>Open App Management settings…</key>
@@ -560,6 +648,8 @@
 	<string>照片</string>
 	<key>Pick a data source in the widget's settings.</key>
 	<string>請在小工具的設定中選擇資料來源。</string>
+	<key>Pick a picture for the background</key>
+	<string>選擇背景圖片</string>
 	<key>Pick a theme</key>
 	<string>選擇主題</string>
 	<key>Pick a theme or check some apps first.</key>
@@ -572,6 +662,8 @@
 	<string>圖片</string>
 	<key>Plate tint</key>
 	<string>底板顏色</string>
+	<key>Position</key>
+	<string>位置</string>
 	<key>Preset: Big clock</key>
 	<string>預設組合：大時鐘</string>
 	<key>Preset: Clock, weather and system</key>
@@ -580,10 +672,14 @@
 	<string>預設組合一律置中。選擇「我的桌面小工具」即可更改。</string>
 	<key>Press Apply to write the icons.</key>
 	<string>按下「套用」即可寫入圖像。</string>
+	<key>Preview</key>
+	<string>預覽</string>
 	<key>Preview %@ for this app</key>
 	<string>為此 App 預覽「%@」</string>
 	<key>Preview %@. Nothing changes until you press Apply.</key>
 	<string>預覽「%@」。按下「套用」之前不會有任何變更。</string>
+	<key>Preview of your Home Screen</key>
+	<string>主畫面預覽</string>
 	<key>Preview on</key>
 	<string>預覽背景</string>
 	<key>Previewing %@.</key>
@@ -594,6 +690,8 @@
 	<string>公開的儲存庫。Hue 最多每 30 分鐘向 GitHub 查詢一次，並快取數量。</string>
 	<key>Put %@ on your desktop</key>
 	<string>將「%@」放到桌面</string>
+	<key>Put an app on the Home Screen</key>
+	<string>將 App 放到主畫面上</string>
 	<key>Put back the original icon of every app Hue changed (%lld)</key>
 	<string>恢復 Hue 更改過的每個 App 的原始圖像（%lld 個）</string>
 	<key>Put back the original icons of the apps you just changed</key>
@@ -602,6 +700,8 @@
 	<string>要恢復原始圖像嗎？</string>
 	<key>Put back this app's original icon</key>
 	<string>恢復此 App 的原始圖像</string>
+	<key>Put back your desktop picture, desktop files and Dock</key>
+	<string>還原桌面圖片、桌面檔案和 Dock</string>
 	<key>Quick start</key>
 	<string>快速開始</string>
 	<key>Rain</key>
@@ -622,6 +722,8 @@
 	<string>要移除 Hue 的螢幕保護程式嗎？</string>
 	<key>Remove Screen Saver</key>
 	<string>移除螢幕保護程式</string>
+	<key>Remove from the Home Screen</key>
+	<string>從主畫面移除</string>
 	<key>Remove image</key>
 	<string>移除影像</string>
 	<key>Remove the selected widget from your desktop</key>
@@ -650,10 +752,18 @@
 	<string>%@ 重置</string>
 	<key>Restart Dock</key>
 	<string>重新啟動 Dock</string>
+	<key>Restore</key>
+	<string>復原</string>
 	<key>Restore all…</key>
 	<string>全部復原…</string>
 	<key>Restore original</key>
 	<string>復原原始圖像</string>
+	<key>Restored your desktop</key>
+	<string>已復原你的桌面</string>
+	<key>Restored, with problems: %@</key>
+	<string>已復原，但有問題：%@</string>
+	<key>Right</key>
+	<string>右</string>
 	<key>Run it once now and show the result</key>
 	<string>立即執行一次並顯示結果</string>
 	<key>Run this command?</key>
@@ -692,6 +802,8 @@
 	<string>在桌面上顯示</string>
 	<key>Show on lock screen saver</key>
 	<string>在鎖定螢幕保護程式上顯示</string>
+	<key>Show only running apps</key>
+	<string>只顯示執行中的 App</string>
 	<key>Show system apps</key>
 	<string>顯示系統 App</string>
 	<key>Show the app details</key>
@@ -702,14 +814,26 @@
 	<string>在鎖定螢幕（螢幕保護程式）上顯示你的小工具</string>
 	<key>Shows a number, gauge, label or bar chart from a command or URL you added.</key>
 	<string>依據你加入的指令或 URL 顯示數字、量表、標籤或長條圖。</string>
+	<key>Side panel</key>
+	<string>側邊面板</string>
 	<key>Size</key>
 	<string>大小</string>
 	<key>Small</key>
 	<string>小</string>
+	<key>Smaller icons</key>
+	<string>較小的圖像</string>
 	<key>Snow</key>
 	<string>雪</string>
+	<key>Space</key>
+	<string>空位</string>
+	<key>Spacing</key>
+	<string>間距</string>
 	<key>Star counts of public repositories (no account needed).</key>
 	<string>公開儲存庫的星星數（無需帳號）。</string>
+	<key>Start from the picture your desktop shows now</key>
+	<string>從桌面目前顯示的圖片開始</string>
+	<key>Start from this arrangement (your apps stay)</key>
+	<string>從此排列開始（保留你的 App）</string>
 	<key>Stopped after %@ s (time limit).</key>
 	<string>已在 %@ 秒後停止（時間限制）。</string>
 	<key>Style</key>
@@ -724,6 +848,10 @@
 	<string>測試</string>
 	<key>The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only.</key>
 	<string>ccbar 選單列 App 記錄的 7 天用量。需要 ccbar；只讀取其本機檔案。</string>
+	<key>The Dock restarts with the new setup.</key>
+	<string>Dock 會以新設定重新啟動。</string>
+	<key>The Home Screen isn't on.</key>
+	<string>主畫面未開啟。</string>
 	<key>The administrator prompt failed.</key>
 	<string>管理者提示失敗。</string>
 	<key>The hue-helper tool is missing from Hue.app. Reinstall Hue.</key>
@@ -760,6 +888,12 @@
 	<string>今天的日期與你接下來的行程（加入時會要求取用行事曆）。</string>
 	<key>Token (optional)</key>
 	<string>權杖（選用）</string>
+	<key>Top</key>
+	<string>上</string>
+	<key>Top left</key>
+	<string>左上</string>
+	<key>Top right</key>
+	<string>右上</string>
 	<key>Turn Hue on in Privacy &amp; Security › App Management</key>
 	<string>在「隱私權與安全性」›「App管理」中開啟 Hue</string>
 	<key>Turn all desktop widgets on or off</key>
@@ -792,10 +926,14 @@
 	<string>安裝 Xcode/Icon Composer 時使用 Apple 的繪製工具（選用）</string>
 	<key>Use as</key>
 	<string>用作</string>
+	<key>Use current wallpaper</key>
+	<string>使用目前的背景圖片</string>
 	<key>Use either a command or a URL, not both.</key>
 	<string>請使用指令或 URL 其中之一，不要同時使用。</string>
 	<key>Use the full path of the program (e.g. /usr/bin/%@).</key>
 	<string>請使用程式的完整路徑（例如 /usr/bin/%@）。</string>
+	<key>Use theme colors</key>
+	<string>使用主題顏色</string>
 	<key>Use your own image</key>
 	<string>使用你自己的影像</string>
 	<key>Using “%@” for %@. Press Apply to write it.</key>
@@ -834,6 +972,8 @@
 	<string>你擁有此 App，但 macOS 的「App管理」保護會阻止更改。請在「系統設定」›「隱私權與安全性」›「App管理」中允許 Hue。</string>
 	<key>You'll be asked to approve it first</key>
 	<string>系統會先要求你核准</string>
+	<key>Your files stay in the Desktop folder; Finder just doesn't show them. Restore shows them again.</key>
+	<string>檔案仍在「桌面」檔案夾中，只是 Finder 不顯示它們。「復原」會重新顯示。</string>
 	<key>Your limit has reset</key>
 	<string>你的限額已重置</string>
 	<key>Your sources</key>
@@ -886,6 +1026,8 @@
 	<string>此 App</string>
 	<key>weather.clear</key>
 	<string>晴朗</string>
+	<key>“%@” failed (exit %lld).</key>
+	<string>「%@」失敗（結束代碼 %lld）。</string>
 	<key>“%@” is not a list of numbers.</key>
 	<string>「%@」不是數字列表。</string>
 	<key>“%@” is not a number.</key>

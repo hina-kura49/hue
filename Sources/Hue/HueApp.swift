@@ -5,6 +5,7 @@ import HueWidgets
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor static let widgets = DesktopWidgetManager()
+    @MainActor static let homeScreen = HomeScreenManager()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Needed when launched as a bare executable (swift run) rather than from an .app bundle.
@@ -14,6 +15,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if env["HUE_DARK"] != nil { NSApp.appearance = NSAppearance(named: .darkAqua) }
         if env["HUE_WIDGET_DEMO"] != nil { MainActor.assumeIsolated { Self.widgets.demoMode = true } }
         if env["HUE_NO_WIDGETS"] == nil { MainActor.assumeIsolated { Self.widgets.refreshWindows() } }
+        // The Home Screen's clickable icons live in Hue's process: reopen them when Hue starts.
+        MainActor.assumeIsolated { Self.homeScreen.refreshLinks() }
         if let dir = env["HUE_SNAPSHOT"] {
             DispatchQueue.main.asyncAfter(deadline: .now() + 6) { Snapshot.window(to: dir) }
         }
@@ -43,12 +46,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             Task { @MainActor in await WidgetScene.render(to: out); NSApp.terminate(nil) }
         }
     }
-    /// Keep running while desktop widgets are showing.
+    /// Keep running while desktop widgets or the Home Screen's icons are showing.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
-        MainActor.assumeIsolated { !Self.widgets.hasVisibleWidgets }
+        MainActor.assumeIsolated { !Self.widgets.hasVisibleWidgets && !Self.homeScreen.isActive }
     }
     func applicationWillTerminate(_ notification: Notification) {
-        MainActor.assumeIsolated { Self.widgets.closeAll() }
+        MainActor.assumeIsolated { Self.widgets.closeAll(); Self.homeScreen.closeLinks() }
     }
 }
 
@@ -107,6 +110,11 @@ struct HueApp: App {
             WidgetsView().environmentObject(AppDelegate.widgets)
         }
         .defaultSize(width: 860, height: 620)
+
+        Window(L("Home Screen"), id: "home") {
+            HomeScreenView().environmentObject(AppDelegate.homeScreen)
+        }
+        .defaultSize(width: 1060, height: 760)
 
         Settings {
             SettingsView().environmentObject(model)

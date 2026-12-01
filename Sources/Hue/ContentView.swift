@@ -54,6 +54,8 @@ struct ContentView: View {
                 .help("Choose which apps are listed")
                 Button { openWindow(id: "widgets") } label: { Label("Widgets", systemImage: "square.grid.2x2") }
                     .help("Desktop widgets and the lock screen, in the style of your Hue theme")
+                Button { openWindow(id: "home") } label: { Label(L("Home Screen"), systemImage: "apps.iphone") }
+                    .help(L("Arrange app icons on your desktop like an iPhone home screen"))
                 Menu {
                     Button("Re-apply all") { model.reapplyAll() }
                         .help("Write your saved icons again, for example after app updates")
@@ -83,6 +85,7 @@ struct ContentView: View {
         .onAppear {
             if model.apps.isEmpty { model.reload() }
             if ProcessInfo.processInfo.environment["HUE_DEMO_WIDGETS_WINDOW"] != nil { openWindow(id: "widgets") }
+            if ProcessInfo.processInfo.environment["HUE_DEMO_HOME_WINDOW"] != nil { openWindow(id: "home") }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             model.didBecomeActive()
