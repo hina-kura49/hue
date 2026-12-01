@@ -41,6 +41,12 @@ struct ContentView: View {
                 Menu {
                     Toggle("Only apps Hue can change", isOn: $model.onlyChangeable)
                     Toggle("Show system apps", isOn: $model.showSystem)
+                    Section("What the badges mean") {
+                        Text("Needs password: macOS asks for your Mac password when you apply")
+                        Text("Needs permission: allow Hue in System Settings › App Management")
+                        Text("System: macOS doesn't let any app change its icon")
+                        Button("Open App Management settings…") { model.openAppManagementSettings() }
+                    }
                 } label: {
                     Label("Filter", systemImage: model.onlyChangeable || model.showSystem
                           ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
@@ -260,11 +266,19 @@ struct AppCard: View {
         HStack(spacing: 4) {
             switch app.access {
             case .writable: EmptyView()
-            case .system: Badge(text: "System", symbol: "gearshape", color: .gray)
-            case .locked: Badge(text: "Admin", symbol: "lock.fill", color: .orange)
-                .help("Owned by the system. macOS asks for an administrator password when you apply.")
-            case .protected: Badge(text: "App Management", symbol: "hand.raised.fill", color: .purple)
-                .help("Allow Hue in System Settings › Privacy & Security › App Management.")
+            case .system: InfoBadge(text: "System", symbol: "gearshape", color: .gray, explanation: AccessBadgeText.system)
+            case .locked:
+                InfoBadge(text: "Needs password", symbol: "lock.fill", color: .orange, explanation: AccessBadgeText.password)
+            case .protected:
+                if model.appManagement != .allowed {
+                    Button { model.openAppManagementSettings() } label: {
+                        Badge(text: "Needs permission", symbol: "hand.raised.fill", color: .purple)
+                    }
+                    .buttonStyle(.plain)
+                    .modifier(PointingHandCursor(active: true))
+                    .help(AccessBadgeText.permission + " Click to open the settings.")
+                    .accessibilityHint("Opens System Settings › Privacy & Security › App Management")
+                }
             }
             if app.isAppStore { Badge(text: "App Store", symbol: "bag", color: .blue) }
             if model.lowQualityWarning(app.path) != nil {
@@ -282,6 +296,31 @@ struct AppCard: View {
             if let img { Image(nsImage: img).resizable().interpolation(.high) } else { Color.clear }
         }
         .frame(width: 72, height: 72)
+    }
+}
+
+/// What the access badges on app tiles mean (tooltips, popovers and the legend in the Filter menu).
+enum AccessBadgeText {
+    static let password = "Owned by the system. macOS will ask for your Mac password when you apply (Hue never sees it)."
+    static let permission = "macOS protects this app. Allow Hue once in System Settings › Privacy & Security › App Management."
+    static let system = "A macOS system app. macOS doesn't let any app change its icon."
+}
+
+/// A badge you can hover for a tooltip or click for the same explanation in a popover.
+struct InfoBadge: View {
+    let text: String, symbol: String, color: Color, explanation: String
+    @State private var showing = false
+    var body: some View {
+        Button { showing = true } label: { Badge(text: text, symbol: symbol, color: color) }
+            .buttonStyle(.plain)
+            .modifier(PointingHandCursor(active: true))
+            .help(explanation)
+            .accessibilityHint(explanation)
+            .popover(isPresented: $showing, arrowEdge: .bottom) {
+                Label(explanation, systemImage: symbol)
+                    .font(.callout).fixedSize(horizontal: false, vertical: true)
+                    .frame(width: 260, alignment: .leading).padding(12)
+            }
     }
 }
 
@@ -422,6 +461,10 @@ struct InspectorView: View {
                 .glassSurface(cornerRadius: 22)
                 .padding(10)
             }
+            // Keep the ScrollView from touching the top safe-area edge under the toolbar. When it does, the
+            // inspector's content is drawn one toolbar height (~52pt) lower than where clicks and hover land,
+            // so every control in the sidebar seemed to react to the pointer above it.
+            .padding(.top, 1)
             .background(HueWindowBackground(themeID: model.activeThemeID))
         } else {
             ContentUnavailableView("No app selected", systemImage: "cursorarrow.click.2",
