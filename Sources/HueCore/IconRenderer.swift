@@ -38,10 +38,18 @@ public enum IconRenderer {
         if let custom = settings.custom, let image = CustomImageStore.shared.image(named: custom.file) {
             source = CustomImageComposer.compose(image, custom: custom, size: max(size, 512))
         }
-        if effectiveEngine(for: settings.style) == .apple, let apple = IconComposer.render(source, settings: settings, size: size) {
+        // Apple's renderer knows nothing about tuning, materials or mosaics: those are always drawn by Hue.
+        let hueOnly = settings.tuning != nil || (settings.material ?? .frosted) != .frosted || settings.mosaic != nil
+        if !hueOnly, effectiveEngine(for: settings.style) == .apple, let apple = IconComposer.render(source, settings: settings, size: size) {
             return apple
         }
         var bmp = Bitmap(cgImage: source, width: size, height: size)
+        if let m = settings.mosaic, let photo = CustomImageStore.shared.image(named: m.file),
+           let slice = Mosaic.slice(photo, index: m.index, count: m.count) {
+            return liquid(source: bmp, mode: .clearLight, color: .white, tuning: settings.tuning, plateImage: slice)
+        }
+        let material = GlassMaterial.supports(settings.style) ? (settings.material ?? .frosted) : .frosted
+        let photo = material == .photo ? settings.materialPhoto.flatMap { CustomImageStore.shared.image(named: $0) } : nil
         switch settings.style {
         case .original:
             break
@@ -53,15 +61,15 @@ public enum IconRenderer {
         case .duotone:
             gradientMap(&bmp, stops: [(0, settings.primary), (1, settings.secondary)])
         case .glass:
-            bmp = metal(source: bmp, tint: settings.primary)
+            bmp = metal(source: bmp, tint: settings.primary, tuning: settings.tuning)
         case .clear:
-            bmp = liquid(source: bmp, mode: .clearLight, color: settings.primary)
+            bmp = liquid(source: bmp, mode: .clearLight, color: settings.primary, tuning: settings.tuning, material: material, photo: photo)
         case .clearDark:
-            bmp = liquid(source: bmp, mode: .clearDark, color: settings.primary)
+            bmp = liquid(source: bmp, mode: .clearDark, color: settings.primary, tuning: settings.tuning, material: material, photo: photo)
         case .tinted:
-            bmp = liquid(source: bmp, mode: .tinted, color: settings.primary)
+            bmp = liquid(source: bmp, mode: .tinted, color: settings.primary, tuning: settings.tuning, material: material, photo: photo)
         case .dark:
-            bmp = liquid(source: bmp, mode: .dark, color: settings.primary)
+            bmp = liquid(source: bmp, mode: .dark, color: settings.primary, tuning: settings.tuning)
         }
         return bmp
     }
@@ -147,8 +155,8 @@ public enum IconRenderer {
     // MARK: Glass
 
     /// The separated glyph and the method used (for debugging and docs).
-    public static func glyphPreview(_ source: CGImage, size: Int = 1024) -> (CGImage, String) {
-        let (g, kind) = extractGlyph(Bitmap(cgImage: source, width: size, height: size))
+    public static func glyphPreview(_ source: CGImage, size: Int = 1024, tuning: GlyphTuning? = nil) -> (CGImage, String) {
+        let (g, kind) = extractGlyph(Bitmap(cgImage: source, width: size, height: size), tuning: tuning)
         return (g.makeCGImage(), "\(kind)")
     }
 
@@ -161,23 +169,126 @@ public enum IconRenderer {
 
     /// How the glyph was obtained: color separation from a flat background, Vision foreground
     /// segmentation, the icon's own alpha shape, or none (the whole icon is inset as the "glyph").
-    enum GlyphKind { case extracted, segmented, shaped, inset }
+    /// `.tuned`: separated with a recipe's or the user's tuning.
+    enum GlyphKind { case extracted, segmented, shaped, inset, tuned }
 
     /// Vision segmentation is used when the background is too busy for color separation.
     /// Tests turn it off to stay independent of the machine's Vision models.
     nonisolated(unsafe) public static var useVision = true
 
     /// Separates the foreground glyph from a full-bleed icon background.
-    static func extractGlyph(_ src: Bitmap, vision: Bool = useVision) -> (Bitmap, GlyphKind) {
-        let (glyph, kind) = colorSeparatedGlyph(src)
-        guard kind == .inset, vision, let v = visionGlyph(src) else { return (glyph, kind) }
-        return (v, .segmented)
+    static func extractGlyph(_ src: Bitmap, vision: Bool = useVision, tuning: GlyphTuning? = nil) -> (Bitmap, GlyphKind) {
+        guard let t = tuning, !t.isDefault else {
+            let (glyph, kind) = colorSeparatedGlyph(src)
+            guard kind == .inset, vision, let v = visionGlyph(src) else { return (glyph, kind) }
+            return (v, .segmented)
+        }
+        var glyph: Bitmap, kind: GlyphKind
+        switch t.effectiveSource {
+        case .auto:
+            (glyph, kind) = colorSeparatedGlyph(src, solid: Float(t.effectiveThreshold), insetFraction: t.effectiveInset)
+            if kind == .inset, vision, let v = visionGlyph(src) { (glyph, kind) = (v, .segmented) }
+            if kind == .extracted { kind = .tuned }
+            if t.isInverted && kind != .inset { glyph = invertedGlyph(src, glyph: glyph, insetFraction: t.effectiveInset) }
+        case .color:
+            glyph = colorGlyph(src, color: RGBA(hex: t.color ?? "#ffffff"), tolerance: t.effectiveTolerance,
+                               invert: t.isInverted, insetFraction: t.effectiveInset)
+            kind = .tuned
+        case .luminance:
+            glyph = luminanceGlyph(src, invert: t.invert, insetFraction: t.inset != nil ? t.effectiveInset : nil)
+            kind = .tuned
+        case .alpha:
+            glyph = src; kind = .shaped
+        }
+        if let r = t.region {
+            maskRegion(&glyph, r)
+            if kind != .inset { glyph = recentered(glyph) }
+        }
+        if kind == .tuned && coverage(glyph) < 0.002 { return (src, .inset) }  // The tuning found nothing.
+        return (glyph, kind)
+    }
+
+    /// The body inside the inset, minus the separated glyph: for icons whose "glyph" is the background shape.
+    static func invertedGlyph(_ src: Bitmap, glyph: Bitmap, insetFraction: Double) -> Bitmap {
+        let s = src.width
+        let room = insideMask(size: s, insetFraction: insetFraction)
+        var out = Bitmap(width: s, height: s)
+        for i in stride(from: 0, to: src.pixels.count, by: 4) where room.pixels[i + 3] > 0 && src.pixels[i + 3] > 0 {
+            let m = Double(room.pixels[i + 3]) / 255 * (1 - Double(glyph.pixels[i + 3]) / 255)
+            for c in 0..<4 { out.pixels[i + c] = UInt8((Double(src.pixels[i + c]) * m).rounded()) }
+        }
+        return out
+    }
+
+    /// Pixels close to `color` (soft edges), or everything else with `invert`.
+    static func colorGlyph(_ src: Bitmap, color: RGBA, tolerance: Double, invert: Bool, insetFraction: Double) -> Bitmap {
+        let s = src.width
+        let room = insideMask(size: s, insetFraction: insetFraction)
+        var out = Bitmap(width: s, height: s)
+        let lo = tolerance * 0.6, hi = tolerance * 1.4
+        for y in 0..<s { for x in 0..<s {
+            let i = (y * s + x) * 4
+            guard room.pixels[i + 3] > 0, src.pixels[i + 3] > 0 else { continue }
+            let c = src.color(x: x, y: y)
+            let d = max(abs(c.r - color.r), abs(c.g - color.g), abs(c.b - color.b))
+            let u = min(max((d - lo) / (hi - lo), 0), 1)
+            var m = 1 - u * u * (3 - 2 * u)
+            if invert { m = 1 - m }
+            m *= Double(room.pixels[i + 3]) / 255
+            guard m > 0.004 else { continue }
+            for ch in 0..<4 { out.pixels[i + ch] = UInt8((Double(src.pixels[i + ch]) * m).rounded()) }
+        }}
+        return out
+    }
+
+    /// Clears everything outside `region` (unit coordinates, top-left origin).
+    static func maskRegion(_ bmp: inout Bitmap, _ r: GlyphTuning.Region) {
+        let w = bmp.width, h = bmp.height
+        let x0 = Int((r.x * Double(w)).rounded()), y0 = Int((r.y * Double(h)).rounded())
+        let x1 = Int(((r.x + r.width) * Double(w)).rounded()), y1 = Int(((r.y + r.height) * Double(h)).rounded())
+        for y in 0..<h { for x in 0..<w where x < x0 || x >= x1 || y < y0 || y >= y1 {
+            let i = (y * w + x) * 4
+            bmp.pixels[i] = 0; bmp.pixels[i + 1] = 0; bmp.pixels[i + 2] = 0; bmp.pixels[i + 3] = 0
+        }}
+    }
+
+    /// Moves and scales a glyph so its bounding box sits centered in the middle 56% of the canvas (for regions
+    /// that pick a mark from a corner of the icon).
+    static func recentered(_ glyph: Bitmap) -> Bitmap {
+        let w = glyph.width, h = glyph.height
+        var minX = w, minY = h, maxX = -1, maxY = -1
+        for y in 0..<h { for x in 0..<w where glyph.pixels[(y * w + x) * 4 + 3] > 8 {
+            minX = min(minX, x); maxX = max(maxX, x); minY = min(minY, y); maxY = max(maxY, y)
+        }}
+        guard maxX > minX, maxY > minY else { return glyph }
+        let bw = CGFloat(maxX - minX + 1), bh = CGFloat(maxY - minY + 1)
+        let box = CGFloat(w) * 0.56
+        let k = min(box / bw, box / bh)
+        guard let part = glyph.makeCGImage().cropping(to: CGRect(x: minX, y: minY, width: Int(bw), height: Int(bh))) else { return glyph }
+        var out = Bitmap(width: w, height: h)
+        out.withContext { ctx in
+            ctx.interpolationQuality = .high
+            ctx.draw(part, in: CGRect(x: (CGFloat(w) - bw * k) / 2, y: (CGFloat(h) - bh * k) / 2, width: bw * k, height: bh * k))
+        }
+        return out
+    }
+
+    /// Coverage of the icon body inset by `insetFraction` of its side.
+    static func insideMask(size s: Int, insetFraction: Double) -> Bitmap {
+        let body = bodyRect(size: s)
+        let d = body.width * insetFraction
+        var inside = Bitmap(width: s, height: s)
+        inside.withContext { ctx in
+            ctx.addPath(squirclePath(in: body.insetBy(dx: d, dy: d)))
+            ctx.setFillColor(RGBA.white.cgColor); ctx.fillPath()
+        }
+        return inside
     }
 
     /// Color separation: models the background as a bilinear gradient sampled near the body's corners and
     /// keeps pixels that differ from it. Edge pixels are decontaminated (background color removed) so glyphs
     /// have clean anti-aliased edges instead of a halo of the old background.
-    static func colorSeparatedGlyph(_ src: Bitmap) -> (Bitmap, GlyphKind) {
+    static func colorSeparatedGlyph(_ src: Bitmap, solid: Float = 0.28, insetFraction: Double = GlyphTuning.defaultInset) -> (Bitmap, GlyphKind) {
         let s = src.width
         let k = Double(s) / 1024
         func avg(_ px: Double, _ py: Double) -> RGBA {
@@ -221,7 +332,7 @@ public enum IconRenderer {
         // Pass 2: solid glyph pixels are kept as is. Edge pixels are matted against the most glyph-like
         // neighbor: alpha is the projection of (pixel - bg) onto (neighbor - bg), and the color is the
         // neighbor's, so anti-aliased edges carry no halo of the old background.
-        let solid: Float = 0.28, faint: Float = 0.03
+        let faint: Float = 0.03
         let r = max(2, Int((4 * k).rounded()))
         // Local maximum of the distance (separable dilation), with the position of the maximum.
         var rowMax = [Float](repeating: 0, count: s * s), rowArg = [Int32](repeating: 0, count: s * s)
@@ -234,11 +345,7 @@ public enum IconRenderer {
         }
         // The body's own rim (edge highlights, anti-aliasing against transparency) is not glyph: only look
         // inside a slightly inset squircle.
-        var inside = Bitmap(width: s, height: s)
-        inside.withContext { ctx in
-            ctx.addPath(squirclePath(in: bodyRect(size: s).insetBy(dx: 18 * k, dy: 18 * k)))
-            ctx.setFillColor(RGBA.white.cgColor); ctx.fillPath()
-        }
+        let inside = insideMask(size: s, insetFraction: insetFraction)
         var out = Bitmap(width: s, height: s)
         for y in 0..<s {
             for x in 0..<s {
@@ -390,18 +497,20 @@ public enum IconRenderer {
     /// iOS 26 / Tahoe-style icon modes, drawn as a real translucent icon: the plate keeps a low alpha so the
     /// background behind the icon shows through, the glyph is opaque, and a thin rim catches the light at the
     /// top left. `.dark` keeps the glyph's original colors; the others recolor it.
-    static func liquid(source src: Bitmap, mode: LiquidMode, color: RGBA) -> Bitmap {
+    static func liquid(source src: Bitmap, mode: LiquidMode, color: RGBA, tuning: GlyphTuning? = nil,
+                       material: GlassMaterial = .frosted, photo: CGImage? = nil, plateImage: CGImage? = nil) -> Bitmap {
         let s = src.width
         let k = CGFloat(s) / 1024
         let full = CGRect(x: 0, y: 0, width: s, height: s)
         let body = bodyRect(size: s)
         let plate = squirclePath(in: body)
         let style = look(mode, color: color)
+        let dark = mode == .clearDark || mode == .dark
 
-        var (glyph, kind) = extractGlyph(src)
+        var (glyph, kind) = extractGlyph(src, tuning: tuning)
         var scale: CGFloat = 0.94
         switch (kind, mode) {
-        case (.inset, .dark):
+        case (.inset, .dark) where plateImage == nil:
             scale = 0.66  // Busy icon in Dark: float the whole original on the dark plate.
         case (.inset, _):
             glyph = luminanceGlyph(src); scale = 0.84  // Keep only the icon's brightest structure.
@@ -410,13 +519,36 @@ public enum IconRenderer {
         default:
             break
         }
-        switch mode {
-        case .clearLight: glyph = frostGlyph(glyph, color: .white, opacity: 0.95)
-        case .clearDark: glyph = frostGlyph(glyph, color: color.withAlpha(1).mixed(with: .white, 0.55), opacity: 0.92)
-        case .tinted: glyph = frostGlyph(glyph, color: color.withAlpha(1), opacity: 0.96)
-        case .dark: liftDarkGrays(&glyph)
+        scale *= CGFloat(1 - (tuning?.effectivePadding ?? 0))
+        if plateImage != nil {
+            glyph = frostGlyph(glyph, color: .white, opacity: 0.97)  // Mosaic: a white glass glyph over the photo.
+        } else {
+            switch mode {
+            case .clearLight: glyph = frostGlyph(glyph, color: .white, opacity: 0.95)
+            case .clearDark: glyph = frostGlyph(glyph, color: color.withAlpha(1).mixed(with: .white, 0.55), opacity: 0.92)
+            case .tinted: glyph = frostGlyph(glyph, color: color.withAlpha(1), opacity: 0.96)
+            case .dark: liftDarkGrays(&glyph)
+            }
         }
         let glyphImage = glyph.makeCGImage()
+        let floatsOriginal = kind == .inset && mode == .dark && plateImage == nil
+
+        // The glyph on its own layer, so materials can bend it (Fluted) or split its colors (Prism).
+        let gw = CGFloat(s) * scale
+        let grect = CGRect(x: (CGFloat(s) - gw) / 2, y: (CGFloat(s) - gw) / 2 + 4 * k, width: gw, height: gw)
+        var layer = Bitmap(width: s, height: s)
+        layer.withContext { ctx in
+            ctx.interpolationQuality = .high
+            ctx.addPath(squirclePath(in: body.insetBy(dx: 12 * k, dy: 12 * k))); ctx.clip()
+            if floatsOriginal {
+                ctx.addPath(squirclePath(in: CGRect(x: grect.minX + gw * 100 / 1024, y: grect.minY + gw * 100 / 1024,
+                                                    width: gw * 824 / 1024, height: gw * 824 / 1024)))
+                ctx.clip()
+            }
+            ctx.draw(glyphImage, in: grect)
+        }
+        if material == .fluted { GlassMaterials.refract(&layer, body: body) }
+        let layerImage = layer.makeCGImage()
 
         var out = Bitmap(width: s, height: s)
         out.withContext { ctx in
@@ -433,36 +565,42 @@ public enum IconRenderer {
             ctx.addPath(plate); ctx.setFillColor(RGBA.black.cgColor); ctx.fillPath()
             ctx.restoreGState()
 
-            // 2. Plate: a low-alpha vertical gradient.
+            // 2. Plate: a low-alpha vertical gradient (over a photo slice for mosaics, or a blurred photo for
+            // Photo glass), then the material's own texture.
             ctx.saveGState()
             ctx.addPath(plate); ctx.clip()
+            if let plateImage {
+                GlassMaterials.drawAspectFill(plateImage, in: body, ctx: ctx)
+            } else if material == .photo, let photo {
+                GlassMaterials.drawPhotoGlass(photo, body: body, ctx: ctx, k: k, dark: dark)
+            }
             ctx.drawLinearGradient(gradient([(0, style.plateTop), (1, style.plateBottom)]),
                                    start: CGPoint(x: 0, y: body.maxY), end: CGPoint(x: 0, y: body.minY), options: [])
+            if material == .fluted { GlassMaterials.drawRibs(body: body, ctx: ctx, dark: dark, overGlyph: false) }
             // Inner glow hugging the edge: the thickness of the glass.
             ctx.setShadow(offset: CGSize(width: 0, height: -3 * k), blur: 22 * k, color: style.rim.withAlpha(style.innerGlow).cgColor)
             ctx.addPath(inverse); ctx.setFillColor(style.rim.withAlpha(1).cgColor); ctx.fillPath(using: .evenOdd)
             ctx.restoreGState()
 
-            // 3. Glyph with a very soft shadow beneath.
+            // 3. Glyph with a very soft shadow beneath (Prism: faint red and blue fringes first).
             ctx.saveGState()
-            ctx.addPath(squirclePath(in: body.insetBy(dx: 12 * k, dy: 12 * k))); ctx.clip()
-            let gw = CGFloat(s) * scale
-            let grect = CGRect(x: (CGFloat(s) - gw) / 2, y: (CGFloat(s) - gw) / 2 + 4 * k, width: gw, height: gw)
+            if material == .prism { GlassMaterials.drawDispersion(layer, ctx: ctx, k: k, full: full) }
             // Two shadows: a tight one that outlines the glyph on light backgrounds, and a soft one for depth.
             ctx.setShadow(offset: CGSize(width: 0, height: -2 * k), blur: 5 * k, color: RGBA(0, 0, 0, style.glyphShadow * 0.6).cgColor)
             ctx.beginTransparencyLayer(auxiliaryInfo: nil)
             ctx.setShadow(offset: CGSize(width: 0, height: -8 * k), blur: 22 * k, color: RGBA(0, 0, 0, style.glyphShadow).cgColor)
-            if kind == .inset && mode == .dark {
-                ctx.beginTransparencyLayer(auxiliaryInfo: nil)
-                ctx.addPath(squirclePath(in: CGRect(x: grect.minX + gw * 100 / 1024, y: grect.minY + gw * 100 / 1024,
-                                                    width: gw * 824 / 1024, height: gw * 824 / 1024)))
-                ctx.clip()
-                ctx.draw(glyphImage, in: grect)
-                ctx.endTransparencyLayer()
-            } else {
-                ctx.draw(glyphImage, in: grect)
-            }
+            ctx.draw(layerImage, in: full)
             ctx.endTransparencyLayer()
+            ctx.restoreGState()
+
+            // 3b. Surface details that sit on top of the glyph.
+            ctx.saveGState()
+            ctx.addPath(plate); ctx.clip()
+            switch material {
+            case .fluted: GlassMaterials.drawRibs(body: body, ctx: ctx, dark: dark, overGlyph: true)
+            case .dew: GlassMaterials.drawDew(body: body, ctx: ctx, k: k, dark: dark)
+            default: break
+            }
             ctx.restoreGState()
 
             // 4. Rim: a thin bright edge, strongest at the top left and fading toward the bottom right, where
@@ -476,6 +614,7 @@ public enum IconRenderer {
                                    start: CGPoint(x: body.minX + body.width * 0.1, y: body.maxY - body.height * 0.1),
                                    end: CGPoint(x: body.maxX - body.width * 0.1, y: body.minY + body.height * 0.1), options: [])
             ctx.restoreGState()
+            if material == .prism { GlassMaterials.drawPrismRim(plate: plate, body: body, ctx: ctx, k: k) }
             // A hairline just outside the rim keeps the plate's outline visible on white backgrounds.
             ctx.addPath(plate); ctx.setLineWidth(1.5 * k)
             ctx.setStrokeColor(RGBA(0, 0, 0, mode == .dark ? 0.30 : 0.10).cgColor); ctx.strokePath()
@@ -531,14 +670,9 @@ public enum IconRenderer {
     /// For icons whose background is too busy to separate (e.g. Ghostty's window art): keeps the icon's
     /// brightest structure as the glyph, with alpha ramping up from the median brightness. Icons that are
     /// mostly light are inverted, so their dark marks become the glyph.
-    static func luminanceGlyph(_ src: Bitmap) -> Bitmap {
+    static func luminanceGlyph(_ src: Bitmap, invert forced: Bool? = nil, insetFraction: Double? = nil) -> Bitmap {
         let s = src.width
-        let k = Double(s) / 1024
-        var inside = Bitmap(width: s, height: s)
-        inside.withContext { ctx in
-            ctx.addPath(squirclePath(in: bodyRect(size: s).insetBy(dx: 26 * k, dy: 26 * k)))
-            ctx.setFillColor(RGBA.white.cgColor); ctx.fillPath()
-        }
+        let inside = insideMask(size: s, insetFraction: insetFraction ?? 26.0 / 824)
         func luma(_ i: Int) -> Double {
             let a = Double(src.pixels[i + 3])
             guard a > 0 else { return 0 }
@@ -551,7 +685,7 @@ public enum IconRenderer {
         guard samples.count > 100 else { return src }
         samples.sort()
         let p = { (q: Double) in samples[min(samples.count - 1, Int(Double(samples.count) * q))] }
-        let invert = p(0.5) > 0.55
+        let invert = forced ?? (p(0.5) > 0.55)
         let lo = invert ? 1 - p(0.5) : p(0.5) + 0.04
         let hi = max(lo + 0.08, invert ? 1 - p(0.04) : p(0.96))
         var out = Bitmap(width: s, height: s)
@@ -567,13 +701,13 @@ public enum IconRenderer {
 
     /// "Metal" (1.0's Glass): a frosted, mostly opaque plate tinted by the icon's own colors, a lifted glyph in
     /// its original colors, a specular top edge and a bright rim. It reads as polished metal rather than glass.
-    static func metal(source src: Bitmap, tint: RGBA) -> Bitmap {
+    static func metal(source src: Bitmap, tint: RGBA, tuning: GlyphTuning? = nil) -> Bitmap {
         let s = src.width
         let k = CGFloat(s) / 1024
         let full = CGRect(x: 0, y: 0, width: s, height: s)
         let body = bodyRect(size: s)
         let plate = squirclePath(in: body)
-        let (glyph, kind) = extractGlyph(src)
+        let (glyph, kind) = extractGlyph(src, tuning: tuning)
         let glyphImage = glyph.makeCGImage()
         let frost = frosted(src, radius: 70 * k)
 
@@ -615,7 +749,7 @@ public enum IconRenderer {
             // 3. Glyph, slightly lifted with a soft shadow beneath.
             ctx.saveGState()
             ctx.addPath(squirclePath(in: body.insetBy(dx: 16 * k, dy: 16 * k))); ctx.clip()
-            let scale: CGFloat = kind == .inset ? 0.66 : 0.94
+            let scale: CGFloat = (kind == .inset ? 0.66 : 0.94) * CGFloat(1 - (tuning?.effectivePadding ?? 0))
             let gw = CGFloat(s) * scale
             let grect = CGRect(x: (CGFloat(s) - gw) / 2, y: (CGFloat(s) - gw) / 2 + 8 * k, width: gw, height: gw)
             ctx.setShadow(offset: CGSize(width: 0, height: -14 * k), blur: 24 * k,

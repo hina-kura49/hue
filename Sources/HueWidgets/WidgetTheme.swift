@@ -34,7 +34,11 @@ public struct WidgetTheme: Hashable, Sendable {
     ]
 
     public static func named(_ id: String?) -> WidgetTheme {
-        switch id {
+        if let id, let (pid, _) = PhotoTheme.parseThemeID(id), let photo = PhotoThemeStore.shared.theme(id: pid) {
+            return fromPhoto(photo)
+        }
+        if let id, id.hasPrefix("glass-") { return named("clear") }
+        return switch id {
         case "clear-dark":
             WidgetTheme(id: "clear-dark", name: L("Clear Dark"), tint: RGBA(0.05, 0.05, 0.08, 0.38),
                         sheenTop: RGBA(1, 1, 1, 0.10), sheenBottom: RGBA(1, 1, 1, 0.0), text: .white,
@@ -76,6 +80,15 @@ public struct WidgetTheme: Hashable, Sendable {
                         secondaryText: RGBA(1, 1, 1, 0.72), accent: RGBA(hex: "#6fd6c4"), accent2: RGBA(hex: "#9fe6a0"),
                         rim: 0.6, dark: false)
         }
+    }
+
+    /// Widget glass in a photo theme's colors.
+    public static func fromPhoto(_ p: PhotoTheme) -> WidgetTheme {
+        let accent2 = p.colors.filter { $0.hex != p.accent }.max { a, b in a.hsbComponentsPublic.s < b.hsbComponentsPublic.s } ?? p.tintColor
+        return WidgetTheme(id: p.themeID(.tint), name: p.name, tint: p.glassTintColor.withAlpha(p.isDark ? 0.30 : 0.18),
+                           sheenTop: RGBA(1, 1, 1, p.isDark ? 0.10 : 0.18), sheenBottom: p.accentColor.withAlpha(0.08), text: .white,
+                           secondaryText: RGBA(1, 1, 1, 0.72), accent: p.accentColor, accent2: accent2.mixed(with: .white, 0.2),
+                           rim: p.isDark ? 0.4 : 0.6, dark: p.isDark)
     }
 
     /// The theme in use: the last Hue theme applied to icons (or Clear).

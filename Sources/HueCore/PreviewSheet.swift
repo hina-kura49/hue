@@ -140,3 +140,68 @@ public extension PreviewSheet {
         return bmp.makeCGImage()
     }
 }
+
+public extension PreviewSheet {
+    /// A photo with its palette as swatches below (for photo theme sheets).
+    static func paletteBanner(photo: CGImage, theme: PhotoTheme, width: Int = 420) -> CGImage {
+        let ph = Int(Double(width) * Double(photo.height) / Double(max(photo.width, 1)))
+        let sw = 70, gap = 16
+        let h = ph + gap + sw + gap + 30
+        var bmp = Bitmap(width: width, height: h)
+        bmp.withContext { ctx in
+            ctx.saveGState()
+            ctx.addPath(CGPath(roundedRect: CGRect(x: 0, y: h - ph, width: width, height: ph), cornerWidth: 18, cornerHeight: 18, transform: nil))
+            ctx.clip()
+            ctx.interpolationQuality = .high
+            ctx.draw(photo, in: CGRect(x: 0, y: h - ph, width: width, height: ph))
+            ctx.restoreGState()
+            let n = theme.palette.count
+            let w = (width - (n - 1) * 10) / max(n, 1)
+            for (i, c) in theme.colors.enumerated() {
+                let r = CGRect(x: i * (w + 10), y: h - ph - gap - sw, width: w, height: sw)
+                ctx.addPath(CGPath(roundedRect: r, cornerWidth: 14, cornerHeight: 14, transform: nil))
+                ctx.setFillColor(c.cgColor); ctx.fillPath()
+                ctx.addPath(CGPath(roundedRect: r, cornerWidth: 14, cornerHeight: 14, transform: nil))
+                ctx.setStrokeColor(RGBA(1, 1, 1, 0.6).cgColor); ctx.setLineWidth(2); ctx.strokePath()
+            }
+            // Accent → gradient bar.
+            let bar = CGRect(x: 0, y: 6, width: width, height: 22)
+            ctx.saveGState()
+            ctx.addPath(CGPath(roundedRect: bar, cornerWidth: 11, cornerHeight: 11, transform: nil)); ctx.clip()
+            let g = theme.gradientColors
+            ctx.drawLinearGradient(IconRenderer.gradient([(0, g.first ?? .white), (0.5, theme.accentColor), (1, g.last ?? .black)]),
+                                   start: CGPoint(x: 0, y: 0), end: CGPoint(x: width, y: 0), options: [])
+            ctx.restoreGState()
+        }
+        return bmp.makeCGImage()
+    }
+
+    /// The original photo (with the part that is used) above the Dock-like strip of mosaic icons.
+    static func mosaicSheet(photo: CGImage, count: Int, strip: CGImage, title: String) -> CGImage {
+        let pad = 28, titleH = 64
+        let w = strip.width + pad * 2
+        let pw = strip.width, ph = Int(Double(pw) * Double(photo.height) / Double(max(photo.width, 1)))
+        let h = titleH + ph + pad + strip.height + pad
+        var bmp = Bitmap(width: w, height: h)
+        bmp.withContext { ctx in
+            paint(.dark, in: ctx, rect: CGRect(x: 0, y: 0, width: w, height: h))
+            ctx.interpolationQuality = .high
+            let prect = CGRect(x: pad, y: pad + strip.height + pad, width: pw, height: ph)
+            ctx.saveGState(); ctx.setAlpha(0.45); ctx.draw(photo, in: prect); ctx.restoreGState()
+            // Highlight the part of the photo that the icons use.
+            let crop = Mosaic.cropRect(imageWidth: photo.width, imageHeight: photo.height, count: count)
+            let k = Double(pw) / Double(photo.width)
+            let used = CGRect(x: prect.minX + crop.minX * k, y: prect.maxY - crop.maxY * k, width: crop.width * k, height: crop.height * k)
+            if let part = photo.cropping(to: crop) { ctx.draw(part, in: used) }
+            ctx.setStrokeColor(RGBA(1, 1, 1, 0.9).cgColor); ctx.setLineWidth(2); ctx.stroke(used)
+            ctx.draw(strip, in: CGRect(x: pad, y: pad, width: strip.width, height: strip.height))
+            let g = NSGraphicsContext(cgContext: ctx, flipped: false)
+            NSGraphicsContext.saveGraphicsState(); NSGraphicsContext.current = g
+            NSAttributedString(string: title, attributes: [.font: NSFont.systemFont(ofSize: 26, weight: .bold),
+                                                           .foregroundColor: NSColor(white: 0.97, alpha: 1)])
+                .draw(at: NSPoint(x: pad, y: h - titleH + 14))
+            NSGraphicsContext.restoreGraphicsState()
+        }
+        return bmp.makeCGImage()
+    }
+}
