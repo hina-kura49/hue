@@ -464,8 +464,7 @@ struct InspectorView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Label(GlassQuality.advice, systemImage: "exclamationmark.triangle.fill")
                                     .font(.callout).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
-                                Text(q.reasons.isEmpty ? L("Glass quality \(Int((q.score * 100).rounded()))/100")
-                                     : L("Glass quality \(Int((q.score * 100).rounded()))/100: \(q.reasons.formatted(.list(type: .and, width: .narrow)))"))
+                                Text(Self.qualityLine(q))
                                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                             }
                         }
@@ -490,6 +489,13 @@ struct InspectorView: View {
                                    description: Text("Click an app on the left to see it bigger, pick its own style or color, or use your own image."))
                 .background(HueWindowBackground(themeID: model.activeThemeID))
         }
+    }
+
+    private static func qualityLine(_ q: GlassQuality) -> String {
+        let score: Int = Int((q.score * 100).rounded())
+        if q.reasons.isEmpty { return L("Glass quality \(score)/100") }
+        let reasons: String = q.reasons.formatted(.list(type: .and, width: .narrow))
+        return L("Glass quality \(score)/100: \(reasons)")
     }
 
     private func big(_ img: NSImage?, _ label: String) -> some View {
@@ -755,8 +761,19 @@ struct FlowLayout: Layout {
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? .infinity
         let rows = rows(subviews, width: width)
-        let height = rows.map { $0.map(\.size.height).max() ?? 0 }.reduce(0) { $0 + $1 } + spacing * CGFloat(max(0, rows.count - 1))
-        let used = rows.map { r in r.map(\.size.width).reduce(0, +) + spacing * CGFloat(max(0, r.count - 1)) }.max() ?? 0
+        var height: CGFloat = 0
+        var used: CGFloat = 0
+        for (n, row) in rows.enumerated() {
+            var rowWidth: CGFloat = 0
+            var rowHeight: CGFloat = 0
+            for item in row {
+                rowWidth += item.size.width
+                rowHeight = max(rowHeight, item.size.height)
+            }
+            rowWidth += spacing * CGFloat(max(0, row.count - 1))
+            used = max(used, rowWidth)
+            height += rowHeight + (n > 0 ? spacing : 0)
+        }
         return CGSize(width: proposal.width ?? used, height: height)
     }
 
@@ -764,7 +781,8 @@ struct FlowLayout: Layout {
         var y = bounds.minY
         for row in rows(subviews, width: bounds.width) {
             var x = bounds.minX
-            let h = row.map(\.size.height).max() ?? 0
+            var h: CGFloat = 0
+            for item in row { h = max(h, item.size.height) }
             for item in row {
                 subviews[item.index].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(item.size))
                 x += item.size.width + spacing

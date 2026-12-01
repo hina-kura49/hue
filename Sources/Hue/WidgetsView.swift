@@ -473,8 +473,16 @@ struct CommandSourcesView: View {
             }
             Button("Cancel", role: .cancel) { pendingApproval = nil; testAfterApproval = nil }
         } message: { spec in
-            Text(L("Hue will run this every \(Int(spec.effectiveInterval)) s as you, with a time limit of \(String(format: "%g", spec.effectiveTimeout)) s:") + "\n\n" + spec.sourceDescription + "\n\n" + L("Only approve commands you understand."))
+            Text(Self.approvalMessage(spec))
         }
+    }
+
+    private static func approvalMessage(_ spec: CommandWidgetSpec) -> String {
+        let interval: Int = Int(spec.effectiveInterval)
+        let limit: String = String(format: "%g", spec.effectiveTimeout)
+        let intro: String = L("Hue will run this every \(interval) s as you, with a time limit of \(limit) s:")
+        let outro: String = L("Only approve commands you understand.")
+        return [intro, spec.sourceDescription, outro].joined(separator: "\n\n")
     }
 
     private func add() {
