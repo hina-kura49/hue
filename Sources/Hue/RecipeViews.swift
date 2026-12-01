@@ -266,7 +266,7 @@ struct RecipeBrowserView: View {
                 .frame(minHeight: 260)
                 .overlay {
                     if rows.isEmpty && !browser.loading {
-                        ContentUnavailableView(onlyMine ? "No recipes for your apps yet" : "No recipes", systemImage: "list.bullet.rectangle",
+                        ContentUnavailableView(onlyMine ? LocalizedStringKey("No recipes for your apps yet") : LocalizedStringKey("No recipes"), systemImage: "list.bullet.rectangle",
                                                description: Text("Tune an app in the inspector and use Export recipe… to contribute one."))
                     }
                 }

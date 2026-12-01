@@ -117,7 +117,8 @@ struct ContentView: View {
             // The scope sits under the title so the pills get the whole row and never run into it.
             VStack(alignment: .leading, spacing: 0) {
                 Text("Theme").font(.headline)
-                Text(model.included.isEmpty ? "All apps Hue can change" : "^[\(model.included.count) checked app](inflect: true)")
+                Text(model.included.isEmpty ? LocalizedStringKey("All apps Hue can change")
+                     : model.included.count == 1 ? LocalizedStringKey("1 checked app") : LocalizedStringKey("\(model.included.count) checked apps"))
                     .font(.caption).foregroundStyle(.secondary).lineLimit(1)
                     .help("Check apps to preview a theme on just those apps")
             }

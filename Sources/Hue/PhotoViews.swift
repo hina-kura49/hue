@@ -321,7 +321,7 @@ struct MosaicSheet: View {
             }
             .background(BackdropTile(kind: PreviewSheet.Backdrop.wallpaper.rawValue, cornerRadius: 14))
             HStack {
-                Text("^[\(ordered.count) app](inflect: true)").font(.callout).foregroundStyle(.secondary)
+                Text(ordered.count == 1 ? LocalizedStringKey("1 app") : LocalizedStringKey("\(ordered.count) apps")).font(.callout).foregroundStyle(.secondary)
                 Spacer()
                 HueButton("Cancel", help: "Close without changes") { dismiss() }
                 HueButton("Preview on apps", kind: .prominent,
