@@ -164,7 +164,7 @@ struct ContentView: View {
             if !model.photoThemes.isEmpty { Divider() }
             Button("Theme from photo…") { model.activeSheet = .photoTheme }
             Button("Photo mosaic…") { model.activeSheet = .mosaic }
-        } label: { Text(current?.name ?? String(localized: "Photo")) }
+        } label: { Text(current?.name ?? L("Photo")) }
         .menuStyle(.button)
         .buttonStyle(.glassPill(selected: selected))
         .fixedSize()
@@ -182,7 +182,7 @@ struct ContentView: View {
                         .help(m.summary)
                 }
             }
-        } label: { Text(current.map { String(localized: "\($0.label) glass") } ?? String(localized: "Glass")) }
+        } label: { Text(current.map { L("\($0.label) glass") } ?? L("Glass")) }
         .menuStyle(.button)
         .buttonStyle(.glassPill(selected: selected))
         .fixedSize()
@@ -538,7 +538,7 @@ struct InspectorView: View {
                             HStack {
                                 Label("Part of a photo mosaic", systemImage: "square.split.2x1").font(.callout)
                                 Spacer()
-                                HueButton("Remove", help: "Back to the plain style") { var n = s; n.mosaic = nil; model.update(app.path, n) }
+                                HueButton(L("Remove"), help: L("Back to the plain style")) { var n = s; n.mosaic = nil; model.update(app.path, n) }
                             }
                         } else if GlassMaterial.supports(s.style) {
                             MaterialPicker(app: app, settings: s)

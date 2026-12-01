@@ -74,21 +74,21 @@ struct TuneSection: View {
             .font(.callout)
             qualityLine
             HStack {
-                HueButton("Reset", unavailable: settings.tuning == nil ? String(localized: "Nothing tuned yet.") : nil,
-                          help: "Back to the recipe, or to automatic separation") {
+                HueButton(L("Reset"), unavailable: settings.tuning == nil ? L("Nothing tuned yet.") : nil,
+                          help: L("Back to the recipe, or to automatic separation")) {
                     model.setTuning(app.path, model.recipeTuning(app.path, settings.style))
                 }
-                HueButton("Save as recipe", unavailable: app.bundleID == nil ? String(localized: "This app has no bundle ID.") : nil,
-                          help: "Remember this tuning for this app on this Mac. Hue uses it every time you style the app.") {
+                HueButton(L("Save as recipe"), unavailable: app.bundleID == nil ? L("This app has no bundle ID.") : nil,
+                          help: L("Remember this tuning for this app on this Mac. Hue uses it every time you style the app.")) {
                     model.saveRecipe(app.path)
                 }
             }
             HStack {
-                HueButton("Export recipe…", unavailable: app.bundleID == nil ? String(localized: "This app has no bundle ID.") : nil,
-                          help: "Save the tuning as a small JSON file (no images) to share or contribute to the catalog") {
+                HueButton(L("Export recipe…"), unavailable: app.bundleID == nil ? L("This app has no bundle ID.") : nil,
+                          help: L("Save the tuning as a small JSON file (no images) to share or contribute to the catalog")) {
                     model.exportRecipe(app.path)
                 }
-                HueButton("Import…", help: "Install a recipe file") { model.importRecipeFile() }
+                HueButton(L("Import…"), help: L("Install a recipe file")) { model.importRecipeFile() }
             }
         }
     }
@@ -97,7 +97,7 @@ struct TuneSection: View {
         if let r = installed {
             VStack(alignment: .leading, spacing: 4) {
                 Toggle(isOn: Binding(get: { !model.recipes.isDisabled(r.bundleID) }, set: { model.setRecipeEnabled(app.path, $0) })) {
-                    Label(r.author.map { String(localized: "Recipe by \($0)") } ?? String(localized: "Recipe installed"), systemImage: "list.bullet.rectangle")
+                    Label(r.author.map { L("Recipe by \($0)") } ?? L("Recipe installed"), systemImage: "list.bullet.rectangle")
                         .font(.callout.weight(.medium))
                 }
                 .toggleStyle(.switch).controlSize(.small)
@@ -108,7 +108,7 @@ struct TuneSection: View {
                 if let rec = r.recommended, let style = rec.style, style != settings.style || (rec.material.map { $0 != (settings.material ?? .frosted) } ?? false) {
                     HStack(spacing: 6) {
                         Text("Suggested: \(style.label)\(rec.material.map { " · " + $0.label } ?? "")").font(.caption)
-                        HueButton("Use", help: "Switch this app to the recipe's suggested style") {
+                        HueButton(L("Use"), help: L("Switch this app to the recipe's suggested style")) {
                             var s = settings
                             s.style = style
                             if let m = rec.material, GlassMaterial.supports(style), m != .photo { s.material = m == .frosted ? nil : m }
@@ -147,7 +147,7 @@ struct TuneSection: View {
                 GridRow { Text("Height").font(.caption); Slider(value: bind(\.height), in: 0.05...1).controlSize(.mini) }
             }
             if tuning.region != nil {
-                HueButton("Whole icon", help: "Use the whole icon again") { set { $0.region = nil } }
+                HueButton(L("Whole icon"), help: L("Use the whole icon again")) { set { $0.region = nil } }
             }
         }
     }
@@ -155,7 +155,7 @@ struct TuneSection: View {
     @ViewBuilder private var qualityLine: some View {
         if let q = model.tunedQuality[app.path] ?? model.quality[app.path] {
             let pct = Int((q.score * 100).rounded())
-            Label("Glass quality \(pct)/100" + (q.isLow ? " · low" : ""), systemImage: q.isLow ? "exclamationmark.triangle" : "checkmark.seal")
+            Label(q.isLow ? L("Glass quality \(pct)/100 · low") : L("Glass quality \(pct)/100"), systemImage: q.isLow ? "exclamationmark.triangle" : "checkmark.seal")
                 .font(.caption).foregroundStyle(q.isLow ? Color.orange : Color.secondary)
                 .help(q.reasons.joined(separator: ", "))
         }
@@ -188,9 +188,9 @@ final class RecipeBrowser: ObservableObject {
         } catch {
             if let cached = RecipeStore.shared.cachedIndex() {
                 index = cached.index; offlineSince = cached.date
-                message = String(localized: "Offline: showing the catalog from \(cached.date.formatted(date: .abbreviated, time: .shortened)).")
+                message = L("Offline: showing the catalog from \(cached.date.formatted(date: .abbreviated, time: .shortened)).")
             } else {
-                message = String(localized: "Couldn't load the catalog: \(error.localizedDescription)")
+                message = L("Couldn't load the catalog: \(error.localizedDescription)")
             }
         }
     }
@@ -203,7 +203,7 @@ final class RecipeBrowser: ObservableObject {
             let data = try await RecipeCatalog.fetchRecipe(entry, indexURL: url)
             try RecipeStore.shared.install(data, origin: "catalog")
             model.recipesChanged(bundleIDs: [entry.bundleID])
-            message = String(localized: "Installed the recipe for \(entry.name).")
+            message = L("Installed the recipe for \(entry.name).")
         } catch {
             message = "\(entry.name): \(error.localizedDescription)"
         }
@@ -249,7 +249,7 @@ struct RecipeBrowserView: View {
                 }
                 Spacer()
                 if browser.loading { ProgressView().controlSize(.small) }
-                HueButton("Refresh", help: "Download the catalog again") { Task { await browser.load() } }
+                HueButton(L("Refresh"), help: L("Download the catalog again")) { Task { await browser.load() } }
             }
             HStack {
                 Toggle("Only apps on this Mac", isOn: $onlyMine).toggleStyle(.checkbox)
@@ -273,13 +273,13 @@ struct RecipeBrowserView: View {
             installedSection
             HStack(spacing: 8) {
                 TextField("https://… recipe URL", text: $urlText).textFieldStyle(.roundedBorder)
-                HueButton("Import from URL", unavailable: urlText.hasPrefix("https://") ? nil : String(localized: "Enter an https:// address first."),
-                          help: "Download one recipe file (up to 32 KB) and install it after checking it") {
+                HueButton(L("Import from URL"), unavailable: urlText.hasPrefix("https://") ? nil : L("Enter an https:// address first."),
+                          help: L("Download one recipe file (up to 32 KB) and install it after checking it")) {
                     Task { await model.importRecipe(from: urlText); urlText = "" }
                 }
-                HueButton("Import file…", help: "Install recipe files from disk") { model.importRecipeFile() }
+                HueButton(L("Import file…"), help: L("Install recipe files from disk")) { model.importRecipeFile() }
                 Spacer()
-                HueButton("Done", kind: .prominent, help: "Close") { dismiss() }.keyboardShortcut(.defaultAction)
+                HueButton(L("Done"), kind: .prominent, help: L("Close")) { dismiss() }.keyboardShortcut(.defaultAction)
             }
             Text("Catalog: \(browser.catalogURL)").font(.caption2).foregroundStyle(.tertiary).lineLimit(1).truncationMode(.middle)
                 .help("Change it in Hue › Settings › Recipes")
@@ -304,7 +304,7 @@ struct RecipeBrowserView: View {
                     if let st = entry.recommendedStyle.flatMap(IconStyle.init(rawValue:)) {
                         Badge(text: st.label, symbol: "paintbrush", color: .blue)
                     }
-                    if status == .notInstalledApp { Badge(text: String(localized: "Not on this Mac"), symbol: "questionmark.app", color: .gray) }
+                    if status == .notInstalledApp { Badge(text: L("Not on this Mac"), symbol: "questionmark.app", color: .gray) }
                 }
                 if let n = entry.notes { Text(n).font(.caption).foregroundStyle(.secondary).lineLimit(2) }
                 Text("\(entry.bundleID) · rev \(entry.revision)\(entry.author.map { " · " + $0 } ?? "")")
@@ -316,10 +316,10 @@ struct RecipeBrowserView: View {
             } else {
                 switch status {
                 case .available, .notInstalledApp:
-                    HueButton("Install", kind: status == .available ? .prominent : .normal,
-                              help: "Download, check and install this recipe") { Task { await browser.install(entry, model: model) } }
+                    HueButton(L("Install"), kind: status == .available ? .prominent : .normal,
+                              help: L("Download, check and install this recipe")) { Task { await browser.install(entry, model: model) } }
                 case .updateAvailable:
-                    HueButton("Update", kind: .prominent, help: "A newer revision is in the catalog") {
+                    HueButton(L("Update"), kind: .prominent, help: L("A newer revision is in the catalog")) {
                         Task { await browser.install(entry, model: model) }
                     }
                     removeButton(entry.bundleID)
@@ -333,7 +333,7 @@ struct RecipeBrowserView: View {
     }
 
     private func removeButton(_ id: String) -> some View {
-        HueButton("Remove", help: "Uninstall this recipe; Hue goes back to automatic separation") { browser.remove(id, model: model) }
+        HueButton(L("Remove"), help: L("Uninstall this recipe; Hue goes back to automatic separation")) { browser.remove(id, model: model) }
     }
 
     @ViewBuilder private func appIcon(_ bundleID: String) -> some View {

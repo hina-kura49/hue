@@ -10,20 +10,36 @@
 	<string>%@ / %@ GB</string>
 	<key>%@ GB used</key>
 	<string>%@ GB usados</string>
+	<key>%@ glass</key>
+	<string>Vidro (%@)</string>
 	<key>%@ is selected</key>
 	<string>%@ está selecionado</string>
 	<key>%@ total</key>
 	<string>%@ no total</string>
+	<key>%@ · rev %lld%@</key>
+	<string>%@ · rev. %lld%@</string>
+	<key>%lld apps</key>
+	<string>%lld apps</string>
+	<key>%lld apps from your Dock, left to right (Hue only reads the Dock's settings).</key>
+	<string>%lld apps do Dock, da esquerda para a direita (o Hue só lê os ajustes do Dock).</string>
 	<key>%lld changed · %lld failed</key>
 	<string>%lld alterados · %lld com falha</string>
+	<key>%lld checked apps</key>
+	<string>%lld apps marcados</string>
 	<key>%lld could not be restored</key>
 	<string>%lld não puderam ser restaurados</string>
 	<key>%lld failed (check App Management).</key>
 	<string>%lld com falha (verifique Gerenciamento de Apps).</string>
 	<key>%lld%% left this week</key>
 	<string>%lld%% restantes nesta semana</string>
+	<key>%lld%% of the photo</key>
+	<string>%lld%% da foto</string>
 	<key>+%lldh</key>
 	<string>+%lld h</string>
+	<key>1 app</key>
+	<string>1 app</string>
+	<key>1 checked app</key>
+	<string>1 app marcado</string>
 	<key>24-hour time</key>
 	<string>Formato de 24 horas</string>
 	<key>7 days</key>
@@ -32,20 +48,34 @@
 	<string>Um widget personalizado mostra um número, medidor, rótulo ou gráfico de barras a partir de JSON. O JSON vem de um comando que você adiciona aqui (ele deve imprimir JSON) ou de uma URL https://. O Hue só executa fontes que você adicionou e aprovou, executa comandos sem shell (a menos que o próprio comando seja /bin/sh), interrompe-os após o tempo limite e nunca executa um comando alterado até que você o aprove de novo.</string>
 	<key>A macOS system app. macOS doesn't let any app change its icon.</key>
 	<string>Um app do sistema macOS. O macOS não permite que nenhum app altere seu ícone.</string>
+	<key>A newer revision is in the catalog</key>
+	<string>Há uma revisão mais recente no catálogo</string>
+	<key>A photo of yours behind frosted glass.</key>
+	<string>Uma foto sua atrás de vidro fosco.</string>
 	<key>A picture of yours in a glass frame.</key>
 	<string>Uma foto sua em uma moldura de vidro.</string>
+	<key>A recipe holds only numbers, colors and text — no icons or images. Share it in the Hue recipes catalog.</key>
+	<string>Uma receita tem só números, cores e texto, sem ícones nem imagens. Compartilhe no catálogo de receitas do Hue.</string>
+	<key>A recipe tunes this app's glass glyph</key>
+	<string>Uma receita ajusta o glifo de vidro deste app</string>
+	<key>Accent %@ · glass %@</key>
+	<string>Destaque %@ · vidro %@</string>
 	<key>Add</key>
 	<string>Adicionar</string>
 	<key>Add Widget</key>
 	<string>Adicionar Widget</string>
 	<key>Add a command or an https:// URL.</key>
 	<string>Adicione um comando ou uma URL https://.</string>
+	<key>Add a photo theme file someone shared</key>
+	<string>Adicionar um arquivo de tema de foto compartilhado</string>
 	<key>Add a source (JSON)</key>
 	<string>Adicionar uma fonte (JSON)</string>
 	<key>Add a widget</key>
 	<string>Adicionar um widget</string>
 	<key>Add and approve sources under “Custom data”.</key>
 	<string>Adicione e aprove fontes em “Dados personalizados”.</string>
+	<key>Add app</key>
+	<string>Adicionar app</string>
 	<key>Add repositories (owner/name) in the widget's settings.</key>
 	<string>Adicione repositórios (owner/name) nos ajustes do widget.</string>
 	<key>Add your first widget</key>
@@ -56,6 +86,8 @@
 	<string>Depois</string>
 	<key>After app updates</key>
 	<string>Após atualizações de apps</string>
+	<key>All apps Hue can change</key>
+	<string>Todos os apps que o Hue pode alterar</string>
 	<key>All day</key>
 	<string>Dia inteiro</string>
 	<key>All green</key>
@@ -106,6 +138,14 @@
 	<string>A disposição só se aplica a “Meus widgets da mesa”. Os predefinidos ficam sempre centralizados.</string>
 	<key>Auto re-apply is off.</key>
 	<string>A reaplicação automática está desativada.</string>
+	<key>Automatic</key>
+	<string>Automático</string>
+	<key>A–Z</key>
+	<string>A–Z</string>
+	<key>Back to the plain style</key>
+	<string>Voltar ao estilo simples</string>
+	<key>Back to the recipe, or to automatic separation</key>
+	<string>Voltar à receita ou à separação automática</string>
 	<key>Backdrop</key>
 	<string>Fundo</string>
 	<key>Background picture</key>
@@ -122,8 +162,20 @@
 	<string>Papel de parede desfocado</string>
 	<key>Book: chapter 4</key>
 	<string>Livro: capítulo 4</string>
+	<key>Brightest parts</key>
+	<string>Partes mais claras</string>
+	<key>Browse community recipes that tune how app glyphs are separated</key>
+	<string>Explorar receitas da comunidade que ajustam como os glifos são separados</string>
+	<key>Browse recipes</key>
+	<string>Explorar receitas</string>
+	<key>Browse recipes downloads this index.json (https only) and keeps a copy for offline use. Recipes are checked against the recipe schema and their checksums; they contain only numbers, colors and text, and Hue never runs anything from them.</key>
+	<string>Explorar receitas baixa este index.json (somente https) e guarda uma cópia para uso offline. As receitas são verificadas pelo esquema e pelas somas de verificação; contêm só números, cores e texto, e o Hue nunca executa nada delas.</string>
+	<key>Browse recipes…</key>
+	<string>Explorar receitas…</string>
 	<key>Builds</key>
 	<string>Builds</string>
+	<key>By color</key>
+	<string>Por cor</string>
 	<key>By default only the clock, weather, system and photo widgets are shown. Calendar is redacted to a count (“3 events today”, no titles). Coding plan usage, GitHub and custom JSON widgets are hidden until you turn them on.</key>
 	<string>Por padrão, só os widgets de relógio, tempo, sistema e foto são mostrados. O Calendário é ocultado como uma contagem (“3 eventos hoje”, sem títulos). Uso do plano de código, GitHub e widgets JSON personalizados ficam ocultos até você ativá-los.</string>
 	<key>CPU</key>
@@ -142,8 +194,16 @@
 	<string>Cancelado. Nenhum ícone foi alterado.</string>
 	<key>Caption</key>
 	<string>Legenda</string>
+	<key>Catalog URL</key>
+	<string>URL do catálogo</string>
+	<key>Catalog: %@</key>
+	<string>Catálogo: %@</string>
 	<key>Centered</key>
 	<string>Centralizado</string>
+	<key>Change it in Hue › Settings › Recipes</key>
+	<string>Altere em Hue › Ajustes › Receitas</string>
+	<key>Change photo…</key>
+	<string>Trocar foto…</string>
 	<key>Charging</key>
 	<string>Carregando</string>
 	<key>Check again</key>
@@ -152,14 +212,22 @@
 	<string>Marque apps para pré-visualizar um tema só neles</string>
 	<key>Check the previews</key>
 	<string>Verifique as pré-visualizações</string>
+	<key>Checked apps (or the first 10 apps Hue can change), A–Z.</key>
+	<string>Apps marcados (ou os 10 primeiros que o Hue pode alterar), de A a Z.</string>
 	<key>Chess club</key>
 	<string>Clube de xadrez</string>
+	<key>Choose a photo first.</key>
+	<string>Escolha uma foto primeiro.</string>
+	<key>Choose a photo you own or may use.</key>
+	<string>Escolha uma foto sua ou que você possa usar.</string>
 	<key>Choose a picture in Hue › Desktop Widgets.</key>
 	<string>Escolha uma imagem em Hue › Widgets da Mesa.</string>
 	<key>Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).</key>
 	<string>Escolha uma imagem que seja sua ou que você possa usar (PNG, JPEG, HEIC, SVG ou ICNS).</string>
 	<key>Choose another image</key>
 	<string>Escolher outra imagem</string>
+	<key>Choose photo…</key>
+	<string>Escolher foto…</string>
 	<key>Choose which apps are listed</key>
 	<string>Escolha quais apps são listados</string>
 	<key>Choose…</key>
@@ -170,6 +238,8 @@
 	<string>Translúcido</string>
 	<key>Clear Dark</key>
 	<string>Translúcido escuro</string>
+	<key>Clear Tinted</key>
+	<string>Translúcido tonalizado</string>
 	<key>Clear styles may not look good for this app — try Tint or Mono, or import your own image.</key>
 	<string>Os estilos Translúcido podem não ficar bons neste app — experimente Tonalidade ou Mono, ou importe sua própria imagem.</string>
 	<key>Click **Open System Settings** below.</key>
@@ -192,14 +262,22 @@
 	<string>Relógio + Tempo</string>
 	<key>Clock, Weather + System</key>
 	<string>Relógio, Tempo + Sistema</string>
+	<key>Close</key>
+	<string>Fechar</string>
+	<key>Close without changes</key>
+	<string>Fechar sem alterações</string>
 	<key>Cloudy</key>
 	<string>Nublado</string>
 	<key>Coding plan usage (ccbar)</key>
 	<string>Uso do plano de código (ccbar)</string>
 	<key>Color</key>
 	<string>Cor</string>
+	<key>Colors: %lld</key>
+	<string>Cores: %lld</string>
 	<key>Come back to Hue. It checks again automatically.</key>
 	<string>Volte ao Hue. Ele verifica de novo automaticamente.</string>
+	<key>Community tuning for apps whose glass glyph needs help. Recipes are data only — no images, no code.</key>
+	<string>Ajustes da comunidade para apps cujo glifo de vidro precisa de ajuda. Receitas são só dados: sem imagens, sem código.</string>
 	<key>Copy the newest version and your current widgets</key>
 	<string>Copiar a versão mais recente e seus widgets atuais</string>
 	<key>Could not prepare the icon for %@.</key>
@@ -210,6 +288,8 @@
 	<string>Não foi possível ativar a reaplicação automática: %@</string>
 	<key>Couldn't find “%@”.</key>
 	<string>Não foi possível encontrar “%@”.</string>
+	<key>Couldn't load the catalog: %@</key>
+	<string>Não foi possível carregar o catálogo: %@</string>
 	<key>Couldn't save widgets: %@</key>
 	<string>Não foi possível salvar os widgets: %@</string>
 	<key>Current step</key>
@@ -228,6 +308,8 @@
 	<string>Tom escuro</string>
 	<key>Data source</key>
 	<string>Fonte de dados</string>
+	<key>Delete</key>
+	<string>Apagar</string>
 	<key>Delete Hue's screen saver from this Mac</key>
 	<string>Apagar o protetor de tela do Hue deste Mac</string>
 	<key>Deletes Hue.saver and the files it shows. If Hue is your screen saver now, pick another one in System Settings.</key>
@@ -238,14 +320,26 @@
 	<string>Widgets da Mesa</string>
 	<key>Desktop widgets and the lock screen, in the style of your Hue theme</key>
 	<string>Widgets da mesa e a tela bloqueada, no estilo do seu tema do Hue</string>
+	<key>Dew</key>
+	<string>Orvalho</string>
 	<key>Digital</key>
 	<string>Digital</string>
+	<key>Dock order</key>
+	<string>Ordem do Dock</string>
 	<key>Dock restarted.</key>
 	<string>Dock reiniciado.</string>
 	<key>Done</key>
 	<string>Concluído</string>
 	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
 	<string>Pronto. Seus ícones foram alterados. “Restaurar tudo” traz os originais de volta a qualquer momento.</string>
+	<key>Download one recipe file (up to 32 KB) and install it after checking it</key>
+	<string>Baixar um arquivo de receita (até 32 KB) e instalar após verificar</string>
+	<key>Download the catalog again</key>
+	<string>Baixar o catálogo de novo</string>
+	<key>Download, check and install this recipe</key>
+	<string>Baixar, verificar e instalar esta receita</string>
+	<key>Drag rows to reorder, or add and remove apps.</key>
+	<string>Arraste as linhas para reordenar, ou adicione e remova apps.</string>
 	<key>Drag widgets on the desktop; they snap to the grid. Positions are saved for each display.</key>
 	<string>Arraste os widgets na mesa; eles se alinham à grade. As posições são salvas para cada tela.</string>
 	<key>Drawn by Hue</key>
@@ -254,8 +348,14 @@
 	<string>Garoa</string>
 	<key>Drop a PNG, JPEG, HEIC, SVG or ICNS here</key>
 	<string>Solte um PNG, JPEG, HEIC, SVG ou ICNS aqui</string>
+	<key>Drop a photo here</key>
+	<string>Solte uma foto aqui</string>
 	<key>Duotone</key>
 	<string>Duotone</string>
+	<key>Each icon's plate shows one slice of your photo, so the apps side by side form the whole picture. The glyph stays on top in white glass.</key>
+	<string>A base de cada ícone mostra um pedaço da sua foto, e os apps lado a lado formam a imagem inteira. O glifo fica por cima em vidro branco.</string>
+	<key>Enter an https:// address first.</key>
+	<string>Digite primeiro um endereço https://.</string>
 	<key>Error:</key>
 	<string>Erro:</string>
 	<key>Event</key>
@@ -272,16 +372,30 @@
 	<string>Exportar Tema…</string>
 	<key>Export failed: %@</key>
 	<string>Falha ao exportar: %@</string>
+	<key>Export palette only…</key>
+	<string>Exportar só a paleta…</string>
+	<key>Export recipe…</key>
+	<string>Exportar receita…</string>
 	<key>Export theme…</key>
 	<string>Exportar tema…</string>
+	<key>Exported the recipe to %@.</key>
+	<string>Receita exportada para %@.</string>
 	<key>Exported “%@” (apps: %lld).</key>
 	<string>“%@” exportado (apps: %lld).</string>
+	<key>Exported “%@” to %@.</key>
+	<string>“%@” exportado para %@.</string>
+	<key>Export…</key>
+	<string>Exportar…</string>
+	<key>Extra room around the glyph on the new glass plate.</key>
+	<string>Espaço extra ao redor do glifo na nova base de vidro.</string>
 	<key>Face</key>
 	<string>Mostrador</string>
 	<key>Failed %lld: %@</key>
 	<string>Falha %lld: %@</string>
 	<key>Filter</key>
 	<string>Filtrar</string>
+	<key>Fluted</key>
+	<string>Canelado</string>
 	<key>Fog</key>
 	<string>Neblina</string>
 	<key>Follow Hue theme (%@)</key>
@@ -296,6 +410,8 @@
 	<string>Gratuito da Apple. Também incluído no Xcode.</string>
 	<key>Fresh week</key>
 	<string>Semana nova</string>
+	<key>Frosted</key>
+	<string>Fosco</string>
 	<key>Get Icon Composer</key>
 	<string>Obter o Icon Composer</string>
 	<key>Getting started</key>
@@ -308,16 +424,22 @@
 	<string>O GitHub não respondeu. O Hue tentará de novo mais tarde.</string>
 	<key>GitHub stars</key>
 	<string>Estrelas do GitHub</string>
+	<key>Glass</key>
+	<string>Vidro</string>
 	<key>Glass frame</key>
 	<string>Moldura de vidro</string>
 	<key>Glass quality %lld/100</key>
 	<string>Qualidade do vidro %lld/100</string>
+	<key>Glass quality %lld/100 · low</key>
+	<string>Qualidade do vidro %lld/100 · baixa</string>
 	<key>Glass quality %lld/100: %@</key>
 	<string>Qualidade do vidro %lld/100: %@</string>
 	<key>Glyph</key>
 	<string>Glifo</string>
 	<key>Glyph color</key>
 	<string>Cor do glifo</string>
+	<key>Glyph from</key>
+	<string>Glifo a partir de</string>
 	<key>Go back to the app's own icon shape</key>
 	<string>Voltar ao formato de ícone próprio do app</string>
 	<key>Got it</key>
@@ -328,6 +450,8 @@
 	<string>Grade</string>
 	<key>H:%lld°  L:%lld°</key>
 	<string>Máx.: %lld°  Mín.: %lld°</string>
+	<key>Height</key>
+	<string>Altura</string>
 	<key>Hidden while locked</key>
 	<string>Oculto enquanto bloqueado</string>
 	<key>Hide</key>
@@ -340,6 +464,10 @@
 	<string>Ocultar estas etapas</string>
 	<key>Highlights</key>
 	<string>Realces</string>
+	<key>How different from the background a pixel must be to count as glyph. Lower keeps more.</key>
+	<string>Quanto um pixel deve diferir do fundo para contar como glifo. Mais baixo mantém mais.</string>
+	<key>How far from the glyph color a pixel may be and still count.</key>
+	<string>Quanto um pixel pode se afastar da cor do glifo e ainda contar.</string>
 	<key>Hue</key>
 	<string>Hue</string>
 	<key>Hue adds a screen saver with your widgets in Liquid Glass. Set up copies it to your Mac and opens Screen Saver settings, where you choose “Hue” yourself. Hue never changes your screen saver or lock settings.</key>
@@ -350,12 +478,16 @@
 	<string>O Hue pode alterar este ícone.</string>
 	<key>Hue can't read “%@” as an image. Use PNG, JPEG, HEIC, SVG or ICNS.</key>
 	<string>O Hue não consegue ler “%@” como imagem. Use PNG, JPEG, HEIC, SVG ou ICNS.</string>
+	<key>Hue couldn't read your Dock's apps; using A–Z instead.</key>
+	<string>O Hue não conseguiu ler os apps do Dock; usando A–Z.</string>
 	<key>Hue has no record of changing %@.</key>
 	<string>O Hue não tem registro de ter alterado %@.</string>
 	<key>Hue looks the city up with Open-Meteo. It never uses your Mac's location.</key>
 	<string>O Hue busca a cidade no Open-Meteo. Ele nunca usa a localização do seu Mac.</string>
 	<key>Hue only writes each app's Finder icon. It never changes the app's code, and **Restore all** puts every icon back.</key>
 	<string>O Hue só grava o ícone de cada app no Finder. Ele nunca altera o código do app, e **Restaurar tudo** traz todos os ícones de volta.</string>
+	<key>Hue picks %lld colors from your photo and makes a theme for icons and widgets. The theme file holds only the colors.</key>
+	<string>O Hue escolhe %lld cores da sua foto e cria um tema para ícones e widgets. O arquivo do tema guarda só as cores.</string>
 	<key>Hue will re-apply your icons after app updates. Look for the palette in the menu bar.</key>
 	<string>O Hue reaplicará seus ícones após atualizações de apps. Procure a paleta na barra de menus.</string>
 	<key>Hue will run this every %lld s as you, with a time limit of %@ s:</key>
@@ -370,10 +502,14 @@
 	<string>Ícone</string>
 	<key>Icon Composer</key>
 	<string>Icon Composer</string>
+	<key>Icon shape</key>
+	<string>Forma do ícone</string>
 	<key>Icon: the picture itself, fitted into the squircle. Glyph: the shape that Clear, Clear Dark, Tinted, Dark and Metal put on their glass plate.</key>
 	<string>Ícone: a própria imagem, encaixada no quadrado arredondado. Glifo: a forma que Translúcido, Translúcido escuro, Tonalizado, Tom escuro e Metal colocam na placa de vidro.</string>
 	<key>If the Dock still shows old icons, use Restart Dock.</key>
 	<string>Se o Dock ainda mostrar ícones antigos, use Reiniciar Dock.</string>
+	<key>Ignore border</key>
+	<string>Ignorar borda</string>
 	<key>Image</key>
 	<string>Imagem</string>
 	<key>Images are copied into Hue's folder. Exported themes include them, so only use images you own or may share.</key>
@@ -382,16 +518,44 @@
 	<string>As imagens importadas são incluídas no arquivo do tema; os ícones dos apps, não. Compartilhe apenas imagens que sejam suas.</string>
 	<key>Import Theme…</key>
 	<string>Importar Tema…</string>
+	<key>Import file…</key>
+	<string>Importar arquivo…</string>
+	<key>Import from URL</key>
+	<string>Importar da URL</string>
+	<key>Import photo theme…</key>
+	<string>Importar tema de foto…</string>
+	<key>Import recipe…</key>
+	<string>Importar receita…</string>
 	<key>Import theme…</key>
 	<string>Importar tema…</string>
+	<key>Imported the photo theme “%@”. Pick it under Theme › Photo.</key>
+	<string>Tema de foto “%@” importado. Escolha em Tema › Foto.</string>
 	<key>Imported “%@”. Apps previewed: %lld.</key>
 	<string>“%@” importado. Apps pré-visualizados: %lld.</string>
+	<key>Import…</key>
+	<string>Importar…</string>
 	<key>In **Privacy &amp; Security › App Management**, turn on **Hue**. (Use **+** to add it if it is not listed.)</key>
 	<string>Em **Privacidade e Segurança › Gerenciamento de Apps**, ative o **Hue**. (Use **+** para adicioná-lo se ele não estiver na lista.)</string>
 	<key>Include %lld anyway</key>
 	<string>Incluir %lld mesmo assim</string>
+	<key>Include the photo in exported files</key>
+	<string>Incluir a foto nos arquivos exportados</string>
+	<key>Install</key>
+	<string>Instalar</string>
 	<key>Install Hue's screen saver and open Screen Saver settings</key>
 	<string>Instalar o protetor de tela do Hue e abrir os ajustes de Protetor de Tela</string>
+	<key>Install a recipe file</key>
+	<string>Instalar um arquivo de receita</string>
+	<key>Install recipe files from disk</key>
+	<string>Instalar arquivos de receita do disco</string>
+	<key>Installed</key>
+	<string>Instalada</string>
+	<key>Installed recipes: %@. </key>
+	<string>Receitas instaladas: %@. </string>
+	<key>Installed the recipe for %@.</key>
+	<string>Receita para %@ instalada.</string>
+	<key>Invert (use the background as the glyph)</key>
+	<string>Inverter (usar o fundo como glifo)</string>
 	<key>Its settings are deleted. You can add it again from the gallery.</key>
 	<string>Os ajustes dele foram apagados. Você pode adicioná-lo de novo pela galeria.</string>
 	<key>Label</key>
@@ -400,6 +564,12 @@
 	<string>Grande</string>
 	<key>Layout</key>
 	<string>Layout</string>
+	<key>Leave this app out</key>
+	<string>Deixar este app de fora</string>
+	<key>Leaves out the icon's edge: frames, rims and glows.</key>
+	<string>Deixa de fora a borda do ícone: molduras, contornos e brilhos.</string>
+	<key>Left</key>
+	<string>Esquerda</string>
 	<key>Left out %lld that may not look good.</key>
 	<string>%lld que podem não ficar bons foram deixados de fora.</string>
 	<key>Light</key>
@@ -426,6 +596,14 @@
 	<string>Vidro fraco</string>
 	<key>Lunch with Aki</key>
 	<string>Almoço com Aki</string>
+	<key>Make a theme or a mosaic from one of your photos</key>
+	<string>Crie um tema ou um mosaico com uma foto sua</string>
+	<key>Make everything glass</key>
+	<string>Tudo de vidro</string>
+	<key>Make everything glass: one material on every app Hue can change (apps whose glass would look poor are left out)</key>
+	<string>Tudo de vidro: um material em todos os apps que o Hue pode alterar (apps com vidro ruim ficam de fora)</string>
+	<key>Manual</key>
+	<string>Manual</string>
 	<key>Medium</key>
 	<string>Médio</string>
 	<key>Memory</key>
@@ -446,6 +624,8 @@
 	<string>Meu tema do Hue</string>
 	<key>My desktop widgets</key>
 	<string>Meus widgets da mesa</string>
+	<key>My photo</key>
+	<string>Minha foto</string>
 	<key>Needs password</key>
 	<string>Requer senha</string>
 	<key>Needs password: macOS asks for your Mac password when you apply</key>
@@ -466,6 +646,12 @@
 	<string>Nenhum evento hoje</string>
 	<key>No more events</key>
 	<string>Não há mais eventos</string>
+	<key>No recipe for this app. Tune the glyph below, or find one in Browse recipes.</key>
+	<string>Não há receita para este app. Ajuste o glifo abaixo ou procure uma em Explorar receitas.</string>
+	<key>No recipes</key>
+	<string>Nenhuma receita</string>
+	<key>No recipes for your apps yet</key>
+	<string>Ainda não há receitas para seus apps</string>
 	<key>No result from the helper.</key>
 	<string>Nenhum resultado do auxiliar.</string>
 	<key>No value at “%@”.</key>
@@ -482,12 +668,16 @@
 	<string>Não instalados: %lld.</string>
 	<key>Not now</key>
 	<string>Agora Não</string>
+	<key>Not on this Mac</key>
+	<string>Não está neste Mac</string>
 	<key>Not set</key>
 	<string>Não definido</string>
 	<key>Nothing scheduled</key>
 	<string>Nada agendado</string>
 	<key>Nothing to restore: Hue hasn't changed any icons yet.</key>
 	<string>Nada a restaurar: o Hue ainda não alterou nenhum ícone.</string>
+	<key>Nothing tuned yet.</key>
+	<string>Nada ajustado ainda.</string>
 	<key>Nothing yet</key>
 	<string>Nada ainda</string>
 	<key>Now</key>
@@ -498,6 +688,10 @@
 	<string>OK:</string>
 	<key>Off by default: Hue draws every style itself. If you turn this on and Icon Composer is on your Mac (it comes with Xcode, or as a free app from Apple), Hue asks Apple's own tool to draw Clear, Clear Dark, Tinted and Dark. Hue doesn't include or download any Apple tools.</key>
 	<string>Desativado por padrão: o Hue desenha todos os estilos sozinho. Se você ativar isto e o Icon Composer estiver no seu Mac (ele vem com o Xcode ou como app gratuito da Apple), o Hue pede à própria ferramenta da Apple que desenhe Translúcido, Translúcido escuro, Tonalizado e Tom escuro. O Hue não inclui nem baixa nenhuma ferramenta da Apple.</string>
+	<key>Off: the theme file holds only the palette. On: the photo is embedded too.</key>
+	<string>Desativado: o arquivo guarda só a paleta. Ativado: a foto também vai junto.</string>
+	<key>Offline: showing the catalog from %@.</key>
+	<string>Offline: mostrando o catálogo de %@.</string>
 	<key>Older styles (Metal)</key>
 	<string>Estilos antigos (Metal)</string>
 	<key>On battery</key>
@@ -512,10 +706,14 @@
 	<string>Aprove apenas comandos que você entende.</string>
 	<key>Only apps Hue can change</key>
 	<string>Só apps que o Hue pode alterar</string>
+	<key>Only apps on this Mac</key>
+	<string>Só apps deste Mac</string>
 	<key>Only https:// URLs are allowed (%@).</key>
 	<string>Apenas URLs https:// são permitidas (%@).</string>
 	<key>Only needed above 60 requests an hour. Stored in your Keychain; a read-only token without scopes is enough.</key>
 	<string>Necessário só acima de 60 solicitações por hora. Armazenado nas suas Chaves; um token somente leitura sem escopos é suficiente.</string>
+	<key>Only part of the icon</key>
+	<string>Só parte do ícone</string>
 	<key>Open App Management settings</key>
 	<string>Abrir ajustes de Gerenciamento de Apps</string>
 	<key>Open App Management settings…</key>
@@ -538,8 +736,12 @@
 	<string>Opcional</string>
 	<key>Options</key>
 	<string>Opções</string>
+	<key>Order</key>
+	<string>Ordem</string>
 	<key>Original</key>
 	<string>Original</string>
+	<key>Other photo…</key>
+	<string>Outra foto…</string>
 	<key>Output is larger than 256 KB.</key>
 	<string>A saída é maior que 256 KB.</string>
 	<key>Owned by the system. macOS will ask for your Mac password when you apply (Hue never sees it).</key>
@@ -550,6 +752,8 @@
 	<string>PNG, JPEG, HEIC, SVG… O Hue guarda uma cópia na própria pasta.</string>
 	<key>Padding</key>
 	<string>Margem</string>
+	<key>Part of a photo mosaic</key>
+	<string>Parte de um mosaico de fotos</string>
 	<key>Partly cloudy</key>
 	<string>Parcialmente nublado</string>
 	<key>Pastel</key>
@@ -558,8 +762,16 @@
 	<string>Permissões</string>
 	<key>Photo</key>
 	<string>Foto</string>
+	<key>Photo glass</key>
+	<string>Vidro com foto</string>
+	<key>Photo mosaic</key>
+	<string>Mosaico de fotos</string>
+	<key>Photo mosaic…</key>
+	<string>Mosaico de fotos…</string>
 	<key>Pick a data source in the widget's settings.</key>
 	<string>Escolha uma fonte de dados nos ajustes do widget.</string>
+	<key>Pick a photo you own or may use</key>
+	<string>Escolha uma foto sua ou que você possa usar</string>
 	<key>Pick a theme</key>
 	<string>Escolha um tema</string>
 	<key>Pick a theme or check some apps first.</key>
@@ -568,6 +780,14 @@
 	<string>Escolha um tema para pré-visualizá-lo nos seus apps.</string>
 	<key>Pick an image file</key>
 	<string>Escolher um arquivo de imagem</string>
+	<key>Pick another photo</key>
+	<string>Escolher outra foto</string>
+	<key>Pick at least two apps.</key>
+	<string>Escolha pelo menos dois apps.</string>
+	<key>Pick the part of the icon that holds the mark; Hue centers it on the glass.</key>
+	<string>Escolha a parte do ícone com a marca; o Hue a centraliza no vidro.</string>
+	<key>Pick the photo behind the glass</key>
+	<string>Escolher a foto atrás do vidro</string>
 	<key>Picture</key>
 	<string>Imagem</string>
 	<key>Plate tint</key>
@@ -580,16 +800,24 @@
 	<string>Os predefinidos ficam sempre centralizados. Escolha “Meus widgets da mesa” para alterar isso.</string>
 	<key>Press Apply to write the icons.</key>
 	<string>Clique em Aplicar para gravar os ícones.</string>
+	<key>Preview</key>
+	<string>Pré-visualização</string>
 	<key>Preview %@ for this app</key>
 	<string>Pré-visualizar %@ neste app</string>
 	<key>Preview %@. Nothing changes until you press Apply.</key>
 	<string>Pré-visualizando %@. Nada muda até você clicar em Aplicar.</string>
 	<key>Preview on</key>
 	<string>Prévia</string>
+	<key>Preview on apps</key>
+	<string>Pré-visualizar nos apps</string>
 	<key>Previewing %@.</key>
 	<string>Pré-visualizando %@.</string>
+	<key>Previewing a photo mosaic on %lld apps. Nothing is changed until you press Apply.</key>
+	<string>Pré-visualizando um mosaico de fotos em %lld apps. Nada muda até você clicar em Aplicar.</string>
 	<key>Previews the %@ theme on the checked apps</key>
 	<string>Pré-visualiza o tema %@ nos apps marcados</string>
+	<key>Prism</key>
+	<string>Prisma</string>
 	<key>Public repositories. Hue asks GitHub at most every 30 minutes and caches the counts.</key>
 	<string>Repositórios públicos. O Hue consulta o GitHub no máximo a cada 30 minutos e guarda as contagens em cache.</string>
 	<key>Put %@ on your desktop</key>
@@ -602,10 +830,14 @@
 	<string>Restaurar os ícones originais?</string>
 	<key>Put back this app's original icon</key>
 	<string>Restaurar o ícone original deste app</string>
+	<key>Put the mosaic on these apps' previews. Nothing changes until you press Apply.</key>
+	<string>Coloque o mosaico na pré-visualização destes apps. Nada muda até você clicar em Aplicar.</string>
 	<key>Quick start</key>
 	<string>Início rápido</string>
 	<key>Rain</key>
 	<string>Chuva</string>
+	<key>Rainbow dispersion along the edges.</key>
+	<string>Dispersão de arco-íris nas bordas.</string>
 	<key>Re-applied %@ at %@.</key>
 	<string>%@ reaplicado às %@.</string>
 	<key>Re-apply all</key>
@@ -614,8 +846,22 @@
 	<string>Reaplicar meus ícones automaticamente</string>
 	<key>Re-apply now</key>
 	<string>Reaplicar agora</string>
+	<key>Recipe</key>
+	<string>Receita</string>
+	<key>Recipe by %@</key>
+	<string>Receita de %@</string>
+	<key>Recipe installed</key>
+	<string>Receita instalada</string>
+	<key>Recipe turned off for %@. Hue separates the glyph automatically.</key>
+	<string>Receita desativada para %@. O Hue separa o glifo automaticamente.</string>
+	<key>Recipes</key>
+	<string>Receitas</string>
 	<key>Redacted</key>
 	<string>Ocultado</string>
+	<key>Refresh</key>
+	<string>Atualizar</string>
+	<key>Remember this tuning for this app on this Mac. Hue uses it every time you style the app.</key>
+	<string>Lembrar este ajuste para este app neste Mac. O Hue usa sempre que você estilizar o app.</string>
 	<key>Remove</key>
 	<string>Remover</string>
 	<key>Remove Hue's screen saver?</key>
@@ -642,6 +888,8 @@
 	<string>Substituir…</string>
 	<key>Repositories</key>
 	<string>Repositórios</string>
+	<key>Reset</key>
+	<string>Redefinir</string>
 	<key>Reset template</key>
 	<string>Redefinir modelo</string>
 	<key>Reset — fresh week</key>
@@ -664,14 +912,30 @@
 	<string>Igual à mesa</string>
 	<key>Save</key>
 	<string>Salvar</string>
+	<key>Save and preview</key>
+	<string>Salvar e pré-visualizar</string>
+	<key>Save as recipe</key>
+	<string>Salvar como receita</string>
 	<key>Save it in your Keychain</key>
 	<string>Salvar nas suas Chaves</string>
+	<key>Save the theme and preview it on your apps. Nothing changes until you press Apply.</key>
+	<string>Salve o tema e pré-visualize nos seus apps. Nada muda até você clicar em Aplicar.</string>
+	<key>Save the theme as a file to share</key>
+	<string>Salvar o tema como arquivo para compartilhar</string>
+	<key>Save the tuning as a small JSON file (no images) to share or contribute to the catalog</key>
+	<string>Salvar o ajuste como um pequeno arquivo JSON (sem imagens) para compartilhar ou contribuir com o catálogo</string>
 	<key>Save your changes</key>
 	<string>Salvar suas alterações</string>
+	<key>Saved a recipe for %@. Hue uses it whenever you style this app.</key>
+	<string>Receita para %@ salva. O Hue usa sempre que você estilizar este app.</string>
 	<key>Saved in Keychain</key>
 	<string>Salvo nas Chaves</string>
+	<key>Saved photo themes</key>
+	<string>Temas de foto salvos</string>
 	<key>Screen saver installed</key>
 	<string>Protetor de tela instalado</string>
+	<key>Search</key>
+	<string>Buscar</string>
 	<key>Search apps</key>
 	<string>Buscar apps</string>
 	<key>Select a widget in the list first.</key>
@@ -706,6 +970,8 @@
 	<string>Tamanho</string>
 	<key>Small</key>
 	<string>Pequeno</string>
+	<key>Smooth frosted glass (the classic Clear look).</key>
+	<string>Vidro fosco liso (o visual Translúcido clássico).</string>
 	<key>Snow</key>
 	<string>Neve</string>
 	<key>Star counts of public repositories (no account needed).</key>
@@ -714,6 +980,10 @@
 	<string>Interrompido após %@ s (tempo limite).</string>
 	<key>Style</key>
 	<string>Estilo</string>
+	<key>Suggested: %@%@</key>
+	<string>Sugerido: %@%@</string>
+	<key>Switch this app to the recipe's suggested style</key>
+	<string>Mudar este app para o estilo sugerido pela receita</string>
 	<key>System</key>
 	<string>Sistema</string>
 	<key>System Settings › Screen Saver</key>
@@ -726,24 +996,58 @@
 	<string>O uso de 7 dias que o app de barra de menus ccbar registra. Requer o ccbar; lê apenas o arquivo local dele.</string>
 	<key>The administrator prompt failed.</key>
 	<string>O pedido de administrador falhou.</string>
+	<key>The download is larger than Hue allows for recipes.</key>
+	<string>O download é maior do que o Hue permite para receitas.</string>
+	<key>The file includes only the colors, not the photo.</key>
+	<string>O arquivo inclui só as cores, não a foto.</string>
+	<key>The file includes your photo. Share it only if you may share the picture.</key>
+	<string>O arquivo inclui sua foto. Compartilhe só se você puder compartilhar a imagem.</string>
 	<key>The hue-helper tool is missing from Hue.app. Reinstall Hue.</key>
 	<string>A ferramenta hue-helper não está no Hue.app. Reinstale o Hue.</string>
 	<key>The output is not JSON.</key>
 	<string>A saída não é JSON.</string>
+	<key>The photo in this theme file is too large.</key>
+	<string>A foto deste arquivo de tema é grande demais.</string>
+	<key>The recipe catalog isn't valid: %@</key>
+	<string>O catálogo de receitas não é válido: %@</string>
+	<key>The recipe doesn't match the catalog's checksum.</key>
+	<string>A receita não corresponde à soma de verificação do catálogo.</string>
 	<key>The screen saver runs in Apple's sandboxed screen saver host. It has no network access or passwords of its own: Hue copies the layout, the last weather and GitHub values it fetched, and the pictures it needs into ~/Library/Application Support/Hue/LockScreen, and refreshes them while Hue runs.</key>
 	<string>O protetor de tela roda no host de protetor de tela isolado da Apple. Ele não tem acesso à rede nem senhas próprias: o Hue copia o layout, os últimos valores de tempo e do GitHub que obteve e as imagens necessárias para ~/Library/Application Support/Hue/LockScreen, e os atualiza enquanto o Hue está aberto.</string>
+	<key>The server answered with error %lld.</key>
+	<string>O servidor respondeu com o erro %lld.</string>
 	<key>Theme</key>
 	<string>Tema</string>
+	<key>Theme from photo</key>
+	<string>Tema a partir de foto</string>
+	<key>Theme from photo…</key>
+	<string>Tema a partir de foto…</string>
+	<key>Theme name</key>
+	<string>Nome do tema</string>
+	<key>Themes made from your photos</key>
+	<string>Temas criados com suas fotos</string>
 	<key>These apps' shapes can't be cut out cleanly, so Clear styles may look noisy or faint.</key>
 	<string>Os formatos destes apps não podem ser recortados com precisão, então os estilos Translúcido podem ficar com ruído ou apagados.</string>
+	<key>This app has no bundle ID, so it can't have a recipe.</key>
+	<string>Este app não tem ID de pacote, então não pode ter receita.</string>
+	<key>This app has no bundle ID.</key>
+	<string>Este app não tem ID de pacote.</string>
 	<key>This app is owned by %@. macOS will ask for an administrator password when you apply; you type it into the system dialog, Hue never sees it.</key>
 	<string>Este app pertence a %@. O macOS pedirá uma senha de administrador quando você aplicar; você a digita na janela do sistema, e o Hue nunca a vê.</string>
+	<key>This file is not a Hue photo theme.</key>
+	<string>Este arquivo não é um tema de foto do Hue.</string>
 	<key>This file is not a Hue theme.</key>
 	<string>Este arquivo não é um tema do Hue.</string>
 	<key>This is a macOS system app. macOS doesn't let any app change its icon.</key>
 	<string>Este é um app do sistema macOS. O macOS não permite que nenhum app altere seu ícone.</string>
+	<key>This recipe isn't valid: </key>
+	<string>Esta receita não é válida: </string>
+	<key>This recipe needs Hue %@ or later.</key>
+	<string>Esta receita precisa do Hue %@ ou posterior.</string>
 	<key>This theme was made by a newer Hue (format %lld).</key>
 	<string>Este tema foi criado por um Hue mais recente (formato %lld).</string>
+	<key>Threshold</key>
+	<string>Limite</string>
 	<key>Thunderstorm</key>
 	<string>Tempestade</string>
 	<key>Time and date, digital or analog, in any time zone.</key>
@@ -760,12 +1064,22 @@
 	<string>A data de hoje e seus próximos eventos (pede acesso ao Calendário ao ser adicionado).</string>
 	<key>Token (optional)</key>
 	<string>Token (opcional)</string>
+	<key>Tolerance</key>
+	<string>Tolerância</string>
+	<key>Top</key>
+	<string>Topo</string>
+	<key>Tune an app in the inspector and use Export recipe… to contribute one.</key>
+	<string>Ajuste um app no inspetor e use Exportar receita… para contribuir.</string>
+	<key>Tune glyph</key>
+	<string>Ajustar glifo</string>
 	<key>Turn Hue on in Privacy &amp; Security › App Management</key>
 	<string>Ative o Hue em Privacidade e Segurança › Gerenciamento de Apps</string>
 	<key>Turn all desktop widgets on or off</key>
 	<string>Ativar ou desativar todos os widgets da mesa</string>
 	<key>Turn off auto re-apply</key>
 	<string>Desativar reaplicação automática</string>
+	<key>Turn the recipe off to see Hue's automatic separation for this app</key>
+	<string>Desative a receita para ver a separação automática do Hue neste app</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>Digite uma cidade nos ajustes do widget.</string>
 	<key>Type or paste a token first</key>
@@ -778,6 +1092,8 @@
 	<string>Desfazer</string>
 	<key>Undone. Original icons are back.</key>
 	<string>Desfeito. Os ícones originais voltaram.</string>
+	<key>Uninstall this recipe; Hue goes back to automatic separation</key>
+	<string>Desinstalar esta receita; o Hue volta à separação automática</string>
 	<key>Units</key>
 	<string>Unidades</string>
 	<key>Unknown</key>
@@ -788,34 +1104,54 @@
 	<string>Atualizações costumam substituir um app e remover seu ícone personalizado. Com isto ativado, um pequeno auxiliar do Hue inicia no login, fica na barra de menus, observa /Applications e ~/Applications e reaplica seus estilos salvos. Apps que requerem senha de administrador não são alterados silenciosamente; a barra de menus os mostra.</string>
 	<key>Usage · ccbar</key>
 	<string>Uso · ccbar</string>
+	<key>Use</key>
+	<string>Usar</string>
 	<key>Use Apple's renderer when Xcode/Icon Composer is installed (optional)</key>
 	<string>Usar o renderizador da Apple quando o Xcode/Icon Composer estiver instalado (opcional)</string>
+	<key>Use an https:// address for the recipe catalog.</key>
+	<string>Use um endereço https:// para o catálogo de receitas.</string>
 	<key>Use as</key>
 	<string>Usar como</string>
 	<key>Use either a command or a URL, not both.</key>
 	<string>Use um comando ou uma URL, não ambos.</string>
+	<key>Use the default catalog</key>
+	<string>Usar o catálogo padrão</string>
 	<key>Use the full path of the program (e.g. /usr/bin/%@).</key>
 	<string>Use o caminho completo do programa (ex.: /usr/bin/%@).</string>
+	<key>Use the whole icon again</key>
+	<string>Usar o ícone inteiro de novo</string>
 	<key>Use your own image</key>
 	<string>Usar sua própria imagem</string>
+	<key>Using the recipe for %@.</key>
+	<string>Usando a receita para %@.</string>
 	<key>Using “%@” for %@. Press Apply to write it.</key>
 	<string>Usando “%@” para %@. Clique em Aplicar para gravar.</string>
+	<key>Vertical reeded glass: ribs bend the glyph into stripes.</key>
+	<string>Vidro canelado vertical: as nervuras dobram o glifo em listras.</string>
 	<key>Waiting for ccbar…</key>
 	<string>Aguardando o ccbar…</string>
 	<key>Wallpaper</key>
 	<string>Fundo</string>
 	<key>Watching for app updates.</key>
 	<string>Observando atualizações de apps.</string>
+	<key>Water droplets on the glass.</key>
+	<string>Gotas de água no vidro.</string>
 	<key>Weather</key>
 	<string>Tempo</string>
 	<key>Weather service returned no data.</key>
 	<string>O serviço de tempo não retornou dados.</string>
 	<key>What the badges mean</key>
 	<string>O que os selos significam</string>
+	<key>Where the glass glyph comes from. Automatic works for most icons; pick a color or the brightest parts when it doesn't.</key>
+	<string>De onde vem o glifo de vidro. Automático serve para a maioria dos ícones; se não, escolha uma cor ou as partes mais claras.</string>
+	<key>Whole icon</key>
+	<string>Ícone inteiro</string>
 	<key>Widgets</key>
 	<string>Widgets</string>
 	<key>Widgets that show numbers from your own command or URL</key>
 	<string>Widgets que mostram números do seu próprio comando ou URL</string>
+	<key>Width</key>
+	<string>Largura</string>
 	<key>Working… please wait a moment.</key>
 	<string>Processando… aguarde um momento.</string>
 	<key>Write this icon now. You can restore the original any time.</key>
@@ -836,6 +1172,8 @@
 	<string>Você precisará aprová-lo primeiro</string>
 	<key>Your limit has reset</key>
 	<string>Seu limite foi redefinido</string>
+	<key>Your own recipes</key>
+	<string>Suas receitas</string>
 	<key>Your sources</key>
 	<string>Suas fontes</string>
 	<key>background too busy to separate the glyph</key>
@@ -858,8 +1196,12 @@
 	<string>o glifo é minúsculo</string>
 	<key>hairline strokes turn faint in Clear</key>
 	<string>traços muito finos ficam apagados no Translúcido</string>
+	<key>https://… recipe URL</key>
+	<string>https://… URL da receita</string>
 	<key>in %@</key>
 	<string>em %@</string>
+	<key>larger than 1 MB</key>
+	<string>maior que 1 MB</string>
 	<key>macOS asks for your administrator password. Hue never sees it.</key>
 	<string>O macOS pede sua senha de administrador. O Hue nunca a vê.</string>
 	<key>macOS blocks changes to this app until you turn Hue on in System Settings › Privacy &amp; Security › App Management.</key>
@@ -872,10 +1214,14 @@
 	<string>O macOS se recusou a alterar o ícone de %@. Permita o Hue em Ajustes do Sistema › Privacidade e Segurança › Gerenciamento de Apps.</string>
 	<key>macOS shows the screen saver before the lock screen and while it waits for your password, so **anyone at your Mac can see it**. Choose below what each widget shows there.</key>
 	<string>O macOS mostra o protetor de tela antes da tela bloqueada e enquanto espera sua senha, então **qualquer pessoa diante do seu Mac pode vê-lo**. Escolha abaixo o que cada widget mostra ali.</string>
+	<key>made for a newer Hue (version %lld)</key>
+	<string>feito para um Hue mais recente (versão %lld)</string>
 	<key>many colors or shading are lost in Clear</key>
 	<string>muitas cores ou sombreados se perdem no Translúcido</string>
 	<key>noisy edges</key>
 	<string>bordas com ruído</string>
+	<key>not a Hue recipe index</key>
+	<string>não é um índice de receitas do Hue</string>
 	<key>on all apps Hue can change</key>
 	<string>em todos os apps que o Hue pode alterar</string>
 	<key>owner/name, one per line</key>
@@ -884,6 +1230,10 @@
 	<string>redefine em %@</string>
 	<key>this app</key>
 	<string>este app</string>
+	<key>too many entries</key>
+	<string>entradas demais</string>
+	<key>tuned by a recipe</key>
+	<string>ajustado por uma receita</string>
 	<key>weather.clear</key>
 	<string>Céu limpo</string>
 	<key>“%@” is not a list of numbers.</key>

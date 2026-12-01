@@ -124,10 +124,10 @@ public struct PhotoTheme: Codable, Hashable, Sendable, Identifiable {
         public var id: String { rawValue }
         public var label: String {
             switch self {
-            case .tint: String(localized: "Tint")
-            case .clearTinted: String(localized: "Clear Tinted")
-            case .duotone: String(localized: "Duotone")
-            case .glass: String(localized: "Photo glass")
+            case .tint: L("Tint")
+            case .clearTinted: L("Clear Tinted")
+            case .duotone: L("Duotone")
+            case .glass: L("Photo glass")
             }
         }
     }
@@ -225,8 +225,8 @@ public struct PhotoTheme: Codable, Hashable, Sendable, Identifiable {
         case notATheme, tooLarge
         public var errorDescription: String? {
             switch self {
-            case .notATheme: String(localized: "This file is not a Hue photo theme.")
-            case .tooLarge: String(localized: "The photo in this theme file is too large.")
+            case .notATheme: L("This file is not a Hue photo theme.")
+            case .tooLarge: L("The photo in this theme file is too large.")
             }
         }
     }

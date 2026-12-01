@@ -52,8 +52,8 @@ extension AppModel {
         guard let id = app(path)?.bundleID else { return }
         recipes.setDisabled(id, !on)
         recipesChanged(bundleIDs: [id])
-        status = on ? String(localized: "Using the recipe for \(app(path)?.name ?? id).")
-                    : String(localized: "Recipe turned off for \(app(path)?.name ?? id). Hue separates the glyph automatically.")
+        status = on ? L("Using the recipe for \(app(path)?.name ?? id).")
+                    : L("Recipe turned off for \(app(path)?.name ?? id). Hue separates the glyph automatically.")
     }
 
     /// Live tuning from the Tune panel.
@@ -91,26 +91,26 @@ extension AppModel {
 
     /// Installs the current tuning as this Mac's recipe for the app.
     func saveRecipe(_ path: String) {
-        guard let r = makeRecipe(path) else { status = String(localized: "This app has no bundle ID, so it can't have a recipe."); return }
+        guard let r = makeRecipe(path) else { status = L("This app has no bundle ID, so it can't have a recipe."); return }
         do {
             try recipes.install(r.encoded(), origin: "local")
             recipesChanged(bundleIDs: [r.bundleID])
-            status = String(localized: "Saved a recipe for \(r.name ?? r.bundleID). Hue uses it whenever you style this app.")
+            status = L("Saved a recipe for \(r.name ?? r.bundleID). Hue uses it whenever you style this app.")
         } catch { status = error.localizedDescription }
     }
 
     func exportRecipe(_ path: String) {
         guard let r = makeRecipe(path), let data = try? r.encoded() else {
-            status = String(localized: "This app has no bundle ID, so it can't have a recipe."); return
+            status = L("This app has no bundle ID, so it can't have a recipe."); return
         }
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.json]
         panel.nameFieldStringValue = "\(r.bundleID).json"
-        panel.message = String(localized: "A recipe holds only numbers, colors and text — no icons or images. Share it in the Hue recipes catalog.")
+        panel.message = L("A recipe holds only numbers, colors and text — no icons or images. Share it in the Hue recipes catalog.")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             try data.write(to: url, options: .atomic)
-            status = String(localized: "Exported the recipe to \(url.lastPathComponent).")
+            status = L("Exported the recipe to \(url.lastPathComponent).")
         } catch { status = error.localizedDescription }
     }
 
@@ -130,7 +130,7 @@ extension AppModel {
             } catch { errors.append("\(url.lastPathComponent): \(error.localizedDescription)") }
         }
         if !ids.isEmpty { recipesChanged(bundleIDs: ids) }
-        status = (names.isEmpty ? "" : String(localized: "Installed recipes: \(names.joined(separator: ", ")). "))
+        status = (names.isEmpty ? "" : L("Installed recipes: \(names.joined(separator: ", ")). "))
             + errors.joined(separator: " ")
     }
 
@@ -142,7 +142,7 @@ extension AppModel {
             let data = try await RecipeCatalog.download(url, maxBytes: Recipe.maxBytes)
             let r = try recipes.install(data, origin: "url")
             recipesChanged(bundleIDs: [r.bundleID])
-            status = String(localized: "Installed the recipe for \(r.name ?? r.bundleID).")
+            status = L("Installed the recipe for \(r.name ?? r.bundleID).")
         } catch { status = error.localizedDescription }
     }
 
@@ -166,12 +166,12 @@ extension AppModel {
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.json]
         panel.nameFieldStringValue = "\(theme.name).hue-photo-theme.json"
-        panel.message = includePhoto ? String(localized: "The file includes your photo. Share it only if you may share the picture.")
-                                     : String(localized: "The file includes only the colors, not the photo.")
+        panel.message = includePhoto ? L("The file includes your photo. Share it only if you may share the picture.")
+                                     : L("The file includes only the colors, not the photo.")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             try theme.exported(includePhoto: includePhoto).write(to: url, options: .atomic)
-            status = String(localized: "Exported “\(theme.name)” to \(url.lastPathComponent).")
+            status = L("Exported “\(theme.name)” to \(url.lastPathComponent).")
         } catch { status = error.localizedDescription }
     }
 
@@ -184,7 +184,7 @@ extension AppModel {
             guard size <= PhotoTheme.maxPhotoBytes * 2 else { throw PhotoTheme.FileError.tooLarge }
             let t = try PhotoThemeStore.shared.importFile(Data(contentsOf: url))
             reloadPhotoThemes()
-            status = String(localized: "Imported the photo theme “\(t.name)”. Pick it under Theme › Photo.")
+            status = L("Imported the photo theme “\(t.name)”. Pick it under Theme › Photo.")
         } catch { status = error.localizedDescription }
     }
 
@@ -203,7 +203,7 @@ extension AppModel {
         skippedLowQuality = []
         previewedThemeID = nil
         feedback = nil
-        status = String(localized: "Previewing a photo mosaic on \(ordered.count) apps. Nothing is changed until you press Apply.")
+        status = L("Previewing a photo mosaic on \(ordered.count) apps. Nothing is changed until you press Apply.")
         Task { await renderPreviews(ordered) }
     }
 
@@ -230,7 +230,7 @@ extension AppModel {
     func choosePhoto() -> String? {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = CustomImageStore.importTypes
-        panel.message = String(localized: "Choose a photo you own or may use.")
+        panel.message = L("Choose a photo you own or may use.")
         guard panel.runModal() == .OK, let url = panel.url else { return nil }
         return storePhoto(url)
     }

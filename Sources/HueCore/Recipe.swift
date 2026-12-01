@@ -19,10 +19,10 @@ public struct GlyphTuning: Codable, Hashable, Sendable {
         public var id: String { rawValue }
         public var label: String {
             switch self {
-            case .auto: String(localized: "Automatic")
-            case .color: String(localized: "By color")
-            case .luminance: String(localized: "Brightest parts")
-            case .alpha: String(localized: "Icon shape")
+            case .auto: L("Automatic")
+            case .color: L("By color")
+            case .luminance: L("Brightest parts")
+            case .alpha: L("Icon shape")
             }
         }
     }
@@ -90,20 +90,20 @@ public enum GlassMaterial: String, Codable, CaseIterable, Sendable, Identifiable
     public var id: String { rawValue }
     public var label: String {
         switch self {
-        case .frosted: String(localized: "Frosted")
-        case .fluted: String(localized: "Fluted")
-        case .prism: String(localized: "Prism")
-        case .dew: String(localized: "Dew")
-        case .photo: String(localized: "Photo glass")
+        case .frosted: L("Frosted")
+        case .fluted: L("Fluted")
+        case .prism: L("Prism")
+        case .dew: L("Dew")
+        case .photo: L("Photo glass")
         }
     }
     public var summary: String {
         switch self {
-        case .frosted: String(localized: "Smooth frosted glass (the classic Clear look).")
-        case .fluted: String(localized: "Vertical reeded glass: ribs bend the glyph into stripes.")
-        case .prism: String(localized: "Rainbow dispersion along the edges.")
-        case .dew: String(localized: "Water droplets on the glass.")
-        case .photo: String(localized: "A photo of yours behind frosted glass.")
+        case .frosted: L("Smooth frosted glass (the classic Clear look).")
+        case .fluted: L("Vertical reeded glass: ribs bend the glyph into stripes.")
+        case .prism: L("Rainbow dispersion along the edges.")
+        case .dew: L("Water droplets on the glass.")
+        case .photo: L("A photo of yours behind frosted glass.")
         }
     }
     /// Styles that can use a material.
@@ -211,7 +211,7 @@ public enum RecipeValidator {
         public var problems: [String]
         public init(_ problems: [String]) { self.problems = problems }
         public var errorDescription: String? {
-            String(localized: "This recipe isn't valid: ") + problems.prefix(4).joined(separator: "; ")
+            L("This recipe isn't valid: ") + problems.prefix(4).joined(separator: "; ")
         }
     }
 
@@ -458,7 +458,7 @@ public final class RecipeStore: @unchecked Sendable {
         case tooNew(String)
         public var errorDescription: String? {
             switch self {
-            case .tooNew(let v): String(localized: "This recipe needs Hue \(v) or later.")
+            case .tooNew(let v): L("This recipe needs Hue \(v) or later.")
             }
         }
     }
@@ -535,17 +535,17 @@ public struct RecipeIndex: Codable, Hashable, Sendable {
     public enum IndexError: LocalizedError {
         case invalid(String)
         public var errorDescription: String? {
-            switch self { case .invalid(let why): String(localized: "The recipe catalog isn't valid: \(why)") }
+            switch self { case .invalid(let why): L("The recipe catalog isn't valid: \(why)") }
         }
     }
 
     public static func decode(_ data: Data) throws -> RecipeIndex {
-        guard data.count <= maxBytes else { throw IndexError.invalid("larger than 1 MB") }
+        guard data.count <= maxBytes else { throw IndexError.invalid(L("larger than 1 MB")) }
         guard let idx = try? JSONDecoder().decode(RecipeIndex.self, from: data), idx.format == formatID else {
-            throw IndexError.invalid("not a Hue recipe index")
+            throw IndexError.invalid(L("not a Hue recipe index"))
         }
-        guard idx.version == 1 else { throw IndexError.invalid("made for a newer Hue (version \(idx.version))") }
-        guard idx.recipes.count <= maxEntries else { throw IndexError.invalid("too many entries") }
+        guard idx.version == 1 else { throw IndexError.invalid(L("made for a newer Hue (version \(idx.version))")) }
+        guard idx.recipes.count <= maxEntries else { throw IndexError.invalid(L("too many entries")) }
         // Drop entries that could point outside the catalog or are malformed, instead of failing the whole index.
         var clean = idx
         clean.recipes = idx.recipes.filter { e in
@@ -562,10 +562,10 @@ public enum RecipeCatalog {
         case badURL, tooLarge, checksum, http(Int)
         public var errorDescription: String? {
             switch self {
-            case .badURL: String(localized: "Use an https:// address for the recipe catalog.")
-            case .tooLarge: String(localized: "The download is larger than Hue allows for recipes.")
-            case .checksum: String(localized: "The recipe doesn't match the catalog's checksum.")
-            case .http(let code): String(localized: "The server answered with error \(code).")
+            case .badURL: L("Use an https:// address for the recipe catalog.")
+            case .tooLarge: L("The download is larger than Hue allows for recipes.")
+            case .checksum: L("The recipe doesn't match the catalog's checksum.")
+            case .http(let code): L("The server answered with error \(code).")
             }
         }
     }

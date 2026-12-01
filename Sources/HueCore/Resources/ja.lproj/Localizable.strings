@@ -10,20 +10,36 @@
 	<string>%@ / %@ GB</string>
 	<key>%@ GB used</key>
 	<string>%@ GB 使用中</string>
+	<key>%@ glass</key>
+	<string>%@ガラス</string>
 	<key>%@ is selected</key>
 	<string>%@ を選択中</string>
 	<key>%@ total</key>
 	<string>合計 %@</string>
+	<key>%@ · rev %lld%@</key>
+	<string>%@ · 第%lld版%@</string>
+	<key>%lld apps</key>
+	<string>%lld個のアプリ</string>
+	<key>%lld apps from your Dock, left to right (Hue only reads the Dock's settings).</key>
+	<string>Dock のアプリ %lld 個を左から順に並べます（Hue は Dock の設定を読むだけです）。</string>
 	<key>%lld changed · %lld failed</key>
 	<string>%lld個変更 · %lld個失敗</string>
+	<key>%lld checked apps</key>
+	<string>チェックした%lld個のアプリ</string>
 	<key>%lld could not be restored</key>
 	<string>%lld個を元に戻せませんでした</string>
 	<key>%lld failed (check App Management).</key>
 	<string>%lld個が失敗しました（アプリ管理を確認してください）。</string>
 	<key>%lld%% left this week</key>
 	<string>今週の残り %lld%%</string>
+	<key>%lld%% of the photo</key>
+	<string>写真の%lld%%</string>
 	<key>+%lldh</key>
 	<string>+%lld時間</string>
+	<key>1 app</key>
+	<string>1個のアプリ</string>
+	<key>1 checked app</key>
+	<string>チェックした1個のアプリ</string>
 	<key>24-hour time</key>
 	<string>24時間表示</string>
 	<key>7 days</key>
@@ -32,20 +48,34 @@
 	<string>カスタムウィジェットは、JSON をもとに数値・ゲージ・ラベル・棒グラフを表示します。JSON は、ここで追加するコマンド（JSON を出力するもの）か https:// の URL から取得します。Hue が実行するのは、追加して承認したソースだけです。コマンドはシェルを使わずに実行し（コマンド自体が /bin/sh の場合を除く）、制限時間を過ぎると停止します。また、変更されたコマンドは、もう一度承認するまで実行しません。</string>
 	<key>A macOS system app. macOS doesn't let any app change its icon.</key>
 	<string>macOS のシステムアプリです。macOS では、どのアプリもこのアイコンを変更できません。</string>
+	<key>A newer revision is in the catalog</key>
+	<string>カタログに新しい版があります</string>
+	<key>A photo of yours behind frosted glass.</key>
+	<string>自分の写真をすりガラス越しに。</string>
 	<key>A picture of yours in a glass frame.</key>
 	<string>お気に入りの写真をガラスのフレームに。</string>
+	<key>A recipe holds only numbers, colors and text — no icons or images. Share it in the Hue recipes catalog.</key>
+	<string>レシピに入るのは数値・色・テキストだけで、アイコンや画像は入りません。Hue のレシピカタログで共有できます。</string>
+	<key>A recipe tunes this app's glass glyph</key>
+	<string>レシピがこのアプリのガラスのグリフを調整しています</string>
+	<key>Accent %@ · glass %@</key>
+	<string>アクセント %@ · ガラス %@</string>
 	<key>Add</key>
 	<string>追加</string>
 	<key>Add Widget</key>
 	<string>ウィジェットを追加</string>
 	<key>Add a command or an https:// URL.</key>
 	<string>コマンドか https:// の URL を追加してください。</string>
+	<key>Add a photo theme file someone shared</key>
+	<string>共有された写真テーマのファイルを追加</string>
 	<key>Add a source (JSON)</key>
 	<string>ソースを追加（JSON）</string>
 	<key>Add a widget</key>
 	<string>ウィジェットを追加</string>
 	<key>Add and approve sources under “Custom data”.</key>
 	<string>「カスタムデータ」でソースを追加して承認してください。</string>
+	<key>Add app</key>
+	<string>アプリを追加</string>
 	<key>Add repositories (owner/name) in the widget's settings.</key>
 	<string>ウィジェットの設定でリポジトリ（owner/name）を追加してください。</string>
 	<key>Add your first widget</key>
@@ -56,6 +86,8 @@
 	<string>変更後</string>
 	<key>After app updates</key>
 	<string>アプリのアップデート後</string>
+	<key>All apps Hue can change</key>
+	<string>Hue で変更できるすべてのアプリ</string>
 	<key>All day</key>
 	<string>終日</string>
 	<key>All green</key>
@@ -106,6 +138,14 @@
 	<string>配置は「マイ・デスクトップウィジェット」にのみ適用されます。プリセットは常に中央に配置されます。</string>
 	<key>Auto re-apply is off.</key>
 	<string>自動再適用はオフです。</string>
+	<key>Automatic</key>
+	<string>自動</string>
+	<key>A–Z</key>
+	<string>A〜Z</string>
+	<key>Back to the plain style</key>
+	<string>通常のスタイルに戻す</string>
+	<key>Back to the recipe, or to automatic separation</key>
+	<string>レシピ、または自動の切り出しに戻す</string>
 	<key>Backdrop</key>
 	<string>背景</string>
 	<key>Background picture</key>
@@ -122,8 +162,20 @@
 	<string>ぼかした壁紙</string>
 	<key>Book: chapter 4</key>
 	<string>読書：第4章</string>
+	<key>Brightest parts</key>
+	<string>明るい部分</string>
+	<key>Browse community recipes that tune how app glyphs are separated</key>
+	<string>アプリのグリフの切り出し方を調整する、みんなのレシピを見る</string>
+	<key>Browse recipes</key>
+	<string>レシピを見る</string>
+	<key>Browse recipes downloads this index.json (https only) and keeps a copy for offline use. Recipes are checked against the recipe schema and their checksums; they contain only numbers, colors and text, and Hue never runs anything from them.</key>
+	<string>「レシピを見る」はこの index.json を読み込み（https のみ）、オフライン用にコピーを残します。レシピはスキーマとチェックサムで確かめます。中身は数値・色・テキストだけで、Hue がレシピから何かを実行することはありません。</string>
+	<key>Browse recipes…</key>
+	<string>レシピを見る…</string>
 	<key>Builds</key>
 	<string>ビルド</string>
+	<key>By color</key>
+	<string>色で選ぶ</string>
 	<key>By default only the clock, weather, system and photo widgets are shown. Calendar is redacted to a count (“3 events today”, no titles). Coding plan usage, GitHub and custom JSON widgets are hidden until you turn them on.</key>
 	<string>デフォルトでは、時計・天気・システム・写真のウィジェットだけが表示されます。カレンダーは件数だけの表示になります（「今日の予定 3件」、タイトルなし）。コーディングプランの使用量・GitHub・カスタム JSON のウィジェットは、オンにするまで表示されません。</string>
 	<key>CPU</key>
@@ -142,8 +194,16 @@
 	<string>キャンセルしました。アイコンは変更されていません。</string>
 	<key>Caption</key>
 	<string>キャプション</string>
+	<key>Catalog URL</key>
+	<string>カタログの URL</string>
+	<key>Catalog: %@</key>
+	<string>カタログ：%@</string>
 	<key>Centered</key>
 	<string>中央</string>
+	<key>Change it in Hue › Settings › Recipes</key>
+	<string>Hue › 設定 › レシピ で変更できます</string>
+	<key>Change photo…</key>
+	<string>写真を変更…</string>
 	<key>Charging</key>
 	<string>充電中</string>
 	<key>Check again</key>
@@ -152,14 +212,22 @@
 	<string>アプリにチェックを入れると、それらのアプリだけでテーマをプレビューできます</string>
 	<key>Check the previews</key>
 	<string>プレビューを確認</string>
+	<key>Checked apps (or the first 10 apps Hue can change), A–Z.</key>
+	<string>チェックしたアプリ（なければ Hue で変更できる最初の10個）を A〜Z 順に。</string>
 	<key>Chess club</key>
 	<string>チェスクラブ</string>
+	<key>Choose a photo first.</key>
+	<string>先に写真を選んでください。</string>
+	<key>Choose a photo you own or may use.</key>
+	<string>自分の写真か、使ってよい写真を選んでください。</string>
 	<key>Choose a picture in Hue › Desktop Widgets.</key>
 	<string>Hue › デスクトップウィジェット で写真を選んでください。</string>
 	<key>Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).</key>
 	<string>自分が所有しているか、使用が許可されている画像を選んでください（PNG、JPEG、HEIC、SVG、ICNS）。</string>
 	<key>Choose another image</key>
 	<string>別の画像を選択</string>
+	<key>Choose photo…</key>
+	<string>写真を選ぶ…</string>
 	<key>Choose which apps are listed</key>
 	<string>表示するアプリを選択</string>
 	<key>Choose…</key>
@@ -170,6 +238,8 @@
 	<string>クリア</string>
 	<key>Clear Dark</key>
 	<string>クリアダーク</string>
+	<key>Clear Tinted</key>
+	<string>クリア＋着色</string>
 	<key>Clear styles may not look good for this app — try Tint or Mono, or import your own image.</key>
 	<string>このアプリにはクリア系のスタイルが合わないかもしれません。色合いやモノを試すか、自分の画像を読み込んでください。</string>
 	<key>Click **Open System Settings** below.</key>
@@ -192,14 +262,22 @@
 	<string>時計＋天気</string>
 	<key>Clock, Weather + System</key>
 	<string>時計・天気＋システム</string>
+	<key>Close</key>
+	<string>閉じる</string>
+	<key>Close without changes</key>
+	<string>変更せずに閉じる</string>
 	<key>Cloudy</key>
 	<string>くもり</string>
 	<key>Coding plan usage (ccbar)</key>
 	<string>コーディングプランの使用量（ccbar）</string>
 	<key>Color</key>
 	<string>カラー</string>
+	<key>Colors: %lld</key>
+	<string>色の数：%lld</string>
 	<key>Come back to Hue. It checks again automatically.</key>
 	<string>Hue に戻ってください。自動的にもう一度確認します。</string>
+	<key>Community tuning for apps whose glass glyph needs help. Recipes are data only — no images, no code.</key>
+	<string>ガラスのグリフがうまく出ないアプリ向けの、みんなの調整です。レシピはデータだけで、画像もコードも入りません。</string>
 	<key>Copy the newest version and your current widgets</key>
 	<string>最新版と現在のウィジェットをコピー</string>
 	<key>Could not prepare the icon for %@.</key>
@@ -210,6 +288,8 @@
 	<string>自動再適用をオンにできませんでした：%@</string>
 	<key>Couldn't find “%@”.</key>
 	<string>「%@」が見つかりませんでした。</string>
+	<key>Couldn't load the catalog: %@</key>
+	<string>カタログを読み込めませんでした：%@</string>
 	<key>Couldn't save widgets: %@</key>
 	<string>ウィジェットを保存できませんでした：%@</string>
 	<key>Current step</key>
@@ -228,6 +308,8 @@
 	<string>ダーク</string>
 	<key>Data source</key>
 	<string>データソース</string>
+	<key>Delete</key>
+	<string>削除</string>
 	<key>Delete Hue's screen saver from this Mac</key>
 	<string>Hue のスクリーンセーバをこの Mac から削除</string>
 	<key>Deletes Hue.saver and the files it shows. If Hue is your screen saver now, pick another one in System Settings.</key>
@@ -238,14 +320,26 @@
 	<string>デスクトップウィジェット</string>
 	<key>Desktop widgets and the lock screen, in the style of your Hue theme</key>
 	<string>Hue のテーマに合わせたデスクトップウィジェットとロック画面</string>
+	<key>Dew</key>
+	<string>水滴</string>
 	<key>Digital</key>
 	<string>デジタル</string>
+	<key>Dock order</key>
+	<string>Dock の順</string>
 	<key>Dock restarted.</key>
 	<string>Dock を再起動しました。</string>
 	<key>Done</key>
 	<string>完了</string>
 	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
 	<string>完了しました。アイコンが変わりました。「すべて元に戻す」でいつでもオリジナルに戻せます。</string>
+	<key>Download one recipe file (up to 32 KB) and install it after checking it</key>
+	<string>レシピのファイルを1つ（32 KB まで）ダウンロードし、確かめてからインストール</string>
+	<key>Download the catalog again</key>
+	<string>カタログをもう一度ダウンロード</string>
+	<key>Download, check and install this recipe</key>
+	<string>このレシピをダウンロードし、確かめてインストール</string>
+	<key>Drag rows to reorder, or add and remove apps.</key>
+	<string>行をドラッグして並べ替えたり、アプリを追加・削除したりできます。</string>
 	<key>Drag widgets on the desktop; they snap to the grid. Positions are saved for each display.</key>
 	<string>デスクトップ上でウィジェットをドラッグすると、グリッドに吸着します。位置はディスプレイごとに保存されます。</string>
 	<key>Drawn by Hue</key>
@@ -254,8 +348,14 @@
 	<string>霧雨</string>
 	<key>Drop a PNG, JPEG, HEIC, SVG or ICNS here</key>
 	<string>PNG、JPEG、HEIC、SVG、ICNS をここにドロップ</string>
+	<key>Drop a photo here</key>
+	<string>ここに写真をドロップ</string>
 	<key>Duotone</key>
 	<string>デュオトーン</string>
+	<key>Each icon's plate shows one slice of your photo, so the apps side by side form the whole picture. The glyph stays on top in white glass.</key>
+	<string>アイコンの背景それぞれに写真の一部を映し、アプリを並べると一枚の写真になります。グリフは白いガラスで上に重ねます。</string>
+	<key>Enter an https:// address first.</key>
+	<string>先に https:// のアドレスを入力してください。</string>
 	<key>Error:</key>
 	<string>エラー：</string>
 	<key>Event</key>
@@ -272,16 +372,30 @@
 	<string>テーマを書き出す…</string>
 	<key>Export failed: %@</key>
 	<string>書き出せませんでした：%@</string>
+	<key>Export palette only…</key>
+	<string>パレットだけ書き出す…</string>
+	<key>Export recipe…</key>
+	<string>レシピを書き出す…</string>
 	<key>Export theme…</key>
 	<string>テーマを書き出す…</string>
+	<key>Exported the recipe to %@.</key>
+	<string>レシピを %@ に書き出しました。</string>
 	<key>Exported “%@” (apps: %lld).</key>
 	<string>「%@」を書き出しました（アプリ：%lld）。</string>
+	<key>Exported “%@” to %@.</key>
+	<string>「%@」を %@ に書き出しました。</string>
+	<key>Export…</key>
+	<string>書き出す…</string>
+	<key>Extra room around the glyph on the new glass plate.</key>
+	<string>新しいガラスの背景で、グリフのまわりに空ける余白。</string>
 	<key>Face</key>
 	<string>文字盤</string>
 	<key>Failed %lld: %@</key>
 	<string>%lld個失敗：%@</string>
 	<key>Filter</key>
 	<string>フィルタ</string>
+	<key>Fluted</key>
+	<string>リブ</string>
 	<key>Fog</key>
 	<string>霧</string>
 	<key>Follow Hue theme (%@)</key>
@@ -296,6 +410,8 @@
 	<string>Apple から無料で入手できます。Xcode にも含まれています。</string>
 	<key>Fresh week</key>
 	<string>新しい週</string>
+	<key>Frosted</key>
+	<string>すりガラス</string>
 	<key>Get Icon Composer</key>
 	<string>Icon Composer を入手</string>
 	<key>Getting started</key>
@@ -308,16 +424,22 @@
 	<string>GitHub から応答がありません。あとでもう一度試します。</string>
 	<key>GitHub stars</key>
 	<string>GitHub のスター</string>
+	<key>Glass</key>
+	<string>ガラス</string>
 	<key>Glass frame</key>
 	<string>ガラスのフレーム</string>
 	<key>Glass quality %lld/100</key>
 	<string>ガラスの品質 %lld/100</string>
+	<key>Glass quality %lld/100 · low</key>
+	<string>ガラスの品質 %lld/100 · 低</string>
 	<key>Glass quality %lld/100: %@</key>
 	<string>ガラスの品質 %lld/100：%@</string>
 	<key>Glyph</key>
 	<string>グリフ</string>
 	<key>Glyph color</key>
 	<string>グリフの色</string>
+	<key>Glyph from</key>
+	<string>グリフの取り出し方</string>
 	<key>Go back to the app's own icon shape</key>
 	<string>アプリ本来のアイコンの形に戻す</string>
 	<key>Got it</key>
@@ -328,6 +450,8 @@
 	<string>グリッド</string>
 	<key>H:%lld°  L:%lld°</key>
 	<string>最高%lld°  最低%lld°</string>
+	<key>Height</key>
+	<string>高さ</string>
 	<key>Hidden while locked</key>
 	<string>ロック中は非表示</string>
 	<key>Hide</key>
@@ -340,6 +464,10 @@
 	<string>この手順を隠す</string>
 	<key>Highlights</key>
 	<string>ハイライト</string>
+	<key>How different from the background a pixel must be to count as glyph. Lower keeps more.</key>
+	<string>ピクセルをグリフとみなすのに、背景とどれだけ違えばよいか。低いほど多く残ります。</string>
+	<key>How far from the glyph color a pixel may be and still count.</key>
+	<string>グリフの色からどこまで離れたピクセルまで含めるか。</string>
 	<key>Hue</key>
 	<string>Hue</string>
 	<key>Hue adds a screen saver with your widgets in Liquid Glass. Set up copies it to your Mac and opens Screen Saver settings, where you choose “Hue” yourself. Hue never changes your screen saver or lock settings.</key>
@@ -350,12 +478,16 @@
 	<string>Hue でこのアイコンを変更できます。</string>
 	<key>Hue can't read “%@” as an image. Use PNG, JPEG, HEIC, SVG or ICNS.</key>
 	<string>「%@」を画像として読み込めません。PNG、JPEG、HEIC、SVG、ICNS を使ってください。</string>
+	<key>Hue couldn't read your Dock's apps; using A–Z instead.</key>
+	<string>Dock のアプリを読み取れなかったため、A〜Z 順にしました。</string>
 	<key>Hue has no record of changing %@.</key>
 	<string>Hue が %@ を変更した記録はありません。</string>
 	<key>Hue looks the city up with Open-Meteo. It never uses your Mac's location.</key>
 	<string>Hue は Open-Meteo で都市を検索します。Mac の位置情報は使いません。</string>
 	<key>Hue only writes each app's Finder icon. It never changes the app's code, and **Restore all** puts every icon back.</key>
 	<string>Hue が書き換えるのは、各アプリの Finder のアイコンだけです。アプリのコードは変更せず、**すべて元に戻す** でいつでもすべてのアイコンを戻せます。</string>
+	<key>Hue picks %lld colors from your photo and makes a theme for icons and widgets. The theme file holds only the colors.</key>
+	<string>写真から %lld 色を選び、アイコンとウィジェットのテーマを作ります。テーマのファイルに入るのは色だけです。</string>
 	<key>Hue will re-apply your icons after app updates. Look for the palette in the menu bar.</key>
 	<string>アプリのアップデート後に Hue がアイコンを再適用します。メニューバーのパレットのアイコンが目印です。</string>
 	<key>Hue will run this every %lld s as you, with a time limit of %@ s:</key>
@@ -370,10 +502,14 @@
 	<string>アイコン</string>
 	<key>Icon Composer</key>
 	<string>Icon Composer</string>
+	<key>Icon shape</key>
+	<string>アイコンの形</string>
 	<key>Icon: the picture itself, fitted into the squircle. Glyph: the shape that Clear, Clear Dark, Tinted, Dark and Metal put on their glass plate.</key>
 	<string>アイコン：画像そのものを角丸の四角形に収めます。グリフ：クリア、クリアダーク、色合い調整、ダーク、メタルがガラスのプレートに載せる形です。</string>
 	<key>If the Dock still shows old icons, use Restart Dock.</key>
 	<string>Dock に古いアイコンが残っている場合は、「Dock を再起動」を使ってください。</string>
+	<key>Ignore border</key>
+	<string>ふちを無視</string>
 	<key>Image</key>
 	<string>画像</string>
 	<key>Images are copied into Hue's folder. Exported themes include them, so only use images you own or may share.</key>
@@ -382,16 +518,44 @@
 	<string>読み込んだ画像はテーマファイルに含まれますが、アプリのアイコン自体は含まれません。自分が所有する画像だけを共有してください。</string>
 	<key>Import Theme…</key>
 	<string>テーマを読み込む…</string>
+	<key>Import file…</key>
+	<string>ファイルから読み込む…</string>
+	<key>Import from URL</key>
+	<string>URL から読み込む</string>
+	<key>Import photo theme…</key>
+	<string>写真テーマを読み込む…</string>
+	<key>Import recipe…</key>
+	<string>レシピを読み込む…</string>
 	<key>Import theme…</key>
 	<string>テーマを読み込む…</string>
+	<key>Imported the photo theme “%@”. Pick it under Theme › Photo.</key>
+	<string>写真テーマ「%@」を読み込みました。テーマ › 写真 から選べます。</string>
 	<key>Imported “%@”. Apps previewed: %lld.</key>
 	<string>「%@」を読み込みました。プレビュー中のアプリ：%lld。</string>
+	<key>Import…</key>
+	<string>読み込む…</string>
 	<key>In **Privacy &amp; Security › App Management**, turn on **Hue**. (Use **+** to add it if it is not listed.)</key>
 	<string>**プライバシーとセキュリティ › アプリ管理** で **Hue** をオンにします（一覧にない場合は **+** で追加します）。</string>
 	<key>Include %lld anyway</key>
 	<string>%lld個をそのまま含める</string>
+	<key>Include the photo in exported files</key>
+	<string>書き出すファイルに写真を含める</string>
+	<key>Install</key>
+	<string>インストール</string>
 	<key>Install Hue's screen saver and open Screen Saver settings</key>
 	<string>Hue のスクリーンセーバをインストールして、スクリーンセーバの設定を開く</string>
+	<key>Install a recipe file</key>
+	<string>レシピのファイルをインストール</string>
+	<key>Install recipe files from disk</key>
+	<string>ディスクからレシピのファイルをインストール</string>
+	<key>Installed</key>
+	<string>インストール済み</string>
+	<key>Installed recipes: %@. </key>
+	<string>レシピをインストールしました：%@。</string>
+	<key>Installed the recipe for %@.</key>
+	<string>%@ のレシピをインストールしました。</string>
+	<key>Invert (use the background as the glyph)</key>
+	<string>反転（背景をグリフとして使う）</string>
 	<key>Its settings are deleted. You can add it again from the gallery.</key>
 	<string>設定は削除されます。ギャラリーからもう一度追加できます。</string>
 	<key>Label</key>
@@ -400,6 +564,12 @@
 	<string>大</string>
 	<key>Layout</key>
 	<string>レイアウト</string>
+	<key>Leave this app out</key>
+	<string>このアプリを外す</string>
+	<key>Leaves out the icon's edge: frames, rims and glows.</key>
+	<string>アイコンのふち（枠・縁・光彩）を除きます。</string>
+	<key>Left</key>
+	<string>左</string>
 	<key>Left out %lld that may not look good.</key>
 	<string>見栄えがよくない可能性がある%lld個を除外しました。</string>
 	<key>Light</key>
@@ -426,6 +596,14 @@
 	<string>ガラス品質：低</string>
 	<key>Lunch with Aki</key>
 	<string>Aki とランチ</string>
+	<key>Make a theme or a mosaic from one of your photos</key>
+	<string>自分の写真からテーマやモザイクを作る</string>
+	<key>Make everything glass</key>
+	<string>すべてをガラスに</string>
+	<key>Make everything glass: one material on every app Hue can change (apps whose glass would look poor are left out)</key>
+	<string>すべてをガラスに：Hue で変更できるすべてのアプリに同じ素材を使います（ガラスがきれいに出ないアプリは除きます）</string>
+	<key>Manual</key>
+	<string>手動</string>
 	<key>Medium</key>
 	<string>中</string>
 	<key>Memory</key>
@@ -446,6 +624,8 @@
 	<string>マイ Hue テーマ</string>
 	<key>My desktop widgets</key>
 	<string>マイ・デスクトップウィジェット</string>
+	<key>My photo</key>
+	<string>マイフォト</string>
 	<key>Needs password</key>
 	<string>パスワードが必要</string>
 	<key>Needs password: macOS asks for your Mac password when you apply</key>
@@ -466,6 +646,12 @@
 	<string>今日の予定はありません</string>
 	<key>No more events</key>
 	<string>これ以降の予定はありません</string>
+	<key>No recipe for this app. Tune the glyph below, or find one in Browse recipes.</key>
+	<string>このアプリのレシピはありません。下でグリフを調整するか、「レシピを見る」で探してください。</string>
+	<key>No recipes</key>
+	<string>レシピはありません</string>
+	<key>No recipes for your apps yet</key>
+	<string>あなたのアプリのレシピはまだありません</string>
 	<key>No result from the helper.</key>
 	<string>ヘルパーから結果が返されませんでした。</string>
 	<key>No value at “%@”.</key>
@@ -482,12 +668,16 @@
 	<string>未インストール：%lld。</string>
 	<key>Not now</key>
 	<string>今はしない</string>
+	<key>Not on this Mac</key>
+	<string>この Mac にはありません</string>
 	<key>Not set</key>
 	<string>未設定</string>
 	<key>Nothing scheduled</key>
 	<string>予定はありません</string>
 	<key>Nothing to restore: Hue hasn't changed any icons yet.</key>
 	<string>元に戻すものはありません。Hue はまだアイコンを変更していません。</string>
+	<key>Nothing tuned yet.</key>
+	<string>まだ何も調整していません。</string>
 	<key>Nothing yet</key>
 	<string>まだありません</string>
 	<key>Now</key>
@@ -498,6 +688,10 @@
 	<string>OK：</string>
 	<key>Off by default: Hue draws every style itself. If you turn this on and Icon Composer is on your Mac (it comes with Xcode, or as a free app from Apple), Hue asks Apple's own tool to draw Clear, Clear Dark, Tinted and Dark. Hue doesn't include or download any Apple tools.</key>
 	<string>デフォルトではオフです。Hue はすべてのスタイルを自分で描画します。これをオンにして、Mac に Icon Composer がある場合（Xcode に付属しているほか、Apple から無料のアプリとしても入手できます）、クリア、クリアダーク、色合い調整、ダークの描画を Apple 純正のツールに任せます。Hue に Apple のツールは含まれておらず、ダウンロードもしません。</string>
+	<key>Off: the theme file holds only the palette. On: the photo is embedded too.</key>
+	<string>オフ：テーマのファイルにはパレットだけが入ります。オン：写真も入ります。</string>
+	<key>Offline: showing the catalog from %@.</key>
+	<string>オフライン：%@ 時点のカタログを表示しています。</string>
 	<key>Older styles (Metal)</key>
 	<string>以前のスタイル（メタル）</string>
 	<key>On battery</key>
@@ -512,10 +706,14 @@
 	<string>内容を理解しているコマンドだけを承認してください。</string>
 	<key>Only apps Hue can change</key>
 	<string>Hue で変更できるアプリのみ</string>
+	<key>Only apps on this Mac</key>
+	<string>この Mac のアプリだけ</string>
 	<key>Only https:// URLs are allowed (%@).</key>
 	<string>使用できるのは https:// の URL だけです（%@）。</string>
 	<key>Only needed above 60 requests an hour. Stored in your Keychain; a read-only token without scopes is enough.</key>
 	<string>1時間に60回を超えるリクエストをする場合にのみ必要です。キーチェーンに保存されます。スコープなしの読み出し専用トークンで十分です。</string>
+	<key>Only part of the icon</key>
+	<string>アイコンの一部だけ</string>
 	<key>Open App Management settings</key>
 	<string>アプリ管理の設定を開く</string>
 	<key>Open App Management settings…</key>
@@ -538,8 +736,12 @@
 	<string>オプション</string>
 	<key>Options</key>
 	<string>オプション</string>
+	<key>Order</key>
+	<string>並び順</string>
 	<key>Original</key>
 	<string>オリジナル</string>
+	<key>Other photo…</key>
+	<string>ほかの写真…</string>
 	<key>Output is larger than 256 KB.</key>
 	<string>出力が 256 KB を超えています。</string>
 	<key>Owned by the system. macOS will ask for your Mac password when you apply (Hue never sees it).</key>
@@ -550,6 +752,8 @@
 	<string>PNG、JPEG、HEIC、SVG… Hue が専用のフォルダにコピーを保存します。</string>
 	<key>Padding</key>
 	<string>余白</string>
+	<key>Part of a photo mosaic</key>
+	<string>写真モザイクの一部</string>
 	<key>Partly cloudy</key>
 	<string>晴れ時々くもり</string>
 	<key>Pastel</key>
@@ -558,8 +762,16 @@
 	<string>アクセス許可</string>
 	<key>Photo</key>
 	<string>写真</string>
+	<key>Photo glass</key>
+	<string>写真ガラス</string>
+	<key>Photo mosaic</key>
+	<string>写真モザイク</string>
+	<key>Photo mosaic…</key>
+	<string>写真モザイク…</string>
 	<key>Pick a data source in the widget's settings.</key>
 	<string>ウィジェットの設定でデータソースを選んでください。</string>
+	<key>Pick a photo you own or may use</key>
+	<string>自分の写真か、使ってよい写真を選ぶ</string>
 	<key>Pick a theme</key>
 	<string>テーマを選択</string>
 	<key>Pick a theme or check some apps first.</key>
@@ -568,6 +780,14 @@
 	<string>テーマを選ぶと、アプリでプレビューできます。</string>
 	<key>Pick an image file</key>
 	<string>画像ファイルを選択</string>
+	<key>Pick another photo</key>
+	<string>別の写真を選ぶ</string>
+	<key>Pick at least two apps.</key>
+	<string>アプリを2つ以上選んでください。</string>
+	<key>Pick the part of the icon that holds the mark; Hue centers it on the glass.</key>
+	<string>マークのある部分を選ぶと、Hue がガラスの中央に置きます。</string>
+	<key>Pick the photo behind the glass</key>
+	<string>ガラスの奥に置く写真を選ぶ</string>
 	<key>Picture</key>
 	<string>画像</string>
 	<key>Plate tint</key>
@@ -580,16 +800,24 @@
 	<string>プリセットは常に中央に配置されます。変更するには「マイ・デスクトップウィジェット」を選んでください。</string>
 	<key>Press Apply to write the icons.</key>
 	<string>「適用」を押すとアイコンが書き込まれます。</string>
+	<key>Preview</key>
+	<string>プレビュー</string>
 	<key>Preview %@ for this app</key>
 	<string>このアプリで %@ をプレビュー</string>
 	<key>Preview %@. Nothing changes until you press Apply.</key>
 	<string>%@ をプレビューします。「適用」を押すまで何も変わりません。</string>
 	<key>Preview on</key>
 	<string>プレビューの背景</string>
+	<key>Preview on apps</key>
+	<string>アプリでプレビュー</string>
 	<key>Previewing %@.</key>
 	<string>%@ をプレビュー中。</string>
+	<key>Previewing a photo mosaic on %lld apps. Nothing is changed until you press Apply.</key>
+	<string>%lld 個のアプリで写真モザイクをプレビュー中です。「適用」を押すまで何も変わりません。</string>
 	<key>Previews the %@ theme on the checked apps</key>
 	<string>チェックしたアプリで %@ テーマをプレビューします</string>
+	<key>Prism</key>
+	<string>プリズム</string>
 	<key>Public repositories. Hue asks GitHub at most every 30 minutes and caches the counts.</key>
 	<string>公開リポジトリ。Hue が GitHub に問い合わせるのは最大で30分に1回で、数はキャッシュされます。</string>
 	<key>Put %@ on your desktop</key>
@@ -602,10 +830,14 @@
 	<string>オリジナルのアイコンに戻しますか？</string>
 	<key>Put back this app's original icon</key>
 	<string>このアプリのアイコンをオリジナルに戻す</string>
+	<key>Put the mosaic on these apps' previews. Nothing changes until you press Apply.</key>
+	<string>これらのアプリのプレビューにモザイクを載せます。「適用」を押すまで何も変わりません。</string>
 	<key>Quick start</key>
 	<string>クイックスタート</string>
 	<key>Rain</key>
 	<string>雨</string>
+	<key>Rainbow dispersion along the edges.</key>
+	<string>ふちに沿って虹色に分光します。</string>
 	<key>Re-applied %@ at %@.</key>
 	<string>%@ を %@ に再適用しました。</string>
 	<key>Re-apply all</key>
@@ -614,8 +846,22 @@
 	<string>アイコンを自動的に再適用</string>
 	<key>Re-apply now</key>
 	<string>今すぐ再適用</string>
+	<key>Recipe</key>
+	<string>レシピ</string>
+	<key>Recipe by %@</key>
+	<string>%@ のレシピ</string>
+	<key>Recipe installed</key>
+	<string>レシピをインストール済み</string>
+	<key>Recipe turned off for %@. Hue separates the glyph automatically.</key>
+	<string>%@ のレシピをオフにしました。グリフは Hue が自動で切り出します。</string>
+	<key>Recipes</key>
+	<string>レシピ</string>
 	<key>Redacted</key>
 	<string>概要のみ</string>
+	<key>Refresh</key>
+	<string>再読み込み</string>
+	<key>Remember this tuning for this app on this Mac. Hue uses it every time you style the app.</key>
+	<string>この Mac で、このアプリの調整を覚えておきます。アプリにスタイルを付けるたびに使います。</string>
 	<key>Remove</key>
 	<string>削除</string>
 	<key>Remove Hue's screen saver?</key>
@@ -642,6 +888,8 @@
 	<string>置き換える…</string>
 	<key>Repositories</key>
 	<string>リポジトリ</string>
+	<key>Reset</key>
+	<string>リセット</string>
 	<key>Reset template</key>
 	<string>テンプレートをリセット</string>
 	<key>Reset — fresh week</key>
@@ -664,14 +912,30 @@
 	<string>デスクトップと同じ</string>
 	<key>Save</key>
 	<string>保存</string>
+	<key>Save and preview</key>
+	<string>保存してプレビュー</string>
+	<key>Save as recipe</key>
+	<string>レシピとして保存</string>
 	<key>Save it in your Keychain</key>
 	<string>キーチェーンに保存</string>
+	<key>Save the theme and preview it on your apps. Nothing changes until you press Apply.</key>
+	<string>テーマを保存し、アプリでプレビューします。「適用」を押すまで何も変わりません。</string>
+	<key>Save the theme as a file to share</key>
+	<string>共有用にテーマをファイルとして保存</string>
+	<key>Save the tuning as a small JSON file (no images) to share or contribute to the catalog</key>
+	<string>調整を小さな JSON ファイル（画像なし）として保存し、共有やカタログへの投稿に使う</string>
 	<key>Save your changes</key>
 	<string>変更を保存</string>
+	<key>Saved a recipe for %@. Hue uses it whenever you style this app.</key>
+	<string>%@ のレシピを保存しました。このアプリにスタイルを付けるたびに使います。</string>
 	<key>Saved in Keychain</key>
 	<string>キーチェーンに保存済み</string>
+	<key>Saved photo themes</key>
+	<string>保存した写真テーマ</string>
 	<key>Screen saver installed</key>
 	<string>スクリーンセーバをインストールしました</string>
+	<key>Search</key>
+	<string>検索</string>
 	<key>Search apps</key>
 	<string>アプリを検索</string>
 	<key>Select a widget in the list first.</key>
@@ -706,6 +970,8 @@
 	<string>サイズ</string>
 	<key>Small</key>
 	<string>小</string>
+	<key>Smooth frosted glass (the classic Clear look).</key>
+	<string>なめらかなすりガラス（定番のクリアの見た目）。</string>
 	<key>Snow</key>
 	<string>雪</string>
 	<key>Star counts of public repositories (no account needed).</key>
@@ -714,6 +980,10 @@
 	<string>%@ 秒で停止しました（制限時間）。</string>
 	<key>Style</key>
 	<string>スタイル</string>
+	<key>Suggested: %@%@</key>
+	<string>おすすめ：%@%@</string>
+	<key>Switch this app to the recipe's suggested style</key>
+	<string>このアプリをレシピのおすすめのスタイルにする</string>
 	<key>System</key>
 	<string>システム</string>
 	<key>System Settings › Screen Saver</key>
@@ -726,24 +996,58 @@
 	<string>ccbar（メニューバーのアプリ）が記録する7日間の使用量。ccbar が必要です。読み込むのはそのローカルファイルだけです。</string>
 	<key>The administrator prompt failed.</key>
 	<string>管理者確認に失敗しました。</string>
+	<key>The download is larger than Hue allows for recipes.</key>
+	<string>ダウンロードしたデータが、レシピとして許される大きさを超えています。</string>
+	<key>The file includes only the colors, not the photo.</key>
+	<string>ファイルに入るのは色だけで、写真は入りません。</string>
+	<key>The file includes your photo. Share it only if you may share the picture.</key>
+	<string>ファイルに写真が入ります。写真を共有してよい場合だけ共有してください。</string>
 	<key>The hue-helper tool is missing from Hue.app. Reinstall Hue.</key>
 	<string>Hue.app に hue-helper ツールがありません。Hue を再インストールしてください。</string>
 	<key>The output is not JSON.</key>
 	<string>出力が JSON ではありません。</string>
+	<key>The photo in this theme file is too large.</key>
+	<string>このテーマのファイルの写真は大きすぎます。</string>
+	<key>The recipe catalog isn't valid: %@</key>
+	<string>レシピカタログが正しくありません：%@</string>
+	<key>The recipe doesn't match the catalog's checksum.</key>
+	<string>レシピがカタログのチェックサムと一致しません。</string>
 	<key>The screen saver runs in Apple's sandboxed screen saver host. It has no network access or passwords of its own: Hue copies the layout, the last weather and GitHub values it fetched, and the pictures it needs into ~/Library/Application Support/Hue/LockScreen, and refreshes them while Hue runs.</key>
 	<string>スクリーンセーバは、Apple のサンドボックス化されたスクリーンセーバのホストで動作します。スクリーンセーバ自体はネットワークにアクセスできず、パスワードも持ちません。Hue がレイアウト、最後に取得した天気と GitHub の値、必要な画像を ~/Library/Application Support/Hue/LockScreen にコピーし、Hue の実行中に更新します。</string>
+	<key>The server answered with error %lld.</key>
+	<string>サーバーがエラー %lld を返しました。</string>
 	<key>Theme</key>
 	<string>テーマ</string>
+	<key>Theme from photo</key>
+	<string>写真からテーマ</string>
+	<key>Theme from photo…</key>
+	<string>写真からテーマ…</string>
+	<key>Theme name</key>
+	<string>テーマ名</string>
+	<key>Themes made from your photos</key>
+	<string>自分の写真から作ったテーマ</string>
 	<key>These apps' shapes can't be cut out cleanly, so Clear styles may look noisy or faint.</key>
 	<string>これらのアプリは形をきれいに切り抜けないため、クリア系のスタイルではノイズが出たり薄く見えたりすることがあります。</string>
+	<key>This app has no bundle ID, so it can't have a recipe.</key>
+	<string>このアプリにはバンドル ID がないため、レシピを使えません。</string>
+	<key>This app has no bundle ID.</key>
+	<string>このアプリにはバンドル ID がありません。</string>
 	<key>This app is owned by %@. macOS will ask for an administrator password when you apply; you type it into the system dialog, Hue never sees it.</key>
 	<string>このアプリの所有者は %@ です。適用するときに macOS が管理者パスワードを求めます。パスワードはシステムのダイアログに入力するので、Hue がそれを見ることはありません。</string>
+	<key>This file is not a Hue photo theme.</key>
+	<string>このファイルは Hue の写真テーマではありません。</string>
 	<key>This file is not a Hue theme.</key>
 	<string>このファイルは Hue のテーマではありません。</string>
 	<key>This is a macOS system app. macOS doesn't let any app change its icon.</key>
 	<string>これは macOS のシステムアプリです。macOS では、どのアプリもこのアイコンを変更できません。</string>
+	<key>This recipe isn't valid: </key>
+	<string>このレシピは正しくありません：</string>
+	<key>This recipe needs Hue %@ or later.</key>
+	<string>このレシピには Hue %@ 以降が必要です。</string>
 	<key>This theme was made by a newer Hue (format %lld).</key>
 	<string>このテーマは新しいバージョンの Hue で作成されています（フォーマット %lld）。</string>
+	<key>Threshold</key>
+	<string>しきい値</string>
 	<key>Thunderstorm</key>
 	<string>雷雨</string>
 	<key>Time and date, digital or analog, in any time zone.</key>
@@ -760,12 +1064,22 @@
 	<string>今日の日付と次の予定（追加するとカレンダーへのアクセスを求めます）。</string>
 	<key>Token (optional)</key>
 	<string>トークン（オプション）</string>
+	<key>Tolerance</key>
+	<string>許容範囲</string>
+	<key>Top</key>
+	<string>上</string>
+	<key>Tune an app in the inspector and use Export recipe… to contribute one.</key>
+	<string>インスペクタでアプリを調整し、「レシピを書き出す…」で投稿できます。</string>
+	<key>Tune glyph</key>
+	<string>グリフを調整</string>
 	<key>Turn Hue on in Privacy &amp; Security › App Management</key>
 	<string>プライバシーとセキュリティ › アプリ管理 で Hue をオンにしてください</string>
 	<key>Turn all desktop widgets on or off</key>
 	<string>すべてのデスクトップウィジェットのオン／オフ</string>
 	<key>Turn off auto re-apply</key>
 	<string>自動再適用をオフにする</string>
+	<key>Turn the recipe off to see Hue's automatic separation for this app</key>
+	<string>レシピをオフにして、このアプリでの Hue の自動の切り出しを見る</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>ウィジェットの設定で都市を入力してください。</string>
 	<key>Type or paste a token first</key>
@@ -778,6 +1092,8 @@
 	<string>取り消す</string>
 	<key>Undone. Original icons are back.</key>
 	<string>取り消しました。オリジナルのアイコンに戻りました。</string>
+	<key>Uninstall this recipe; Hue goes back to automatic separation</key>
+	<string>このレシピをアンインストールし、自動の切り出しに戻す</string>
 	<key>Units</key>
 	<string>単位</string>
 	<key>Unknown</key>
@@ -788,34 +1104,54 @@
 	<string>アプリをアップデートすると、通常はアプリが置き換えられてカスタムアイコンが消えます。これをオンにすると、ログイン時に小さな Hue のヘルパーが起動してメニューバーに常駐し、/Applications と ~/Applications を監視して、保存したスタイルを再適用します。管理者パスワードが必要なアプリは勝手に変更せず、代わりにメニューバーに表示します。</string>
 	<key>Usage · ccbar</key>
 	<string>使用量 · ccbar</string>
+	<key>Use</key>
+	<string>使う</string>
 	<key>Use Apple's renderer when Xcode/Icon Composer is installed (optional)</key>
 	<string>Xcode／Icon Composer がインストールされている場合は Apple のレンダラを使用（オプション）</string>
+	<key>Use an https:// address for the recipe catalog.</key>
+	<string>レシピカタログには https:// のアドレスを使ってください。</string>
 	<key>Use as</key>
 	<string>用途</string>
 	<key>Use either a command or a URL, not both.</key>
 	<string>コマンドか URL のどちらか一方を使ってください。</string>
+	<key>Use the default catalog</key>
+	<string>標準のカタログを使う</string>
 	<key>Use the full path of the program (e.g. /usr/bin/%@).</key>
 	<string>プログラムのフルパスを使ってください（例：/usr/bin/%@）。</string>
+	<key>Use the whole icon again</key>
+	<string>アイコン全体に戻す</string>
 	<key>Use your own image</key>
 	<string>自分の画像を使う</string>
+	<key>Using the recipe for %@.</key>
+	<string>%@ のレシピを使っています。</string>
 	<key>Using “%@” for %@. Press Apply to write it.</key>
 	<string>%2$@ に「%1$@」を使います。「適用」を押すと書き込まれます。</string>
+	<key>Vertical reeded glass: ribs bend the glyph into stripes.</key>
+	<string>縦のリブガラス：すじがグリフをしま模様に曲げます。</string>
 	<key>Waiting for ccbar…</key>
 	<string>ccbar を待っています…</string>
 	<key>Wallpaper</key>
 	<string>壁紙</string>
 	<key>Watching for app updates.</key>
 	<string>アプリのアップデートを監視しています。</string>
+	<key>Water droplets on the glass.</key>
+	<string>ガラスに水滴がつきます。</string>
 	<key>Weather</key>
 	<string>天気</string>
 	<key>Weather service returned no data.</key>
 	<string>天気サービスからデータが返されませんでした。</string>
 	<key>What the badges mean</key>
 	<string>バッジの意味</string>
+	<key>Where the glass glyph comes from. Automatic works for most icons; pick a color or the brightest parts when it doesn't.</key>
+	<string>ガラスのグリフをどこから取り出すか。たいていのアイコンは「自動」で大丈夫です。うまくいかないときは色か明るい部分を選んでください。</string>
+	<key>Whole icon</key>
+	<string>アイコン全体</string>
 	<key>Widgets</key>
 	<string>ウィジェット</string>
 	<key>Widgets that show numbers from your own command or URL</key>
 	<string>自分のコマンドや URL の数値を表示するウィジェット</string>
+	<key>Width</key>
+	<string>幅</string>
 	<key>Working… please wait a moment.</key>
 	<string>処理中… しばらくお待ちください。</string>
 	<key>Write this icon now. You can restore the original any time.</key>
@@ -836,6 +1172,8 @@
 	<string>先に承認を求められます</string>
 	<key>Your limit has reset</key>
 	<string>上限がリセットされました</string>
+	<key>Your own recipes</key>
+	<string>自分のレシピ</string>
 	<key>Your sources</key>
 	<string>あなたのソース</string>
 	<key>background too busy to separate the glyph</key>
@@ -858,8 +1196,12 @@
 	<string>グリフが小さすぎます</string>
 	<key>hairline strokes turn faint in Clear</key>
 	<string>細い線はクリアで薄くなります</string>
+	<key>https://… recipe URL</key>
+	<string>https://… レシピの URL</string>
 	<key>in %@</key>
 	<string>あと %@</string>
+	<key>larger than 1 MB</key>
+	<string>1 MB を超えています</string>
 	<key>macOS asks for your administrator password. Hue never sees it.</key>
 	<string>macOS が管理者パスワードを求めます。Hue がそれを見ることはありません。</string>
 	<key>macOS blocks changes to this app until you turn Hue on in System Settings › Privacy &amp; Security › App Management.</key>
@@ -872,10 +1214,14 @@
 	<string>macOS が %@ のアイコンの変更を拒否しました。システム設定 › プライバシーとセキュリティ › アプリ管理 で Hue を許可してください。</string>
 	<key>macOS shows the screen saver before the lock screen and while it waits for your password, so **anyone at your Mac can see it**. Choose below what each widget shows there.</key>
 	<string>macOS はロック画面の前やパスワードの入力を待つあいだにスクリーンセーバを表示するので、**Mac の前にいる誰でも見ることができます**。各ウィジェットがそこで何を表示するかを下で選んでください。</string>
+	<key>made for a newer Hue (version %lld)</key>
+	<string>新しい Hue 向けです（バージョン %lld）</string>
 	<key>many colors or shading are lost in Clear</key>
 	<string>多くの色や陰影がクリアでは失われます</string>
 	<key>noisy edges</key>
 	<string>輪郭にノイズがあります</string>
+	<key>not a Hue recipe index</key>
+	<string>Hue のレシピ一覧ではありません</string>
 	<key>on all apps Hue can change</key>
 	<string>Hue で変更できるすべてのアプリで</string>
 	<key>owner/name, one per line</key>
@@ -884,6 +1230,10 @@
 	<string>あと %@ でリセット</string>
 	<key>this app</key>
 	<string>このアプリ</string>
+	<key>too many entries</key>
+	<string>項目が多すぎます</string>
+	<key>tuned by a recipe</key>
+	<string>レシピで調整済み</string>
 	<key>weather.clear</key>
 	<string>快晴</string>
 	<key>“%@” is not a list of numbers.</key>

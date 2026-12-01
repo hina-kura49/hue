@@ -31,7 +31,7 @@ struct PhotoDropZone: View {
                 VStack(spacing: 6) {
                     Image(systemName: "photo.on.rectangle.angled").font(.largeTitle).foregroundStyle(.secondary)
                     Text("Drop a photo here").font(.callout).foregroundStyle(.secondary)
-                    HueButton("Choose photo…", help: "Pick a photo you own or may use") { choose() }
+                    HueButton(L("Choose photo…"), help: L("Pick a photo you own or may use")) { choose() }
                 }
                 .frame(maxWidth: .infinity).frame(height: height)
                 .background(RoundedRectangle(cornerRadius: 14).strokeBorder(style: StrokeStyle(lineWidth: 1.2, dash: [5, 4]))
@@ -49,7 +49,7 @@ struct PhotoThemeSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var photoFile: String?
     @State private var count = 5
-    @State private var name = String(localized: "My photo")
+    @State private var name = L("My photo")
     @State private var variant: PhotoTheme.Variant = .clearTinted
     @State private var includePhoto = false
     @State private var previews: [String: NSImage] = [:]
@@ -58,7 +58,7 @@ struct PhotoThemeSheet: View {
     private var photo: CGImage? { photoFile.flatMap { CustomImageStore.shared.image(named: $0) } }
     private var theme: PhotoTheme? {
         guard photoFile != nil, !swatches.isEmpty else { return nil }
-        return PhotoTheme.make(name: name.isEmpty ? String(localized: "Photo") : name, palette: swatches.map(\.color), photoFile: photoFile)
+        return PhotoTheme.make(name: name.isEmpty ? L("Photo") : name, palette: swatches.map(\.color), photoFile: photoFile)
     }
 
     var body: some View {
@@ -77,7 +77,7 @@ struct PhotoThemeSheet: View {
                         HStack {
                             Stepper("Colors: \(count)", value: $count, in: 3...5).onChange(of: count) { extract() }
                             Spacer()
-                            HueButton("Other photo…", help: "Pick another photo") { if let f = model.choosePhoto() { setPhoto(f) } }
+                            HueButton(L("Other photo…"), help: L("Pick another photo")) { if let f = model.choosePhoto() { setPhoto(f) } }
                         }
                     }
                     paletteRow
@@ -100,15 +100,15 @@ struct PhotoThemeSheet: View {
             Toggle("Include the photo in exported files", isOn: $includePhoto).toggleStyle(.checkbox)
                 .help("Off: the theme file holds only the palette. On: the photo is embedded too.")
             HStack(spacing: 8) {
-                HueButton("Export…", unavailable: theme == nil ? String(localized: "Choose a photo first.") : nil,
-                          help: "Save the theme as a file to share") {
+                HueButton(L("Export…"), unavailable: theme == nil ? L("Choose a photo first.") : nil,
+                          help: L("Save the theme as a file to share")) {
                     if let t = theme { model.savePhotoTheme(t); model.exportPhotoTheme(t, includePhoto: includePhoto) }
                 }
-                HueButton("Import…", help: "Add a photo theme file someone shared") { model.importPhotoTheme() }
+                HueButton(L("Import…"), help: L("Add a photo theme file someone shared")) { model.importPhotoTheme() }
                 Spacer()
-                HueButton("Cancel", help: "Close without changes") { dismiss() }
-                HueButton("Save and preview", kind: .prominent, unavailable: theme == nil ? String(localized: "Choose a photo first.") : nil,
-                          help: "Save the theme and preview it on your apps. Nothing changes until you press Apply.") {
+                HueButton(L("Cancel"), help: L("Close without changes")) { dismiss() }
+                HueButton(L("Save and preview"), kind: .prominent, unavailable: theme == nil ? L("Choose a photo first.") : nil,
+                          help: L("Save the theme and preview it on your apps. Nothing changes until you press Apply.")) {
                     guard let t = theme else { return }
                     model.savePhotoTheme(t)
                     model.applyTheme(t.theme(variant))
@@ -195,7 +195,7 @@ struct PhotoThemeSheet: View {
         return HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Widgets").font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.8))
-                Text("21°").font(.title.weight(.semibold)).foregroundStyle(.white)
+                Text(verbatim: "21°").font(.title.weight(.semibold)).foregroundStyle(.white)
                 Capsule().fill(w.accentGradient).frame(height: 6)
             }
             .padding(12)
@@ -282,7 +282,7 @@ struct MosaicSheet: View {
                     List {
                         ForEach(Array(ordered.enumerated()), id: \.element) { i, p in
                             HStack(spacing: 8) {
-                                Text("\(i + 1)").font(.caption.monospacedDigit()).foregroundStyle(.secondary).frame(width: 20)
+                                Text(verbatim: "\(i + 1)").font(.caption.monospacedDigit()).foregroundStyle(.secondary).frame(width: 20)
                                 if let img = model.before[p] { Image(nsImage: img).resizable().frame(width: 20, height: 20) }
                                 Text(model.app(p)?.name ?? p).font(.callout)
                                 Spacer()
@@ -323,10 +323,10 @@ struct MosaicSheet: View {
             HStack {
                 Text(ordered.count == 1 ? LocalizedStringKey("1 app") : LocalizedStringKey("\(ordered.count) apps")).font(.callout).foregroundStyle(.secondary)
                 Spacer()
-                HueButton("Cancel", help: "Close without changes") { dismiss() }
-                HueButton("Preview on apps", kind: .prominent,
-                          unavailable: photo == nil ? String(localized: "Choose a photo first.") : ordered.count < 2 ? String(localized: "Pick at least two apps.") : nil,
-                          help: "Put the mosaic on these apps' previews. Nothing changes until you press Apply.") {
+                HueButton(L("Cancel"), help: L("Close without changes")) { dismiss() }
+                HueButton(L("Preview on apps"), kind: .prominent,
+                          unavailable: photo == nil ? L("Choose a photo first.") : ordered.count < 2 ? L("Pick at least two apps.") : nil,
+                          help: L("Put the mosaic on these apps' previews. Nothing changes until you press Apply.")) {
                     guard let f = photoFile else { return }
                     model.applyMosaic(photo: f, ordered: ordered)
                     dismiss()
@@ -349,10 +349,10 @@ struct MosaicSheet: View {
 
     private var orderNote: String {
         switch order {
-        case .dock: dockCount >= 2 ? String(localized: "\(dockCount) apps from your Dock, left to right (Hue only reads the Dock's settings).")
-                                  : String(localized: "Hue couldn't read your Dock's apps; using A–Z instead.")
-        case .alphabetical: String(localized: "Checked apps (or the first 10 apps Hue can change), A–Z.")
-        case .manual: String(localized: "Drag rows to reorder, or add and remove apps.")
+        case .dock: dockCount >= 2 ? L("\(dockCount) apps from your Dock, left to right (Hue only reads the Dock's settings).")
+                                  : L("Hue couldn't read your Dock's apps; using A–Z instead.")
+        case .alphabetical: L("Checked apps (or the first 10 apps Hue can change), A–Z.")
+        case .manual: L("Drag rows to reorder, or add and remove apps.")
         }
     }
 
@@ -411,7 +411,7 @@ struct MaterialPicker: View {
                 }
             }
             if current == .photo {
-                HueButton("Change photo…", help: "Pick the photo behind the glass") {
+                HueButton(L("Change photo…"), help: L("Pick the photo behind the glass")) {
                     if let f = model.choosePhoto() { var s = settings; s.materialPhoto = f; model.update(app.path, s) }
                 }
             }
