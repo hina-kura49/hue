@@ -52,6 +52,15 @@ struct ContentView: View {
                           ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
                 }
                 .help("Choose which apps are listed")
+                Button { model.activeSheet = .recipes } label: { Label("Recipes", systemImage: "list.bullet.rectangle") }
+                    .help("Browse community recipes that tune how app glyphs are separated")
+                Menu {
+                    Button("Theme from photo…") { model.activeSheet = .photoTheme }
+                    Button("Photo mosaic…") { model.activeSheet = .mosaic }
+                    Divider()
+                    Button("Import photo theme…") { model.importPhotoTheme() }
+                } label: { Label("Photo", systemImage: "photo.on.rectangle.angled") }
+                .help("Make a theme or a mosaic from one of your photos")
                 Button { openWindow(id: "widgets") } label: { Label("Widgets", systemImage: "square.grid.2x2") }
                     .help("Desktop widgets and the lock screen, in the style of your Hue theme")
                 Menu {
@@ -61,6 +70,9 @@ struct ContentView: View {
                     Divider()
                     Button("Import theme…") { model.importTheme() }
                     Button("Export theme…") { model.exportTheme() }
+                    Divider()
+                    Button("Browse recipes…") { model.activeSheet = .recipes }
+                    Button("Import recipe…") { model.importRecipeFile() }
                     Divider()
                     Button("App Management permission…") { model.showOnboarding = true }
                 } label: { Label("More", systemImage: "ellipsis.circle") }
@@ -74,6 +86,16 @@ struct ContentView: View {
         .background(HueWindowBackground(themeID: model.activeThemeID))
         .background(TransparentWindow())
         .sheet(isPresented: $model.showOnboarding) { OnboardingView().environmentObject(model) }
+        .sheet(item: $model.activeSheet) { sheet in
+            Group {
+                switch sheet {
+                case .recipes: RecipeBrowserView()
+                case .photoTheme: PhotoThemeSheet()
+                case .mosaic: MosaicSheet()
+                }
+            }
+            .environmentObject(model)
+        }
         .confirmationDialog("Put back the original icons?", isPresented: $confirmRestoreAll) {
             Button("Restore \(model.appliedPaths.count) app icons", role: .destructive) { model.restoreAll() }
             Button("Cancel", role: .cancel) {}
@@ -91,8 +113,15 @@ struct ContentView: View {
 
     /// Step 1: themes. The common themes are pills; Metal sits in "More".
     private var themeBar: some View {
-        HStack(spacing: 8) {
-            Text("Theme").font(.headline).fixedSize()
+        HStack(spacing: 10) {
+            // The scope sits under the title so the pills get the whole row and never run into it.
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Theme").font(.headline)
+                Text(model.included.isEmpty ? "All apps Hue can change" : "^[\(model.included.count) checked app](inflect: true)")
+                    .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    .help("Check apps to preview a theme on just those apps")
+            }
+            .fixedSize()
             // Scrolls sideways in narrow windows instead of pushing the layout wider.
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
@@ -106,15 +135,57 @@ struct ContentView: View {
                     .buttonStyle(.glassPill(selected: model.previewedThemeID == Theme.metal.id))
                     .fixedSize()
                     .help("Older styles (Metal)")
+                    photoThemeMenu
+                    glassMenu
                 }
                 .padding(.vertical, 3).padding(.horizontal, 2)
             }
             .layoutPriority(-1)
-            Text(model.included.isEmpty ? L("on all apps Hue can change") : L("on \(model.included.count) checked apps"))
-                .font(.callout).foregroundStyle(.secondary).lineLimit(1).fixedSize()
-                .help("Check apps to preview a theme on just those apps")
+            .clipped()
+            // A soft fade at the right edge shows that the row scrolls.
+            .mask(HStack(spacing: 0) { Color.black; LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: 18) })
         }
         .padding(.horizontal, 16).padding(.vertical, 10)
+    }
+
+    /// Saved photo themes and "Theme from photo…".
+    private var photoThemeMenu: some View {
+        let selected = model.previewedThemeID?.hasPrefix("photo:") == true
+        let current = model.previewedThemeID.flatMap(PhotoTheme.parseThemeID).flatMap { id in model.photoThemes.first { $0.id == id.id } }
+        return Menu {
+            ForEach(model.photoThemes) { t in
+                Menu(t.name) {
+                    ForEach(PhotoTheme.Variant.allCases) { v in
+                        Button(model.previewedThemeID == t.themeID(v) ? "✓ \(v.label)" : v.label) { model.applyTheme(t.theme(v)) }
+                    }
+                }
+            }
+            if !model.photoThemes.isEmpty { Divider() }
+            Button("Theme from photo…") { model.activeSheet = .photoTheme }
+            Button("Photo mosaic…") { model.activeSheet = .mosaic }
+        } label: { Text(current?.name ?? String(localized: "Photo")) }
+        .menuStyle(.button)
+        .buttonStyle(.glassPill(selected: selected))
+        .fixedSize()
+        .help("Themes made from your photos")
+    }
+
+    /// One click: a glass material on every app Hue can change.
+    private var glassMenu: some View {
+        let selected = model.previewedThemeID?.hasPrefix("glass-") == true
+        let current = model.previewedThemeID.flatMap { $0.hasPrefix("glass-") ? GlassMaterial(rawValue: String($0.dropFirst(6))) : nil }
+        return Menu {
+            Section("Make everything glass") {
+                ForEach(GlassMaterial.allCases) { m in
+                    Button(current == m ? "✓ \(m.label)" : m.label) { model.makeEverythingGlass(m) }
+                        .help(m.summary)
+                }
+            }
+        } label: { Text(current.map { String(localized: "\($0.label) glass") } ?? String(localized: "Glass")) }
+        .menuStyle(.button)
+        .buttonStyle(.glassPill(selected: selected))
+        .fixedSize()
+        .help("Make everything glass: one material on every app Hue can change (apps whose glass would look poor are left out)")
     }
 
     private func themePill(_ theme: Theme) -> some View {
@@ -285,6 +356,7 @@ struct AppCard: View {
                 Badge(text: L("Low glass"), symbol: "exclamationmark.triangle", color: .yellow).help(GlassQuality.advice)
             }
             if model.settings[app.path]?.custom != nil { Badge(text: L("Image"), symbol: "photo", color: .teal) }
+            if model.recipe(for: app.path) != nil { Badge(text: L("Recipe"), symbol: "list.bullet.rectangle", color: .indigo).help("A recipe tunes this app's glass glyph") }
             if model.lostPaths.contains(app.path) { Badge(text: L("Needs re-apply"), symbol: "arrow.clockwise", color: .red) }
             else if model.appliedPaths.contains(app.path) { Badge(text: L("Applied"), symbol: "checkmark", color: .green) }
         }
@@ -341,6 +413,7 @@ struct InspectorView: View {
     @AppStorage(BackdropTile.key) private var backdrop = PreviewSheet.Backdrop.wallpaper.rawValue
     @State private var showMoreStyles = false
     @State private var showImage = false
+    @State private var showTune = ProcessInfo.processInfo.environment["HUE_DEMO_TUNE"] != nil
 
     static let basicStyles: [IconStyle] = [.original, .tint, .monochrome, .clear, .clearDark, .tinted, .dark]
     static let advancedStyles: [IconStyle] = [.duotone, .glass]
@@ -459,6 +532,21 @@ struct InspectorView: View {
                         }
                         if s.style == .duotone {
                             ColorPicker("Highlights", selection: colorBinding(app.path, \.secondary), supportsOpacity: false)
+                        }
+                        if s.mosaic != nil {
+                            HStack {
+                                Label("Part of a photo mosaic", systemImage: "square.split.2x1").font(.callout)
+                                Spacer()
+                                HueButton("Remove", help: "Back to the plain style") { var n = s; n.mosaic = nil; model.update(app.path, n) }
+                            }
+                        } else if GlassMaterial.supports(s.style) {
+                            MaterialPicker(app: app, settings: s)
+                        }
+                        if s.style.usesPlate {
+                            DisclosureGroup("Tune glyph", isExpanded: Binding(get: { showTune }, set: { showTune = $0 })) {
+                                TuneSection(app: app, settings: s).padding(.top, 4)
+                            }
+                            .font(.callout)
                         }
                         if let q = model.lowQualityWarning(app.path) {
                             VStack(alignment: .leading, spacing: 4) {
@@ -580,6 +668,7 @@ struct OnboardingView: View {
 /// Settings window (Hue › Settings…).
 struct SettingsView: View {
     @EnvironmentObject var model: AppModel
+    @State private var catalogURL = UserDefaults.standard.string(forKey: RecipeStore.catalogURLKey) ?? ""
 
     var body: some View {
         Form {
@@ -609,6 +698,16 @@ struct SettingsView: View {
                 }
                 Text("Off by default: Hue draws every style itself. If you turn this on and Icon Composer is on your Mac (it comes with Xcode, or as a free app from Apple), Hue asks Apple's own tool to draw Clear, Clear Dark, Tinted and Dark. Hue doesn't include or download any Apple tools.")
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+            Section("Recipes") {
+                TextField("Catalog URL", text: $catalogURL, prompt: Text(RecipeStore.defaultCatalogURL))
+                    .onSubmit { UserDefaults.standard.set(catalogURL, forKey: RecipeStore.catalogURLKey) }
+                    .onChange(of: catalogURL) { UserDefaults.standard.set(catalogURL, forKey: RecipeStore.catalogURLKey) }
+                Text("Browse recipes downloads this index.json (https only) and keeps a copy for offline use. Recipes are checked against the recipe schema and their checksums; they contain only numbers, colors and text, and Hue never runs anything from them.")
+                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                if !catalogURL.isEmpty {
+                    Button("Use the default catalog") { catalogURL = "" }
+                }
             }
             Section("Permissions") {
                 LabeledContent("App Management") {
@@ -791,4 +890,10 @@ struct FlowLayout: Layout {
             y += h + spacing
         }
     }
+}
+
+/// Sheets shown over the main window.
+enum HueSheet: String, Identifiable {
+    case recipes, photoTheme = "photo-theme", mosaic
+    var id: String { rawValue }
 }
