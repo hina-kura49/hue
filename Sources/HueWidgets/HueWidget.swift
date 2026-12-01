@@ -23,6 +23,12 @@ public protocol HueWidget: Sendable {
     var sizes: [WidgetSize] { get }
     /// Settings the user can change; Hue builds the form from this list.
     var fields: [WidgetField] { get }
+    /// Widgets the user clicks (app launchers): their windows always take the mouse and sit above the desktop
+    /// icons, even when "Clicks pass through" is on.
+    var interactive: Bool { get }
+
+    /// False to draw the content without the glass panel behind it.
+    func showsPanel(_ ctx: WidgetContext) -> Bool
 
     /// Seconds between `load` calls for this instance.
     func refreshInterval(_ ctx: WidgetContext) -> TimeInterval
@@ -43,6 +49,8 @@ public extension HueWidget {
     func sample(_ ctx: WidgetContext) -> Value? { nil }
     var fields: [WidgetField] { [] }
     var sizes: [WidgetSize] { [.small, .medium] }
+    var interactive: Bool { false }
+    func showsPanel(_ ctx: WidgetContext) -> Bool { true }
 }
 
 /// One setting in a widget's schema.
@@ -87,10 +95,13 @@ public struct WidgetContext: Sendable {
     public var commands: [CommandWidgetSpec]
     /// True when drawing demo data for a screenshot or preview.
     public var isSample: Bool
+    /// The user's launcher sets (for the "launcher" module).
+    public var launchers: [LauncherSet]
 
     public init(instance: WidgetInstance, theme: WidgetTheme, fields: [WidgetField], commands: [CommandWidgetSpec] = [],
-                isSample: Bool = false) {
+                isSample: Bool = false, launchers: [LauncherSet] = []) {
         self.instance = instance; self.theme = theme; self.fields = fields; self.commands = commands; self.isSample = isSample
+        self.launchers = launchers
     }
 
     public var size: WidgetSize { instance.size }
@@ -114,6 +125,8 @@ public struct AnyHueWidget: Sendable, Identifiable {
     public let symbol: String
     public let sizes: [WidgetSize]
     public let fields: [WidgetField]
+    public let interactive: Bool
+    private let _showsPanel: @Sendable (WidgetContext) -> Bool
     private let _interval: @Sendable (WidgetContext) -> TimeInterval
     private let _prepare: @Sendable (WidgetContext) async -> String?
     private let _load: @Sendable (WidgetContext) async throws -> any Sendable
@@ -124,6 +137,8 @@ public struct AnyHueWidget: Sendable, Identifiable {
 
     public init<W: HueWidget>(_ w: W) {
         id = w.id; name = w.name; summary = w.summary; symbol = w.symbol; sizes = w.sizes; fields = w.fields
+        interactive = w.interactive
+        _showsPanel = { w.showsPanel($0) }
         _interval = { w.refreshInterval($0) }
         _prepare = { await w.prepare($0) }
         _load = { try await w.load($0) }
@@ -140,6 +155,7 @@ public struct AnyHueWidget: Sendable, Identifiable {
     }
 
     public func refreshInterval(_ ctx: WidgetContext) -> TimeInterval { max(1, _interval(ctx)) }
+    public func showsPanel(_ ctx: WidgetContext) -> Bool { _showsPanel(ctx) }
     public func prepare(_ ctx: WidgetContext) async -> String? { await _prepare(ctx) }
     public func load(_ ctx: WidgetContext) async throws -> any Sendable { try await _load(ctx) }
     public func sample(_ ctx: WidgetContext) -> (any Sendable)? { _sample(ctx) }
@@ -196,6 +212,7 @@ public struct WidgetRegistry: Sendable {
             AnyHueWidget(GitHubStarsWidget()),
             AnyHueWidget(CCBarWidget()),
             AnyHueWidget(CommandWidget()),
+            AnyHueWidget(LauncherWidget()),
         ])
     }()
 }

@@ -19,7 +19,7 @@ let package = Package(
         .target(name: "HueWidgets", dependencies: ["HueCore"]),
         .executableTarget(name: "Hue", dependencies: ["HueCore", "HueWidgets"]),
         .target(name: "HueSaver", dependencies: ["HueCore", "HueWidgets"], linkerSettings: [.linkedFramework("ScreenSaver")]),
-        .executableTarget(name: "huectl", dependencies: ["HueCore"]),
+        .executableTarget(name: "huectl", dependencies: ["HueCore", "HueWidgets"]),
         .testTarget(name: "HueCoreTests", dependencies: ["HueCore", "HueIconFS", "HueWidgets"]),
     ],
     swiftLanguageModes: [.v5]

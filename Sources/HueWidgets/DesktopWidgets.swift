@@ -75,17 +75,25 @@ public struct WidgetPanel: View {
     }
 
     public var body: some View {
-        let size = context.size.points()
+        let size = context.instance.points
         let bg = context.instance.background.flatMap { CustomImageStore.shared.image(named: $0) }.map { NSImage(cgImage: $0) }
-        GlassPanel(theme: context.theme, background: bg) {
-            if value == nil, let error {
-                WidgetMessage(symbol: "exclamationmark.triangle", text: error, theme: context.theme)
+        Group {
+            if module.showsPanel(context) {
+                GlassPanel(theme: context.theme, background: bg) { content }
             } else {
-                module.body(value, ctx: context)
+                content.foregroundStyle(context.theme.textColor)
             }
         }
         .frame(width: size.width, height: size.height)
         .environment(\.colorScheme, .dark)
+    }
+
+    @ViewBuilder private var content: some View {
+        if value == nil, let error {
+            WidgetMessage(symbol: "exclamationmark.triangle", text: error, theme: context.theme)
+        } else {
+            module.body(value, ctx: context)
+        }
     }
 }
 
@@ -110,6 +118,48 @@ final class WidgetWindow: NSPanel {
     }
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }
+}
+
+/// Takes the first click even though widget windows never become key, so buttons work with one click.
+/// It also reports the pointer to `hover` from its own always-active tracking area: SwiftUI's hover only works in
+/// the key window, and widget windows never become key.
+final class FirstMouseHostingView<Content: View>: NSHostingView<Content> {
+    var hover: WidgetHover?
+    private var tracking: NSTrackingArea?
+
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        guard hover != nil, tracking == nil else { return }
+        let area = NSTrackingArea(rect: .zero, options: [.activeAlways, .mouseMoved, .mouseEnteredAndExited, .inVisibleRect],
+                                  owner: self, userInfo: nil)
+        addTrackingArea(area)
+        tracking = area
+    }
+    override func mouseMoved(with event: NSEvent) { super.mouseMoved(with: event); report(event) }
+    override func mouseEntered(with event: NSEvent) { super.mouseEntered(with: event); report(event) }
+    override func mouseExited(with event: NSEvent) { super.mouseExited(with: event); hover?.point = nil }
+
+    private func report(_ event: NSEvent) {
+        let p = convert(event.locationInWindow, from: nil)
+        hover?.point = CGPoint(x: p.x, y: isFlipped ? p.y : bounds.height - p.y)
+    }
+}
+
+/// Where the pointer is over a widget (points from its top-left corner), nil when outside.
+@MainActor
+public final class WidgetHover: ObservableObject {
+    @Published public var point: CGPoint?
+    public init() {}
+}
+
+private struct WidgetHoverKey: EnvironmentKey { static let defaultValue: WidgetHover? = nil }
+public extension EnvironmentValues {
+    var widgetHover: WidgetHover? {
+        get { self[WidgetHoverKey.self] }
+        set { self[WidgetHoverKey.self] = newValue }
+    }
 }
 
 /// Transparent view on top of a widget in edit mode: drags the window and reports where it was dropped.
@@ -147,7 +197,7 @@ public extension NSScreen {
 /// Owns the desktop widget windows and the saved board.
 @MainActor
 public final class DesktopWidgetManager: ObservableObject {
-    @Published public private(set) var board: WidgetBoard
+    @Published public internal(set) var board: WidgetBoard
     @Published public var editing = false { didSet { refreshWindows() } }
     @Published public var lastMessage: String?
     /// Screenshot/demo mode: widgets show sample data and no permissions are requested.
@@ -159,11 +209,14 @@ public final class DesktopWidgetManager: ObservableObject {
     var runtimes: [UUID: WidgetRuntime] = [:]
     var lockScreenExport: Task<Void, Never>?
     private var observers: [NSObjectProtocol] = []
+    private var editLauncherHandler: ((UUID) -> Void)?
+    private var filterLayerStorage: DesktopFilterLayer?
 
     public init(registry: WidgetRegistry = .builtIn, store: WidgetBoardStore = WidgetBoardStore()) {
         self.registry = registry
         self.store = store
         board = store.load()
+        syncLauncherSizes()
         observers.append(NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification,
                                                                 object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.refreshWindows() }
@@ -173,16 +226,32 @@ public final class DesktopWidgetManager: ObservableObject {
         })
     }
 
-    public var hasVisibleWidgets: Bool { board.visible && !board.widgets.isEmpty }
+    public var hasVisibleWidgets: Bool { board.visible && (!board.widgets.isEmpty || board.desktopFilter.isActive) }
+
+    /// Called when the user picks "Edit Launcher…" on a launcher widget (the app opens its Launcher window).
+    public var onEditLauncher: ((UUID) -> Void)? {
+        get { editLauncherHandler }
+        set { editLauncherHandler = newValue }
+    }
+
+    /// The optional effect layer over the desktop picture.
+    public var filterLayer: DesktopFilterLayer {
+        if let f = filterLayerStorage { return f }
+        let f = DesktopFilterLayer(manager: self)
+        filterLayerStorage = f
+        return f
+    }
 
     public func context(for instance: WidgetInstance, sample: Bool = false) -> WidgetContext {
         WidgetContext(instance: instance, theme: WidgetTheme.named(instance.themeOverride ?? WidgetTheme.activeID),
-                      fields: registry.widget(instance.kind)?.fields ?? [], commands: board.commands, isSample: sample || demoMode)
+                      fields: registry.widget(instance.kind)?.fields ?? [], commands: board.commands, isSample: sample || demoMode,
+                      launchers: board.launchers)
     }
 
     // MARK: Editing the board
 
     func save() {
+        syncLauncherSizes()
         do { try store.save(board) } catch { lastMessage = L("Couldn't save widgets: \(error.localizedDescription)") }
         lockScreenChanged()
     }
@@ -190,7 +259,18 @@ public final class DesktopWidgetManager: ObservableObject {
     /// Adds a widget of `kind`. Permissions (e.g. Calendar) are requested here, not before.
     @discardableResult
     public func add(_ kind: String) async -> WidgetInstance? {
-        guard var inst = registry.makeInstance(kind), let module = registry.widget(kind) else { return nil }
+        if kind == LauncherWidget.kind { return addLauncherWidget() }
+        guard let inst = registry.makeInstance(kind), let module = registry.widget(kind) else { return nil }
+        let placed = place(inst)
+        if !demoMode, let problem = await module.prepare(context(for: placed)) { lastMessage = problem }
+        restart(placed.id)
+        return placed
+    }
+
+    /// Puts a new instance in the first free slot on the main display and saves it.
+    @discardableResult
+    func place(_ instance: WidgetInstance) -> WidgetInstance {
+        var inst = instance
         if let screen = NSScreen.main {
             inst.display = screen.displayKey
             inst.placements[screen.displayKey] = freeSlot(for: inst, on: screen)
@@ -198,8 +278,6 @@ public final class DesktopWidgetManager: ObservableObject {
         board.widgets.append(inst)
         save()
         refreshWindows()
-        if !demoMode, let problem = await module.prepare(context(for: inst)) { lastMessage = problem }
-        restart(inst.id)
         return inst
     }
 
@@ -244,7 +322,7 @@ public final class DesktopWidgetManager: ObservableObject {
     }
 
     /// The active Hue theme changed (a theme was applied to icons): restyle every widget.
-    public func themeChanged() { objectWillChange.send(); refreshWindows() }
+    public func themeChanged() { LauncherIconSource.clearCache(); objectWillChange.send(); refreshWindows() }
 
     // MARK: Windows
 
@@ -252,10 +330,10 @@ public final class DesktopWidgetManager: ObservableObject {
         let key = screen.displayKey
         let taken = board.widgets.compactMap { w -> CGRect? in
             guard w.id != inst.id, let p = w.placements[key] else { return nil }
-            let s = w.size.points()
+            let s = w.points
             return CGRect(x: p.x, y: p.y, width: s.width, height: s.height)
         }
-        return WidgetLayout.firstFree(size: inst.size.points(), taken: taken, in: screen.visibleFrame.size, grid: board.grid)
+        return WidgetLayout.firstFree(size: inst.points, taken: taken, in: screen.visibleFrame.size, grid: board.grid)
     }
 
     private func screen(for inst: WidgetInstance) -> NSScreen? {
@@ -264,11 +342,13 @@ public final class DesktopWidgetManager: ObservableObject {
 
     private func frame(for inst: WidgetInstance, on screen: NSScreen) -> NSRect {
         let vf = screen.visibleFrame
-        let size = inst.size.points()
+        let size = inst.points
         var p = inst.placements[screen.displayKey] ?? freeSlot(for: inst, on: screen)
         p = WidgetLayout.snap(p, size: size, grid: 1, in: vf.size)  // keep on screen after resolution changes
         return NSRect(x: vf.minX + p.x, y: vf.maxY - p.y - size.height, width: size.width, height: size.height)
     }
+
+    static let desktopIconLevel = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)
 
     private var desktopLevel: NSWindow.Level {
         board.clickThrough ? NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopWindow)) + 1)
@@ -277,6 +357,8 @@ public final class DesktopWidgetManager: ObservableObject {
 
     /// Creates, updates or closes windows to match the board.
     public func refreshWindows() {
+        filterLayer.refresh()
+        assignMissingPlacements()
         let wanted = board.visible ? board.widgets : []
         for (id, w) in windows where !wanted.contains(where: { $0.id == id }) {
             w.orderOut(nil); w.close(); windows[id] = nil
@@ -294,10 +376,15 @@ public final class DesktopWidgetManager: ObservableObject {
                 }
                 return r
             }()
-            let window = windows[inst.id] ?? WidgetWindow(size: inst.size.points())
+            let window = windows[inst.id] ?? WidgetWindow(size: inst.points)
             windows[inst.id] = window
-            let host = NSHostingView(rootView: WidgetHostView(module: module, context: context(for: inst), runtime: runtime, editing: editing))
-            host.frame = NSRect(origin: .zero, size: inst.size.points())
+            let hover = WidgetHover()
+            let host = FirstMouseHostingView(rootView: AnyView(
+                WidgetHostView(module: module, context: context(for: inst), runtime: runtime, editing: editing)
+                    .environment(\.launcherActions, launcherActions(for: inst))
+                    .environment(\.widgetHover, hover)))
+            host.hover = module.interactive ? hover : nil
+            host.frame = NSRect(origin: .zero, size: inst.points)
             host.safeAreaRegions = []  // borderless window: no title bar inset
             host.sizingOptions = []    // the widget size is fixed; never let content grow the view
             let container = NSView(frame: host.frame)
@@ -306,19 +393,34 @@ public final class DesktopWidgetManager: ObservableObject {
             overlay.isHidden = !editing
             container.addSubview(overlay)
             window.contentView = container
+            window.acceptsMouseMovedEvents = module.interactive
             window.setFrame(frame(for: inst, on: screen), display: true)
-            window.level = editing ? .floating : desktopLevel
-            window.ignoresMouseEvents = !editing && board.clickThrough
+            // Launchers are clicked, so they always sit above the desktop icons and take the mouse.
+            window.level = editing ? .floating : module.interactive ? Self.desktopIconLevel : desktopLevel
+            window.ignoresMouseEvents = !editing && board.clickThrough && !module.interactive
             let id = inst.id
             window.onDragEnd = { [weak self] origin in self?.dropped(id, at: origin) }
             window.orderFrontRegardless()
         }
     }
 
+    /// Widgets without a position on their display (e.g. from a hand-written widgets.json) get free slots one
+    /// after another, so they don't all land on the same spot.
+    private func assignMissingPlacements() {
+        var changed = false
+        for i in board.widgets.indices {
+            guard let screen = screen(for: board.widgets[i]), board.widgets[i].placements[screen.displayKey] == nil else { continue }
+            board.widgets[i].placements[screen.displayKey] = freeSlot(for: board.widgets[i], on: screen)
+            board.widgets[i].display = screen.displayKey
+            changed = true
+        }
+        if changed { try? store.save(board) }
+    }
+
     /// Snaps a dragged widget to the grid on the display it was dropped on and saves the position.
     private func dropped(_ id: UUID, at origin: NSPoint) {
         guard let i = board.widgets.firstIndex(where: { $0.id == id }) else { return }
-        let size = board.widgets[i].size.points()
+        let size = board.widgets[i].points
         let center = NSPoint(x: origin.x + size.width / 2, y: origin.y + size.height / 2)
         guard let screen = NSScreen.screens.first(where: { $0.frame.contains(center) }) ?? NSScreen.main else { return }
         let vf = screen.visibleFrame
@@ -343,6 +445,7 @@ public final class DesktopWidgetManager: ObservableObject {
 
     /// Closes all windows (e.g. when Hue quits).
     public func closeAll() {
+        filterLayerStorage?.close()
         for (_, w) in windows { w.orderOut(nil); w.close() }
         windows.removeAll()
         for (_, r) in runtimes { r.stop() }

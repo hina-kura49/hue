@@ -87,7 +87,8 @@ public enum SaverExport {
         var items: [SaverItem] = []
         var usedSpecs = Set<String>()
         for inst in source {
-            guard let module = registry.widget(inst.kind) else { continue }
+            // Launchers are for clicking: nothing to show on a locked screen.
+            guard let module = registry.widget(inst.kind), !module.interactive else { continue }
             switch LockPrivacy.visibility(of: inst) {
             case .hidden:
                 continue

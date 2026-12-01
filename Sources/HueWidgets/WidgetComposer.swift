@@ -41,7 +41,7 @@ public enum WidgetComposer {
             Image(decorative: wallpaper, scale: 1).resizable().frame(width: canvas.width, height: canvas.height)
             ForEach(items, id: \.instance.id) { item in
                 if let module = manager.registry.widget(item.instance.kind) {
-                    let size = item.instance.size.points()
+                    let size = item.instance.points
                     let rect = CGRect(origin: item.origin, size: size)
                     let backdrop: WidgetBackdrop = frosted(wallpaper, rect: rect, canvas: canvas).map { .image($0) } ?? .live
                     WidgetPanel(module: module, context: manager.context(for: item.instance, sample: true),

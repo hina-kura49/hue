@@ -25,13 +25,11 @@ func usage() -> Never {
       app-management                         Check whether macOS lets this process modify apps
       helper-script APP                      Print the admin script Hue would run (no changes)
       watcher enable EXE | disable | status  Manage the auto re-apply login item (EXE = Hue.app/Contents/MacOS/Hue)
-      home sample --out FILE.json [--preset grid|dock|panel] [--bg IMAGE | --color HEX[,HEX]] [--style S] [APP...]
-                                             Write a sample Home Screen layout (default apps: a few found in /Applications)
-      home preview --layout FILE --out PNG [--size WxH] [--scale N] [--debug-hotspots] [--time HH:MM]
-                                             Render a Home Screen picture (nothing on the Mac changes)
-      home hotspots --layout FILE [--size WxH] [--scale N]   Print the clickable rectangles (pixels, top-left origin)
-      home dock-plan --layout FILE           Print the exact Dock commands Apply would run (dry run)
-      home contact --out PNG IMAGE...        Put pictures side by side
+      launcher preview --out PNG [--wallpaper IMG] [--size WxH] [--style S] [--look icons|glass] [--filter blur:0.5] --set NAME=APP,APP …
+                                             Render launcher widgets on a wallpaper (nothing on the Mac changes)
+      launcher overlay --out PNG [--wallpaper IMG] [--style S] [--query TEXT] --set NAME=APP,APP …
+                                             Render the Home overlay
+      launcher hotkey SHORTCUT               Check a shortcut (e.g. control+option+space) against macOS's shortcuts
     --engine apple|hue   Liquid Glass styles: Hue's own renderer (default), or Apple's Icon Composer if you installed it
     Root-owned apps are changed through the macOS administrator prompt (you type your password there).
     APP is a bundle path, a name found in /Applications or ~/Applications, or an icon image file (.png/.svg/.icns…).
@@ -256,8 +254,8 @@ case "helper-script":
     print(AdminIconWriter.script(helper: AdminIconWriter.helperURL?.path ?? "hue-helper",
                                  commands: [.setIcon(app: app.path, source: "/tmp/prepared")], prompt: "Hue wants to change an icon."))
 
-case "home":
-    try HomeCommand.run(args)
+case "launcher":
+    try LauncherCommand.run(args)
 
 default:
     usage()

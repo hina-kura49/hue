@@ -206,10 +206,20 @@ struct WidgetGallery: View {
         .accessibilityLabel(w.name)
     }
 
+    /// A new instance for the gallery card; the launcher shows a sample set on its glass panel.
+    private func galleryInstance(_ w: AnyHueWidget) -> WidgetInstance? {
+        guard var inst = manager.registry.makeInstance(w.id) else { return nil }
+        if w.id == LauncherWidget.kind {
+            inst.options[LauncherLook.optionKey] = LauncherLook.glass.rawValue
+            inst.customSize = LauncherGeometry(set: LauncherWidget.sampleSet, look: .glass).size
+        }
+        return inst
+    }
+
     @ViewBuilder private func preview(_ w: AnyHueWidget) -> some View {
-        if let inst = manager.registry.makeInstance(w.id) {
+        if let inst = galleryInstance(w) {
             let ctx = manager.context(for: inst, sample: true)
-            let size = inst.size.points()
+            let size = inst.points
             let k = min(1, 200 / size.width, 112 / size.height)
             WidgetPanel(module: w, context: ctx, value: w.sample(ctx))
                 .environment(\.widgetBackdrop, .image(Self.wallpaper))
@@ -240,11 +250,24 @@ struct WidgetDetailView: View {
                     }
                 }
             }
-            Section("Look") {
-                Picker("Size", selection: binding(\.size)) {
-                    ForEach(module.sizes) { Text($0.label).tag($0) }
+            if instance.kind == LauncherWidget.kind {
+                Section(L("Launcher")) {
+                    Picker(L("Apps from"), selection: Binding(get: { instance.options[LauncherWidget.setKey] ?? "" },
+                                                            set: { var n = instance; n.options[LauncherWidget.setKey] = $0; manager.update(n) })) {
+                        ForEach(manager.board.launchers) { Text($0.name.isEmpty ? L("Untitled") : $0.name).tag($0.id.uuidString) }
+                    }
+                    Button(L("Edit Launcher…")) {
+                        AppDelegate.openLauncher(instance.options[LauncherWidget.setKey].flatMap(UUID.init(uuidString:)))
+                    }
                 }
-                .pickerStyle(.segmented)
+            }
+            Section("Look") {
+                if module.sizes.count > 1 {
+                    Picker("Size", selection: binding(\.size)) {
+                        ForEach(module.sizes) { Text($0.label).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                }
                 Picker("Theme", selection: binding(\.themeOverride)) {
                     Text("Follow Hue theme (\(WidgetTheme.named(WidgetTheme.activeID).name))").tag(String?.none)
                     ForEach(WidgetTheme.choices, id: \.id) { Text($0.name).tag(Optional($0.id)) }
@@ -287,7 +310,7 @@ struct WidgetPreview: View {
     private static let wallpaper = WidgetComposer.neutralWallpaper(size: CGSize(width: 400, height: 400), scale: 1)
 
     var body: some View {
-        let size = instance.size.points()
+        let size = instance.points
         let k = min(1, 220 / max(size.width, size.height))
         WidgetHostView(module: module, context: manager.context(for: instance), runtime: runtime)
             .environment(\.widgetBackdrop, .image(Self.wallpaper))

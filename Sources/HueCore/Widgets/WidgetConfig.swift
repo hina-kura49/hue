@@ -49,6 +49,8 @@ public struct WidgetInstance: Codable, Hashable, Sendable, Identifiable {
     public var placements: [String: WidgetPlacement]
     /// The display it was last placed on.
     public var display: String?
+    /// Exact size in points for widgets whose size follows their content (app launchers), instead of `size`.
+    public var customSize: CGSize?
 
     public init(id: UUID = UUID(), kind: String, size: WidgetSize, options: [String: String] = [:],
                 themeOverride: String? = nil, background: String? = nil,
@@ -57,6 +59,9 @@ public struct WidgetInstance: Codable, Hashable, Sendable, Identifiable {
         self.themeOverride = themeOverride; self.background = background
         self.placements = placements; self.display = display
     }
+
+    /// The widget's size in points on the desktop.
+    public var points: CGSize { customSize ?? size.points() }
 }
 
 /// All desktop widget settings, saved as `widgets.json` next to Hue's other files.
@@ -77,10 +82,16 @@ public struct WidgetBoard: Codable, Hashable, Sendable {
     public var commands: [CommandWidgetSpec] = []
     /// The lock screen saver's settings.
     public var saver = SaverSettings()
+    /// App launcher sets, shown by launcher widgets and the Home overlay.
+    public var launchers: [LauncherSet] = []
+    /// The shortcut that opens the Home overlay.
+    public var launcherHotkey = HotkeySetting()
+    /// The optional effect layer over the desktop picture.
+    public var desktopFilter = DesktopFilter()
 
     public init() {}
 
-    enum CodingKeys: String, CodingKey { case version, visible, clickThrough, grid, widgets, commands, saver }
+    enum CodingKeys: String, CodingKey { case version, visible, clickThrough, grid, widgets, commands, saver, launchers, launcherHotkey, desktopFilter }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -91,6 +102,9 @@ public struct WidgetBoard: Codable, Hashable, Sendable {
         widgets = try c.decodeIfPresent([WidgetInstance].self, forKey: .widgets) ?? []
         commands = try c.decodeIfPresent([CommandWidgetSpec].self, forKey: .commands) ?? []
         saver = (try? c.decodeIfPresent(SaverSettings.self, forKey: .saver)) ?? SaverSettings()
+        launchers = (try? c.decodeIfPresent([LauncherSet].self, forKey: .launchers)) ?? []
+        launcherHotkey = (try? c.decodeIfPresent(HotkeySetting.self, forKey: .launcherHotkey)) ?? HotkeySetting()
+        desktopFilter = (try? c.decodeIfPresent(DesktopFilter.self, forKey: .desktopFilter)) ?? DesktopFilter()
     }
 }
 
