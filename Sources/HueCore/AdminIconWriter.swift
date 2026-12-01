@@ -16,8 +16,8 @@ public enum AdminIconWriter {
 
         public var errorDescription: String? {
             switch self {
-            case .helperMissing: "The hue-helper tool is missing from Hue.app. Reinstall Hue."
-            case .cancelled: "Cancelled. No icons were changed."
+            case .helperMissing: L("The hue-helper tool is missing from Hue.app. Reinstall Hue.")
+            case .cancelled: L("Cancelled. No icons were changed.")
             case .failed(let why): why
             }
         }
@@ -76,7 +76,7 @@ public enum AdminIconWriter {
             }
         }
         for p in expected where !succeeded.contains(p) && failures[p] == nil {
-            failures[p] = failures["-"] ?? "No result from the helper."
+            failures[p] = failures["-"] ?? L("No result from the helper.")
         }
         failures["-"] = nil
         return failures
@@ -98,7 +98,7 @@ public enum AdminIconWriter {
                 try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
                 // Let AppKit encode the icon into a folder Hue owns; the helper only copies the result.
                 guard NSWorkspace.shared.setIcon(IconApplier.iconImage(image), forFile: folder.path, options: []) else {
-                    throw AdminError.failed("Could not prepare the icon for \(path).")
+                    throw AdminError.failed(L("Could not prepare the icon for \(path)."))
                 }
                 commands.append(.setIcon(app: path, source: folder.path))
             case .remove(let path, let date):
@@ -106,13 +106,13 @@ public enum AdminIconWriter {
             }
         }
         let n = Set(ops.map(\.path)).count
-        let prompt = "Hue wants to change the icon of \(n) app\(n == 1 ? "" : "s") owned by the system."
+        let prompt = L("Hue wants to change the icon of \(n) apps owned by the system.")
         let source = script(helper: helper.path, commands: commands, prompt: prompt)
         var errorInfo: NSDictionary?
         guard let result = NSAppleScript(source: source)?.executeAndReturnError(&errorInfo) else {
             let code = errorInfo?[NSAppleScript.errorNumber] as? Int ?? 0
             if code == -128 { throw AdminError.cancelled }
-            throw AdminError.failed(errorInfo?[NSAppleScript.errorMessage] as? String ?? "The administrator prompt failed.")
+            throw AdminError.failed(errorInfo?[NSAppleScript.errorMessage] as? String ?? L("The administrator prompt failed."))
         }
         return parseResults(result.stringValue ?? "", expected: ops.map(\.path))
     }

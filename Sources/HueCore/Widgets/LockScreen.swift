@@ -13,9 +13,9 @@ public enum LockVisibility: String, Codable, CaseIterable, Sendable, Identifiabl
     public var id: String { rawValue }
     public var label: String {
         switch self {
-        case .show: "Show"
-        case .redacted: "Redacted"
-        case .hidden: "Hide"
+        case .show: L("Show")
+        case .redacted: L("Redacted")
+        case .hidden: L("Hide")
         }
     }
 }
@@ -58,9 +58,9 @@ public struct SaverSettings: Codable, Hashable, Sendable {
         public var id: String { rawValue }
         public var label: String {
             switch self {
-            case .desktop: "My desktop widgets"
-            case .clock: "Preset: Big clock"
-            case .clockWeather: "Preset: Clock, weather and system"
+            case .desktop: L("My desktop widgets")
+            case .clock: L("Preset: Big clock")
+            case .clockWeather: L("Preset: Clock, weather and system")
             }
         }
     }
@@ -70,7 +70,7 @@ public struct SaverSettings: Codable, Hashable, Sendable {
         /// Grouped in the middle of the screen.
         case centered
         public var id: String { rawValue }
-        public var label: String { self == .desktop ? "Same as desktop" : "Centered" }
+        public var label: String { self == .desktop ? L("Same as desktop") : L("Centered") }
     }
     public enum Backdrop: String, Codable, CaseIterable, Sendable, Identifiable {
         /// A blurred copy of the current wallpaper.
@@ -78,7 +78,7 @@ public struct SaverSettings: Codable, Hashable, Sendable {
         /// Hue's soft gradient.
         case gradient
         public var id: String { rawValue }
-        public var label: String { self == .wallpaper ? "Blurred wallpaper" : "Gradient" }
+        public var label: String { self == .wallpaper ? L("Blurred wallpaper") : L("Gradient") }
     }
 
     public var source: Source = .desktop

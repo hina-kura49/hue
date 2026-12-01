@@ -27,7 +27,7 @@ public struct GlassQuality: Hashable, Sendable {
     /// Styles where only the glyph's shape survives.
     public static func matters(for style: IconStyle) -> Bool { [.clear, .clearDark, .tinted].contains(style) }
 
-    public static let advice = "Clear styles may not look good for this app — try Tint or Mono, or import your own image."
+    public static var advice: String { L("Clear styles may not look good for this app — try Tint or Mono, or import your own image.") }
 
     /// Analyzes `source` at a small size (fast enough to run for every installed app).
     public static func assess(_ source: CGImage, size: Int = 256, vision: Bool = IconRenderer.useVision) -> GlassQuality {
@@ -43,8 +43,8 @@ public struct GlassQuality: Hashable, Sendable {
         switch kind {
         case .extracted: score = 1
         case .shaped: score = 0.9
-        case .segmented: score = 0.6; reasons.append("busy background (separated by Vision)")
-        case .inset: score = 0.2; reasons.append("background too busy to separate the glyph")
+        case .segmented: score = 0.6; reasons.append(L("busy background (separated by Vision)"))
+        case .inset: score = 0.2; reasons.append(L("background too busy to separate the glyph"))
         }
 
         // Solid mask, coverage and edge pixels.
@@ -88,14 +88,14 @@ public struct GlassQuality: Hashable, Sendable {
         let variance = n > 0 ? max(0, sum2 / n - (sum / n) * (sum / n)) : 0
 
         if kind != .inset {
-            if coverage < 0.02 { score *= 0.5; reasons.append("glyph is tiny") }
-            else if coverage > 0.45 { score *= 0.6; reasons.append("glyph fills most of the icon") }
-            if fragments > 12 { score *= 0.55; reasons.append("glyph is broken into \(fragments) pieces") }
-            else if fragments > 6 { score *= 0.8; reasons.append("glyph has many pieces") }
-            if filled > 0, Double(speckPixels) / Double(filled) > 0.08 { score *= 0.75; reasons.append("noisy edges") }
-            if edgeRatio > 0.45 { score *= 0.6; reasons.append("hairline strokes turn faint in Clear") }
+            if coverage < 0.02 { score *= 0.5; reasons.append(L("glyph is tiny")) }
+            else if coverage > 0.45 { score *= 0.6; reasons.append(L("glyph fills most of the icon")) }
+            if fragments > 12 { score *= 0.55; reasons.append(L("glyph is broken into \(fragments) pieces")) }
+            else if fragments > 6 { score *= 0.8; reasons.append(L("glyph has many pieces")) }
+            if filled > 0, Double(speckPixels) / Double(filled) > 0.08 { score *= 0.75; reasons.append(L("noisy edges")) }
+            if edgeRatio > 0.45 { score *= 0.6; reasons.append(L("hairline strokes turn faint in Clear")) }
             else if edgeRatio > 0.3 { score *= 0.85 }
-            if variance > 0.06 { score *= 0.75; reasons.append("many colors or shading are lost in Clear") }
+            if variance > 0.06 { score *= 0.75; reasons.append(L("many colors or shading are lost in Clear")) }
         }
         let methodName: String
         switch kind {

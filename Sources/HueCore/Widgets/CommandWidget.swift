@@ -92,11 +92,11 @@ public struct CommandWidgetSpec: Codable, Hashable, Sendable, Identifiable {
         case noSource, bothSources, relativeExecutable(String), insecureURL(String), invalidJSON(String)
         public var errorDescription: String? {
             switch self {
-            case .noSource: "Add a command or an https:// URL."
-            case .bothSources: "Use either a command or a URL, not both."
-            case .relativeExecutable(let e): "Use the full path of the program (e.g. /usr/bin/\(e))."
-            case .insecureURL(let u): "Only https:// URLs are allowed (\(u))."
-            case .invalidJSON(let m): "Not a valid widget description: \(m)"
+            case .noSource: L("Add a command or an https:// URL.")
+            case .bothSources: L("Use either a command or a URL, not both.")
+            case .relativeExecutable(let e): L("Use the full path of the program (e.g. /usr/bin/\(e)).")
+            case .insecureURL(let u): L("Only https:// URLs are allowed (\(u)).")
+            case .invalidJSON(let m): L("Not a valid widget description: \(m)")
             }
         }
     }
@@ -146,10 +146,10 @@ public enum CommandWidgetOutput {
         case notJSON, missing(String), notANumber(String), notAList(String)
         public var errorDescription: String? {
             switch self {
-            case .notJSON: "The output is not JSON."
-            case .missing(let p): "No value at “\(p)”."
-            case .notANumber(let p): "“\(p)” is not a number."
-            case .notAList(let p): "“\(p)” is not a list of numbers."
+            case .notJSON: L("The output is not JSON.")
+            case .missing(let p): L("No value at “\(p)”.")
+            case .notANumber(let p): L("“\(p)” is not a number.")
+            case .notAList(let p): L("“\(p)” is not a list of numbers.")
             }
         }
     }
@@ -211,11 +211,11 @@ public enum CommandRunner {
         case notApproved, timedOut(Double), failed(Int32, String), launch(String), tooMuchOutput
         public var errorDescription: String? {
             switch self {
-            case .notApproved: "Approve this command in Hue › Desktop Widgets before it runs."
-            case .timedOut(let t): "Stopped after \(String(format: "%g", t)) s (time limit)."
-            case .failed(let code, let err): "Exited with \(code)\(err.isEmpty ? "" : ": " + err)"
-            case .launch(let m): "Could not start: \(m)"
-            case .tooMuchOutput: "Output is larger than 256 KB."
+            case .notApproved: L("Approve this command in Hue › Desktop Widgets before it runs.")
+            case .timedOut(let t): L("Stopped after \(String(format: "%g", t)) s (time limit).")
+            case .failed(let code, let err): (err.isEmpty ? L("Exited with \(code)") : L("Exited with \(code): \(err)"))
+            case .launch(let m): L("Could not start: \(m)")
+            case .tooMuchOutput: L("Output is larger than 256 KB.")
             }
         }
     }

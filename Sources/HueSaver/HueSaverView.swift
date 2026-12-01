@@ -17,6 +17,8 @@ final class HueSaverView: ScreenSaverView {
     private var stopObserver: NSObjectProtocol?
 
     override init?(frame: NSRect, isPreview: Bool) {
+        // Bundle.main is Apple's screen saver host here; Hue's strings are inside Hue.saver.
+        HueL10n.bundle = Bundle(for: HueSaverView.self)
         super.init(frame: frame, isPreview: isPreview)
         animationTimeInterval = 1
         wantsLayer = true

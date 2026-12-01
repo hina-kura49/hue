@@ -21,7 +21,7 @@ struct WidgetsView: View {
                 Section("On your desktop") {
                     ForEach(manager.board.widgets) { inst in
                         let module = manager.registry.widget(inst.kind)
-                        Label("\(module?.name ?? inst.kind) · \(inst.size.label)", systemImage: module?.symbol ?? "questionmark.square")
+                        Label((module?.name ?? inst.kind) + " · " + inst.size.label, systemImage: module?.symbol ?? "questionmark.square")
                             .tag(inst.id)
                             .contextMenu { Button("Remove…") { confirmRemove = inst.id } }
                     }
@@ -34,12 +34,12 @@ struct WidgetsView: View {
             .navigationSplitViewColumnWidth(min: 220, ideal: 250)
             .safeAreaInset(edge: .bottom) {
                 HStack {
-                    HueButton(kind: .prominent, help: "Open the widget gallery") {
+                    HueButton(kind: .prominent, help: L("Open the widget gallery")) {
                         pane = .gallery
                     } label: { Label("Add Widget", systemImage: "plus") }
                     Spacer()
-                    HueButton(unavailable: pane == .widget && selection != nil ? nil : "Select a widget in the list first.",
-                              help: "Remove the selected widget from your desktop") {
+                    HueButton(unavailable: pane == .widget && selection != nil ? nil : L("Select a widget in the list first."),
+                              help: L("Remove the selected widget from your desktop")) {
                         confirmRemove = selection
                     } label: { Image(systemName: "minus").accessibilityLabel("Remove widget") }
                 }
@@ -109,7 +109,7 @@ struct WidgetsView: View {
             selection = last.id
             pane = .widget
             let names = kinds.compactMap { manager.registry.widget($0)?.name }
-            show("Added \(names.joined(separator: ", ")) to your desktop")
+            show(L("Added \(names.formatted(.list(type: .and))) to your desktop"))
         }
     }
 
@@ -129,17 +129,17 @@ struct WidgetsView: View {
                 .help("Drag widgets on the desktop; they snap to the grid. Positions are saved for each display.")
             if manager.editing {
                 Picker("Grid", selection: Binding(get: { manager.board.grid }, set: { manager.setGrid($0) })) {
-                    Text("10 pt").tag(10.0); Text("20 pt").tag(20.0); Text("40 pt").tag(40.0)
+                    Text(verbatim: "10 pt").tag(10.0); Text(verbatim: "20 pt").tag(20.0); Text(verbatim: "40 pt").tag(40.0)
                 }
                 .fixedSize()
             }
             Toggle("Clicks pass through", isOn: Binding(get: { manager.board.clickThrough }, set: { manager.setClickThrough($0) }))
                 .help("On: widgets sit below the desktop icons and ignore the mouse. Off: they sit above the icons and can be clicked.")
             Spacer()
-            HueButton(kind: pane == .lockScreen ? .selected : .normal, help: "Show your widgets on the lock screen (screen saver)") {
+            HueButton(kind: pane == .lockScreen ? .selected : .normal, help: L("Show your widgets on the lock screen (screen saver)")) {
                 pane = .lockScreen
             } label: { Label("Lock Screen", systemImage: "lock.display") }
-            HueButton(kind: pane == .sources ? .selected : .normal, help: "Widgets that show numbers from your own command or URL") {
+            HueButton(kind: pane == .sources ? .selected : .normal, help: L("Widgets that show numbers from your own command or URL")) {
                 pane = .sources
             } label: { Label("Custom data", systemImage: "terminal") }
         }
@@ -157,23 +157,23 @@ struct WidgetGallery: View {
     private static let wallpaper = WidgetComposer.neutralWallpaper(size: CGSize(width: 400, height: 300), scale: 1)
 
     /// One-click starting sets.
-    static let presets: [(name: String, symbol: String, kinds: [String])] = [
-        ("Clock + Weather", "clock", ["clock", "weather"]),
-        ("Clock, Weather + System", "square.grid.2x2", ["clock", "weather", "system"]),
-    ]
+    static var presets: [(name: String, symbol: String, kinds: [String])] {
+        [(L("Clock + Weather"), "clock", ["clock", "weather"]),
+         (L("Clock, Weather + System"), "square.grid.2x2", ["clock", "weather", "system"])]
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(manager.board.widgets.isEmpty ? "Add your first widget" : "Add a widget").font(.title2.bold())
+                    Text(manager.board.widgets.isEmpty ? L("Add your first widget") : L("Add a widget")).font(.title2.bold())
                     Text("Click a widget to put it on your desktop. Turn on “Move widgets” to drag it where you like.")
                         .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 HStack(spacing: 8) {
                     Text("Quick start").font(.headline)
                     ForEach(Self.presets, id: \.name) { p in
-                        HueButton(help: "Adds \(p.kinds.count) widgets at once") { add(p.kinds) } label: {
+                        HueButton(help: L("Adds \(p.kinds.count) widgets at once")) { add(p.kinds) } label: {
                             Label(p.name, systemImage: p.symbol)
                         }
                     }
@@ -194,7 +194,7 @@ struct WidgetGallery: View {
             HStack {
                 Label(w.name, systemImage: w.symbol).font(.headline)
                 Spacer()
-                HueButton("Add", kind: .prominent, help: "Put \(w.name) on your desktop") { add([w.id]) }
+                HueButton(L("Add"), kind: .prominent, help: L("Put \(w.name) on your desktop")) { add([w.id]) }
             }
             Text(w.summary).font(.caption).foregroundStyle(.secondary).lineLimit(2).fixedSize(horizontal: false, vertical: true)
         }
@@ -249,7 +249,7 @@ struct WidgetDetailView: View {
                     Text("Follow Hue theme (\(WidgetTheme.named(WidgetTheme.activeID).name))").tag(String?.none)
                     ForEach(WidgetTheme.choices, id: \.id) { Text($0.name).tag(Optional($0.id)) }
                 }
-                ImageField(label: "Background picture", value: instance.background) { name in
+                ImageField(label: L("Background picture"), value: instance.background) { name in
                     var n = instance; n.background = name; manager.update(n)
                 }
             }
@@ -335,7 +335,7 @@ struct FieldEditor: View {
                     .onAppear { draft = current }
                     .onDisappear { commit(draft) }
                 Button("Save") { commit(draft) }.controlSize(.small).disabled(draft == current)
-                    .help(draft == current ? "No changes to save yet" : "Save your changes")
+                    .help(draft == current ? L("No changes to save yet") : L("Save your changes"))
             case .number(let lo, let hi, let step):
                 Stepper(value: Binding(get: { Double(current) ?? lo }, set: { commit(String(format: "%g", $0)) }), in: lo...hi, step: step) {
                     LabeledContent(field.label, value: current)
@@ -351,9 +351,9 @@ struct FieldEditor: View {
                 ImageField(label: field.label, value: current.isEmpty ? nil : current) { commit($0 ?? "") }
             case .secret:
                 HStack {
-                    SecureField(field.label, text: $secret, prompt: Text(Keychain.get(field.key) == nil ? "Not set" : "Saved in Keychain"))
+                    SecureField(field.label, text: $secret, prompt: Text(Keychain.get(field.key) == nil ? L("Not set") : L("Saved in Keychain")))
                     Button("Save") { Keychain.set(secret, for: field.key); secret = ""; manager.update(instance) }.disabled(secret.isEmpty)
-                        .help(secret.isEmpty ? "Type or paste a token first" : "Save it in your Keychain")
+                        .help(secret.isEmpty ? L("Type or paste a token first") : L("Save it in your Keychain"))
                     if Keychain.get(field.key) != nil {
                         Button("Forget") { Keychain.set(nil, for: field.key); manager.update(instance) }
                     }
@@ -362,7 +362,7 @@ struct FieldEditor: View {
                 Picker(field.label, selection: Binding(get: { current }, set: { commit($0) })) {
                     Text("Choose…").tag("")
                     ForEach(manager.board.commands) { spec in
-                        Text(spec.name + (spec.isApproved ? "" : " (not approved)")).tag(spec.id)
+                        Text(spec.isApproved ? spec.name : L("\(spec.name) (not approved)")).tag(spec.id)
                     }
                 }
             }
@@ -387,7 +387,7 @@ struct ImageField: View {
                     Image(decorative: img, scale: 1).resizable().aspectRatio(contentMode: .fill)
                         .frame(width: 36, height: 36).clipShape(RoundedRectangle(cornerRadius: 6))
                 }
-                Button(value == nil ? "Choose…" : "Replace…") { choose() }
+                Button(value == nil ? L("Choose…") : L("Replace…")) { choose() }
                 if value != nil { Button("Remove") { set(nil) } }
             }
         }
@@ -430,7 +430,7 @@ struct CommandSourcesView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
                             Text(spec.name).font(.headline)
-                            Text(spec.display.rawValue).font(.caption).padding(.horizontal, 6).background(Capsule().fill(.quaternary))
+                            Text(verbatim: spec.display.rawValue).font(.caption).padding(.horizontal, 6).background(Capsule().fill(.quaternary))
                             Spacer()
                             if spec.isApproved {
                                 Label("Approved", systemImage: "checkmark.seal.fill").foregroundStyle(.green).font(.caption)
@@ -439,13 +439,13 @@ struct CommandSourcesView: View {
                             }
                             // Not approved yet: "Test" asks for approval first instead of being greyed out.
                             Button("Test") { if spec.isApproved { test(spec) } else { testAfterApproval = spec.id; pendingApproval = spec } }
-                                .help(spec.isApproved ? "Run it once now and show the result" : "You'll be asked to approve it first")
+                                .help(spec.isApproved ? L("Run it once now and show the result") : L("You'll be asked to approve it first"))
                             Button(role: .destructive) { manager.removeCommand(spec.id) } label: { Image(systemName: "trash") }
                         }
                         Text(spec.sourceDescription).font(.caption.monospaced()).textSelection(.enabled)
                             .padding(6).frame(maxWidth: .infinity, alignment: .leading)
                             .background(RoundedRectangle(cornerRadius: 6).fill(.quaternary.opacity(0.6)))
-                        Text("Every \(Int(spec.effectiveInterval)) s · time limit \(String(format: "%g", spec.effectiveTimeout)) s")
+                        Text(L("Every \(Int(spec.effectiveInterval)) s · time limit \(String(format: "%g", spec.effectiveTimeout)) s"))
                             .font(.caption).foregroundStyle(.secondary)
                         if let r = testResult[spec.id] { Text(r).font(.caption.monospaced()).foregroundStyle(.secondary) }
                     }
@@ -473,7 +473,7 @@ struct CommandSourcesView: View {
             }
             Button("Cancel", role: .cancel) { pendingApproval = nil; testAfterApproval = nil }
         } message: { spec in
-            Text("Hue will run this every \(Int(spec.effectiveInterval)) seconds as you, with a \(String(format: "%g", spec.effectiveTimeout))-second limit:\n\n\(spec.sourceDescription)\n\nOnly approve commands you understand.")
+            Text(L("Hue will run this every \(Int(spec.effectiveInterval)) s as you, with a time limit of \(String(format: "%g", spec.effectiveTimeout)) s:") + "\n\n" + spec.sourceDescription + "\n\n" + L("Only approve commands you understand."))
         }
     }
 
@@ -488,15 +488,15 @@ struct CommandSourcesView: View {
     }
 
     private func test(_ spec: CommandWidgetSpec) {
-        testResult[spec.id] = "Running…"
+        testResult[spec.id] = L("Running…")
         Task {
             do {
                 let v = try await CommandRunner.fetch(spec)
-                testResult[spec.id] = "OK: " + [v.number.map { String(format: "%g", $0) }, v.label,
+                testResult[spec.id] = L("OK:") + " " + [v.number.map { String(format: "%g", $0) }, v.label,
                                                 v.series.isEmpty ? nil : v.series.map { String(format: "%g", $0) }.joined(separator: ", ")]
                     .compactMap { $0 }.joined(separator: " · ")
             } catch {
-                testResult[spec.id] = "Error: " + error.localizedDescription
+                testResult[spec.id] = L("Error:") + " " + error.localizedDescription
             }
         }
     }

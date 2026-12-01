@@ -6,6 +6,7 @@ import AppKit
 final class IconRendererTests: XCTestCase {
 
     override func setUp() {
+        TestLanguage.useEnglish()
         super.setUp()
         IconRenderer.useVision = false  // Keep results independent of the machine's Vision models.
         IconRenderer.engine = .hue  // ...and of whether Icon Composer is installed.

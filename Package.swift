@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "Hue",
+    defaultLocalization: "en",
     platforms: [.macOS(.v14)],
     products: [
         .executable(name: "Hue", targets: ["Hue"]),
@@ -13,7 +14,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "HueIconFS"),
-        .target(name: "HueCore", dependencies: ["HueIconFS"]),
+        .target(name: "HueCore", dependencies: ["HueIconFS"], resources: [.process("Resources/Localizable.xcstrings")]),
         .executableTarget(name: "hue-helper", dependencies: ["HueIconFS"]),
         .target(name: "HueWidgets", dependencies: ["HueCore"]),
         .executableTarget(name: "Hue", dependencies: ["HueCore", "HueWidgets"]),

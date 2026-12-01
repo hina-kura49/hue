@@ -155,6 +155,8 @@ final class CommandWidgetTests: XCTestCase {
 }
 
 final class DataSourceTests: XCTestCase {
+    override func setUp() { super.setUp(); TestLanguage.useEnglish() }
+
     func testOpenMeteoParsing() throws {
         let place = try XCTUnwrap(OpenMeteo.parsePlace(Data(#"{"results":[{"name":"Tokyo","country":"Japan","latitude":35.69,"longitude":139.69}]}"#.utf8)))
         XCTAssertEqual(place.name, "Tokyo")

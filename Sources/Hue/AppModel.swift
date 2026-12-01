@@ -15,7 +15,7 @@ final class AppModel: ObservableObject {
     @Published var showSystem = false { didSet { reload() } }
     @Published var search = ""
     @Published var onlyChangeable = false
-    @Published var status = "Pick a theme to preview it on your apps."
+    @Published var status = L("Pick a theme to preview it on your apps.")
     @Published var busy = false
     @Published var appliedPaths: Set<String> = []
     @Published var lostPaths: Set<String> = []
@@ -126,8 +126,8 @@ final class AppModel: ObservableObject {
         // HUE_DEMO_FEEDBACK=<n>: show the "n apps changed · Undo" bar as after an Apply.
         if let n = env["HUE_DEMO_FEEDBACK"].flatMap(Int.init) {
             included = []
-            feedback = Feedback(message: "\(n) apps changed", undoPaths: Array(apps.prefix(n).map(\.path)))
-            status = "Applied \(n) icon(s). If the Dock still shows old icons, use Restart Dock."
+            feedback = Feedback(message: L("\(n) apps changed"), undoPaths: Array(apps.prefix(n).map(\.path)))
+            status = summary(.applied, ok: n, failures: [:])
         }
     }
 
@@ -270,8 +270,8 @@ final class AppModel: ObservableObject {
         UserDefaults.standard.set(theme.id, forKey: WidgetTheme.activeKey)
         activeThemeID = theme.id
         NotificationCenter.default.post(name: .hueActiveThemeChanged, object: nil)
-        status = "Previewing \(theme.name) on \(changed.count) apps. Nothing is changed until you press Apply."
-            + (skipped.isEmpty ? "" : " Left out \(skipped.count) that may not look good.")
+        status = L("Previewing \(theme.name).") + " " + L("\(changed.count) apps will change when you press Apply.")
+            + (skipped.isEmpty ? "" : " " + L("Left out \(skipped.count) that may not look good."))
         Task { await renderPreviews(changed) }
     }
 
@@ -282,7 +282,7 @@ final class AppModel: ObservableObject {
         for p in paths { if let src = sources[p] { var s = theme.make(src); s.custom = settings[p]?.custom; settings[p] = s } }
         included.formUnion(paths)
         skippedLowQuality = []
-        status = "Added \(paths.count) app(s) anyway. Check their previews before you apply."
+        status = L("Added \(paths.count) apps anyway. Check their previews before you apply.")
         Task { await renderPreviews(paths) }
     }
 
@@ -295,7 +295,7 @@ final class AppModel: ObservableObject {
             var s = settings[path] ?? .original
             s.custom = CustomIcon(file: name, mode: s.style.usesPlate ? .glyph : .fit, padding: s.custom?.padding ?? 0.12)
             update(path, s)
-            status = "Using “\(url.lastPathComponent)” for \(apps.first { $0.path == path }?.name ?? "this app"). Press Apply to write it."
+            status = L("Using “\(url.lastPathComponent)” for \(apps.first { $0.path == path }?.name ?? L("this app")). Press Apply to write it.")
         } catch {
             status = error.localizedDescription
         }
@@ -304,7 +304,7 @@ final class AppModel: ObservableObject {
     func chooseImage(for path: String) {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = CustomImageStore.importTypes
-        panel.message = "Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS)."
+        panel.message = L("Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         importImage(url, for: path)
     }
@@ -330,7 +330,7 @@ final class AppModel: ObservableObject {
         }
         busy = true
         feedback = nil
-        status = "Changing \(targets.count) icon(s)…"
+        status = L("Changing \(targets.count) icons…")
         // Let the spinner draw before the (synchronous) write, which may show the macOS password prompt.
         Task {
             try? await Task.sleep(nanoseconds: 60_000_000)
@@ -345,11 +345,11 @@ final class AppModel: ObservableObject {
         refreshRecords()
         busy = false
         let ok = targets.count - result.failures.count
-        status = summary(verb: "Applied", ok: ok, failures: result.failures)
+        status = summary(.applied, ok: ok, failures: result.failures)
         // Undo puts back the original icon of apps that had none of Hue's icons before this Apply.
         let undo = targets.map(\.path).filter { result.failures[$0] == nil && !wasApplied.contains($0) }
-        feedback = Feedback(message: result.failures.isEmpty ? "\(ok) \(ok == 1 ? "app" : "apps") changed"
-                                     : "\(ok) changed · \(result.failures.count) failed",
+        feedback = Feedback(message: result.failures.isEmpty ? L("\(ok) apps changed")
+                                     : L("\(ok) changed · \(result.failures.count) failed"),
                             undoPaths: undo, isError: !result.failures.isEmpty)
         if result.failures.isEmpty { included.subtract(targets.map(\.path)) }
         let blocked = result.failures.values.contains { if case HueError.setIconFailed = $0 { return true }; return false }
@@ -362,7 +362,7 @@ final class AppModel: ObservableObject {
     func restore(_ path: String) {
         let failures = IconApplier.restore([path], store: store, admin: IconApplier.systemAdmin)
         if failures.isEmpty { settings[path] = .original }
-        status = summary(verb: "Restored", ok: failures.isEmpty ? 1 : 0, failures: failures)
+        status = summary(.restored, ok: failures.isEmpty ? 1 : 0, failures: failures)
         refreshRecords()
         Task { await renderPreviews([path]) }
     }
@@ -373,9 +373,9 @@ final class AppModel: ObservableObject {
         let failures = IconApplier.restore(paths, store: store, admin: IconApplier.systemAdmin)
         for p in paths where failures[p] == nil { settings[p] = .original }
         refreshRecords()
-        feedback = Feedback(message: failures.isEmpty ? "Undone. Original icons are back." : "Undo failed for \(failures.count) app(s)",
+        feedback = Feedback(message: failures.isEmpty ? L("Undone. Original icons are back.") : L("Undo failed for \(failures.count) apps"),
                             isError: !failures.isEmpty)
-        status = summary(verb: "Restored", ok: paths.count - failures.count, failures: failures)
+        status = summary(.restored, ok: paths.count - failures.count, failures: failures)
         Task { await renderPreviews(paths) }
     }
 
@@ -384,8 +384,8 @@ final class AppModel: ObservableObject {
         let failures = IconApplier.restoreAll(store: store, admin: IconApplier.systemAdmin)
         for p in paths where failures[p] == nil { settings[p] = .original }
         refreshRecords()
-        status = summary(verb: "Restored", ok: paths.count - failures.count, failures: failures)
-        feedback = Feedback(message: failures.isEmpty ? "All \(paths.count) original icons are back" : "\(failures.count) could not be restored",
+        status = summary(.restored, ok: paths.count - failures.count, failures: failures)
+        feedback = Feedback(message: failures.isEmpty ? L("All \(paths.count) original icons are back") : L("\(failures.count) could not be restored"),
                             isError: !failures.isEmpty)
         previewedThemeID = nil
         included = []
@@ -395,22 +395,29 @@ final class AppModel: ObservableObject {
     func reapplyAll() {
         let r = IconApplier.reapplyAll(store: store, admin: IconApplier.systemAdmin)
         refreshRecords()
-        status = summary(verb: "Re-applied", ok: r.succeeded, failures: r.failures)
+        status = summary(.reapplied, ok: r.succeeded, failures: r.failures)
     }
 
-    private func summary(verb: String, ok: Int, failures: [String: Error]) -> String {
-        let base = "\(verb) \(max(0, ok)) icon(s)."
+    enum SummaryKind { case applied, restored, reapplied }
+
+    private func summary(_ kind: SummaryKind, ok: Int, failures: [String: Error]) -> String {
+        let n = max(0, ok)
+        let base = switch kind {
+        case .applied: L("Applied \(n) icons.")
+        case .restored: L("Restored \(n) icons.")
+        case .reapplied: L("Re-applied \(n) icons.")
+        }
         guard !failures.isEmpty else {
-            return base + (verb == "Applied" ? " If the Dock still shows old icons, use Restart Dock." : "")
+            return base + (kind == .applied ? " " + L("If the Dock still shows old icons, use Restart Dock.") : "")
         }
         let names = failures.sorted { $0.key < $1.key }.prefix(3)
             .map { "\(($0.key as NSString).lastPathComponent): \($0.value.localizedDescription)" }
-        return base + " Failed \(failures.count): " + names.joined(separator: "; ")
+        return base + " " + L("Failed \(failures.count): \(names.joined(separator: "; "))")
     }
 
     func restartDock() {
         IconApplier.restartDock()
-        status = "Dock restarted."
+        status = L("Dock restarted.")
     }
 
     // MARK: Auto re-apply
@@ -420,13 +427,13 @@ final class AppModel: ObservableObject {
             guard let exe = Bundle.main.executablePath else { return }
             do {
                 try LoginItem.enable(executable: exe)
-                status = "Hue will re-apply your icons after app updates. Look for the palette in the menu bar."
+                status = L("Hue will re-apply your icons after app updates. Look for the palette in the menu bar.")
             } catch {
-                status = "Could not turn on auto re-apply: \(error.localizedDescription)"
+                status = L("Could not turn on auto re-apply: \(error.localizedDescription)")
             }
         } else {
             LoginItem.disable()
-            status = "Auto re-apply is off."
+            status = L("Auto re-apply is off.")
         }
         autoReapply = LoginItem.isEnabled
     }
@@ -436,15 +443,15 @@ final class AppModel: ObservableObject {
     func exportTheme() {
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.json]
-        panel.nameFieldStringValue = "My Hue theme.json"
-        panel.message = "Images you imported are included in the theme file; app icons themselves are not. Share only images you own."
+        panel.nameFieldStringValue = L("My Hue theme") + ".json"
+        panel.message = L("Images you imported are included in the theme file; app icons themselves are not. Share only images you own.")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         let theme = ThemeFile.make(name: url.deletingPathExtension().lastPathComponent, apps: apps, settings: settings)
         do {
             try theme.encoded().write(to: url, options: .atomic)
-            status = "Exported \(theme.apps.count) app styles to \(url.lastPathComponent)."
+            status = L("Exported “\(url.lastPathComponent)” (apps: \(theme.apps.count)).")
         } catch {
-            status = "Export failed: \(error.localizedDescription)"
+            status = L("Export failed: \(error.localizedDescription)")
         }
     }
 
@@ -458,8 +465,9 @@ final class AppModel: ObservableObject {
             let (matched, missing) = theme.match(apps)
             for (p, s) in matched { settings[p] = s }
             included = Set(matched.keys)
-            status = "Imported “\(theme.name)”: \(matched.count) app(s) previewed"
-                + (missing.isEmpty ? "" : ", \(missing.count) not installed") + ". Press Apply to write the icons."
+            status = L("Imported “\(theme.name)”. Apps previewed: \(matched.count).")
+                + (missing.isEmpty ? "" : " " + L("Not installed: \(missing.count)."))
+                + " " + L("Press Apply to write the icons.")
             Task { await renderPreviews(Array(matched.keys)) }
         } catch {
             status = error.localizedDescription

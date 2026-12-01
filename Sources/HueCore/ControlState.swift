@@ -58,9 +58,9 @@ public enum ApplyAvailability: Equatable, Sendable {
     /// Button title.
     public var title: String {
         switch self {
-        case .ready(let n, _): n == 1 ? "Apply to 1 app" : "Apply to \(n) apps"
-        case .nothingChecked: "Apply"
-        case .needsAppManagement: "Allow Hue to change apps…"
+        case .ready(let n, _): L("Apply to \(n) apps")
+        case .nothingChecked: L("Apply")
+        case .needsAppManagement: L("Allow Hue to change apps…")
         }
     }
 
@@ -68,10 +68,10 @@ public enum ApplyAvailability: Equatable, Sendable {
     public var hint: String {
         switch self {
         case .ready(_, let pw):
-            pw == 0 ? "Writes the new icons. You can undo it." : "macOS asks for your password for \(pw) of them."
-        case .nothingChecked: "Pick a theme or check some apps first."
+            pw == 0 ? L("Writes the new icons. You can undo it.") : L("macOS asks for your password for \(pw) of them.")
+        case .nothingChecked: L("Pick a theme or check some apps first.")
         case .needsAppManagement(let n):
-            "macOS blocks \(n == 1 ? "this app" : "these \(n) apps"). Click to open System Settings and turn Hue on."
+            L("macOS blocks \(n) apps. Click to open System Settings and turn Hue on.")
         }
     }
 }

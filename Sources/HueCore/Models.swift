@@ -65,15 +65,15 @@ public enum IconStyle: String, Codable, CaseIterable, Sendable, Identifiable {
     public var id: String { rawValue }
     public var label: String {
         switch self {
-        case .original: "Original"
-        case .tint: "Tint"
-        case .monochrome: "Mono"
-        case .duotone: "Duotone"
-        case .clear: "Clear"
-        case .clearDark: "Clear Dark"
-        case .tinted: "Tinted"
-        case .dark: "Dark"
-        case .glass: "Metal"
+        case .original: L("Original")
+        case .tint: L("Tint")
+        case .monochrome: L("Mono")
+        case .duotone: L("Duotone")
+        case .clear: L("Clear")
+        case .clearDark: L("Clear Dark")
+        case .tinted: L("Tinted")
+        case .dark: L("Dark")
+        case .glass: L("Metal")
         }
     }
 
@@ -84,11 +84,11 @@ public enum IconStyle: String, Codable, CaseIterable, Sendable, Identifiable {
     public var primaryColorLabel: String? {
         switch self {
         case .original, .monochrome, .clear, .dark: nil
-        case .tint: "Color"
-        case .duotone: "Shadows"
-        case .clearDark: "Glyph color"
-        case .tinted: "Tint"
-        case .glass: "Plate tint"
+        case .tint: L("Color")
+        case .duotone: L("Shadows")
+        case .clearDark: L("Glyph color")
+        case .tinted: L("Tint")
+        case .glass: L("Plate tint")
         }
     }
 }

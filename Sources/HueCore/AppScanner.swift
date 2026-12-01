@@ -33,13 +33,13 @@ public enum AppAccess: Hashable, Sendable {
     public var explanation: String {
         switch self {
         case .writable:
-            "Hue can change this icon."
+            L("Hue can change this icon.")
         case .system:
-            "Lives on the read-only system volume. macOS does not allow changing it."
+            L("Lives on the read-only system volume. macOS does not allow changing it.")
         case .locked(let owner):
-            "This app is owned by \(owner). macOS will ask for an administrator password when you apply; you type it into the system dialog, Hue never sees it."
+            L("This app is owned by \(owner). macOS will ask for an administrator password when you apply; you type it into the system dialog, Hue never sees it.")
         case .protected:
-            "You own this app, but macOS App Management protection blocks changes to it. Allow Hue in System Settings › Privacy & Security › App Management."
+            L("You own this app, but macOS App Management protection blocks changes to it. Allow Hue in System Settings › Privacy & Security › App Management.")
         }
     }
 }
