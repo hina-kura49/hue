@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The jobs only read the code; the token cannot change the repository.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Show toolchain
+        run: swift --version
+      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test
+      - name: Build the universal app
+        run: ./scripts/make-app.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Hue-app
+          path: build/Hue-*-macOS.zip*
+          retention-days: 7
