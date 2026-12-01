@@ -596,6 +596,7 @@ struct SettingsView: View {
                 }
                 Text("Apps owned by the system (App Store apps, many installers) are changed through the standard macOS administrator prompt. You type your password into the system dialog; Hue never sees or stores it.")
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                PrivilegedHelperSettings()
             }
         }
         .formStyle(.grouped)

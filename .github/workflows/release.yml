@@ -2,8 +2,11 @@
 #
 #   git tag v1.0.0 && git push origin v1.0.0
 #
-# The app is ad-hoc signed (not notarized). To ship a signed build later, add a Developer ID
-# certificate as secrets and pass SIGN_IDENTITY to make-app.sh, then notarize with notarytool.
+# Without signing secrets the app is ad-hoc signed (not notarized), as before. When the secrets below are
+# set, the same job signs Hue.app with the Developer ID (hardened runtime), notarizes and staples it.
+# See docs/signing.md.
+#   MACOS_CERT_P12_BASE64, MACOS_CERT_PASSWORD, KEYCHAIN_PASSWORD           (signing)
+#   NOTARY_KEY_ID, NOTARY_ISSUER_ID, NOTARY_KEY_P8_BASE64                   (notarization)
 name: Release
 
 on:
@@ -17,6 +20,11 @@ permissions:
 jobs:
   build:
     runs-on: macos-latest
+    env:
+      SIGNING: ${{ secrets.MACOS_CERT_P12_BASE64 != '' && secrets.MACOS_CERT_PASSWORD != '' && secrets.KEYCHAIN_PASSWORD != '' }}
+      NOTARY: ${{ secrets.NOTARY_KEY_ID != '' && secrets.NOTARY_ISSUER_ID != '' && secrets.NOTARY_KEY_P8_BASE64 != '' }}
+    outputs:
+      notarized: ${{ steps.mode.outputs.notarized }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -27,7 +35,40 @@ jobs:
           want="$(sed -n 's/^VERSION="\(.*\)"/\1/p' scripts/make-app.sh)"
           test "v$want" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != version $want"; exit 1; }
       - run: swift test
-      - run: BUILD_NUMBER="$GITHUB_RUN_NUMBER" ./scripts/make-app.sh
+      - name: Signing mode
+        id: mode
+        run: |
+          if [ "$SIGNING" = true ] && [ "$NOTARY" = true ]; then
+            echo "notarized=true" >> "$GITHUB_OUTPUT"; echo "Developer ID signing + notarization"
+          elif [ "$SIGNING" = true ]; then
+            echo "notarized=false" >> "$GITHUB_OUTPUT"; echo "::warning::Signing secrets set but NOTARY_* missing: signed, not notarized"
+          else
+            echo "notarized=false" >> "$GITHUB_OUTPUT"; echo "No signing secrets: ad-hoc signed build"
+          fi
+      - name: Import the Developer ID certificate
+        if: env.SIGNING == 'true'
+        env:
+          MACOS_CERT_P12_BASE64: ${{ secrets.MACOS_CERT_P12_BASE64 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: ./scripts/signing/import-cert.sh
+      # SIGN_IDENTITY comes from the import step; without it make-app.sh signs ad-hoc.
+      - name: Build the app
+        env:
+          NOTARIZE: ${{ steps.mode.outputs.notarized == 'true' && '1' || '0' }}
+          # The SMAppService helper ships only in notarized builds, and only after setting the repository
+          # variable HUE_PRIVILEGED_HELPER=1 (docs/privileged-helper.md).
+          PRIVILEGED_HELPER: ${{ vars.HUE_PRIVILEGED_HELPER == '1' && steps.mode.outputs.notarized == 'true' && '1' || '0' }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+          NOTARY_KEY_P8_BASE64: ${{ secrets.NOTARY_KEY_P8_BASE64 }}
+        run: BUILD_NUMBER="$GITHUB_RUN_NUMBER" ./scripts/make-app.sh
+      - name: Verify the signature
+        env:
+          NOTARIZED: ${{ steps.mode.outputs.notarized }}
+        run: |
+          codesign -dv --verbose=2 build/Hue.app 2>&1 | grep -E "Authority|TeamIdentifier|Timestamp|flags" || true
+          spctl -a -vv -t exec build/Hue.app || [ "$NOTARIZED" != true ]
       - uses: actions/upload-artifact@v7
         with:
           name: release
@@ -48,7 +89,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          NOTARIZED: ${{ needs.build.outputs.notarized }}
         run: |
+          NOTES="Download **Hue-${GITHUB_REF_NAME#v}-macOS.zip**, unzip it and move Hue.app to Applications."
+          if [ "$NOTARIZED" = true ]; then
+            NOTES="$NOTES Hue is signed with a Developer ID and notarized by Apple, so it opens normally."
+          else
+            NOTES="$NOTES Hue is not notarized: the first time, right-click Hue.app and choose Open (see the README)."
+          fi
           gh release create "$GITHUB_REF_NAME" dist/* \
             --title "Hue ${GITHUB_REF_NAME#v}" \
-            --notes "Download **Hue-${GITHUB_REF_NAME#v}-macOS.zip**, unzip it and move Hue.app to Applications. Hue is not notarized: the first time, right-click Hue.app and choose Open (see the README)."
+            --notes "$NOTES"
