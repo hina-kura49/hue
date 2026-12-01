@@ -2,10 +2,11 @@ import Foundation
 
 /// Where Hue's translations live, and a short way to look one up.
 ///
-/// The strings are in `Sources/HueCore/Resources/Localizable.xcstrings` (English is the base language).
-/// SwiftPM compiles the catalog into `Hue_HueCore.bundle`; `scripts/make-app.sh` and `scripts/make-saver.sh`
-/// copy its `.lproj` folders into Hue.app and Hue.saver, so SwiftUI's `Text("…")` (which reads `Bundle.main`)
-/// and `L("…")` find the same strings. See docs/TRANSLATIONS.md.
+/// The strings are in `Sources/HueCore/Localizable.xcstrings` (English is the base language).
+/// `scripts/compile-strings.sh` compiles it into `Sources/HueCore/Resources/*.lproj`, which SwiftPM bundles as
+/// `Hue_HueCore.bundle`; `scripts/make-app.sh` and `scripts/make-saver.sh` copy the `.lproj` folders into Hue.app
+/// and Hue.saver, so SwiftUI's `Text("…")` (which reads `Bundle.main`) and `L("…")` find the same strings.
+/// See docs/TRANSLATIONS.md.
 public enum HueL10n {
     /// The bundle `L(_:)` reads. The screen saver sets this to its own bundle, because its `Bundle.main` is
     /// Apple's screen saver host.

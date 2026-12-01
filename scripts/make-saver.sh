@@ -28,7 +28,7 @@ mkdir -p "$SAVER/Contents/MacOS" "$SAVER/Contents/Resources"
 cp "$BIN/libHueSaver.dylib" "$SAVER/Contents/MacOS/Hue"
 install_name_tool -id "@loader_path/Hue" "$SAVER/Contents/MacOS/Hue" 2>/dev/null || true
 # Translations: the saver reads them from its own bundle (HueL10n.bundle).
-cp -R "$BIN/Hue_HueCore.bundle/Contents/Resources/"*.lproj "$SAVER/Contents/Resources/"
+cp -R Sources/HueCore/Resources/*.lproj "$SAVER/Contents/Resources/"
 for f in Resources/saver/thumbnail.png Resources/saver/thumbnail@2x.png; do
   [ -f "$f" ] && cp "$f" "$SAVER/Contents/Resources/"
 done

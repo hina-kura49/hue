@@ -14,7 +14,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "HueIconFS"),
-        .target(name: "HueCore", dependencies: ["HueIconFS"], resources: [.process("Resources/Localizable.xcstrings")]),
+        .target(name: "HueCore", dependencies: ["HueIconFS"], exclude: ["Localizable.xcstrings"], resources: [.process("Resources")]),
         .executableTarget(name: "hue-helper", dependencies: ["HueIconFS"]),
         .target(name: "HueWidgets", dependencies: ["HueCore"]),
         .executableTarget(name: "Hue", dependencies: ["HueCore", "HueWidgets"]),

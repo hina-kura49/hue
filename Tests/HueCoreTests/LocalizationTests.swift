@@ -17,7 +17,7 @@ final class LocalizationTests: XCTestCase {
 
     private static let catalogURL = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        .appendingPathComponent("Sources/HueCore/Resources/Localizable.xcstrings")
+        .appendingPathComponent("Sources/HueCore/Localizable.xcstrings")
 
     private func loadCatalog() throws -> Catalog {
         try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: Self.catalogURL))
@@ -74,7 +74,7 @@ final class LocalizationTests: XCTestCase {
     func testCompiledStringsLoad() throws {
         let bundle = HueL10n.resolve()
         for lang in ["en"] + HueL10n.languages {
-            XCTAssertNotNil(bundle.path(forResource: lang, ofType: "lproj"), "no \(lang).lproj in \(bundle.bundlePath)")
+            XCTAssertNotNil(TestLanguage.lprojURL(in: bundle, lang), "no \(lang).lproj in \(bundle.bundlePath)")
         }
         let en = TestLanguage.english
         XCTAssertEqual(String(localized: "Apply to \(1) apps", bundle: en, locale: Locale(identifier: "en")), "Apply to 1 app")
@@ -82,5 +82,27 @@ final class LocalizationTests: XCTestCase {
         let ja = TestLanguage.bundle(only: "ja")
         XCTAssertEqual(String(localized: "Apply to \(3) apps", bundle: ja), "3個のアプリに適用")
         XCTAssertNotEqual(String(localized: "Restore original", bundle: ja), "Restore original")
+    }
+
+    /// The checked-in .lproj files must be compiled from the current catalog (run scripts/compile-strings.sh).
+    func testCompiledFilesMatchTheCatalog() throws {
+        let catalog = try loadCatalog()
+        let resources = Self.catalogURL.deletingLastPathComponent().appendingPathComponent("Resources")
+        var stale: [String] = []
+        for lang in ["en"] + HueL10n.languages {
+            let dir = resources.appendingPathComponent("\(lang).lproj")
+            let strings = NSDictionary(contentsOf: dir.appendingPathComponent("Localizable.strings")) as? [String: String] ?? [:]
+            let dict = NSDictionary(contentsOf: dir.appendingPathComponent("Localizable.stringsdict")) as? [String: [String: Any]] ?? [:]
+            for (key, entry) in catalog.strings {
+                let v = values(entry.localizations?[lang])
+                if let plain = v[""] {
+                    if strings[key] != plain { stale.append("\(lang): \(key)") }
+                } else if let other = v["other"] {
+                    let forms = dict[key]?.values.compactMap { $0 as? [String: String] }.first
+                    if forms?["other"] != other { stale.append("\(lang): \(key)") }
+                }
+            }
+        }
+        XCTAssertTrue(stale.isEmpty, "Run ./scripts/compile-strings.sh. Out of date:\n" + stale.prefix(10).joined(separator: "\n"))
     }
 }

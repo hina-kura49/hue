@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld apps changed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld app changed</string>
+			<key>other</key>
+			<string>%lld apps changed</string>
+		</dict>
+	</dict>
+	<key>%lld apps will change when you press Apply.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld app will change when you press Apply.</string>
+			<key>other</key>
+			<string>%lld apps will change when you press Apply.</string>
+		</dict>
+	</dict>
+	<key>%lld events today</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld event today</string>
+			<key>other</key>
+			<string>%lld events today</string>
+		</dict>
+	</dict>
+	<key>Added %lld apps anyway. Check their previews before you apply.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Added %lld app anyway. Check its preview before you apply.</string>
+			<key>other</key>
+			<string>Added %lld apps anyway. Check their previews before you apply.</string>
+		</dict>
+	</dict>
+	<key>Adds %lld widgets at once</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Adds %lld widget</string>
+			<key>other</key>
+			<string>Adds %lld widgets at once</string>
+		</dict>
+	</dict>
+	<key>All %lld original icons are back</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>The original icon is back</string>
+			<key>other</key>
+			<string>All %lld original icons are back</string>
+		</dict>
+	</dict>
+	<key>Applied %lld icons.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Applied %lld icon.</string>
+			<key>other</key>
+			<string>Applied %lld icons.</string>
+		</dict>
+	</dict>
+	<key>Apply to %lld apps</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Apply to %lld app</string>
+			<key>other</key>
+			<string>Apply to %lld apps</string>
+		</dict>
+	</dict>
+	<key>Changing %lld icons…</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Changing %lld icon…</string>
+			<key>other</key>
+			<string>Changing %lld icons…</string>
+		</dict>
+	</dict>
+	<key>Hue wants to change the icon of %lld apps owned by the system.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Hue wants to change the icon of %lld app owned by the system.</string>
+			<key>other</key>
+			<string>Hue wants to change the icons of %lld apps owned by the system.</string>
+		</dict>
+	</dict>
+	<key>Installed. %lld widgets on the lock screen.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Installed. %lld widget on the lock screen.</string>
+			<key>other</key>
+			<string>Installed. %lld widgets on the lock screen.</string>
+		</dict>
+	</dict>
+	<key>Re-applied %lld apps with administrator rights.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Re-applied %lld app with administrator rights.</string>
+			<key>other</key>
+			<string>Re-applied %lld apps with administrator rights.</string>
+		</dict>
+	</dict>
+	<key>Re-applied %lld icons.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Re-applied %lld icon.</string>
+			<key>other</key>
+			<string>Re-applied %lld icons.</string>
+		</dict>
+	</dict>
+	<key>Re-apply %lld apps that need your password…</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Re-apply %lld app that needs your password…</string>
+			<key>other</key>
+			<string>Re-apply %lld apps that need your password…</string>
+		</dict>
+	</dict>
+	<key>Restore %lld app icons</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Restore %lld app icon</string>
+			<key>other</key>
+			<string>Restore %lld app icons</string>
+		</dict>
+	</dict>
+	<key>Restored %lld icons.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Restored %lld icon.</string>
+			<key>other</key>
+			<string>Restored %lld icons.</string>
+		</dict>
+	</dict>
+	<key>Undo failed for %lld apps</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Undo failed for %lld app</string>
+			<key>other</key>
+			<string>Undo failed for %lld apps</string>
+		</dict>
+	</dict>
+	<key>macOS asks for your password for %lld of them.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>macOS asks for your password for %lld of them.</string>
+			<key>other</key>
+			<string>macOS asks for your password for %lld of them.</string>
+		</dict>
+	</dict>
+	<key>macOS blocks %lld apps. Click to open System Settings and turn Hue on.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>macOS blocks this app. Click to open System Settings and turn Hue on.</string>
+			<key>other</key>
+			<string>macOS blocks these %lld apps. Click to open System Settings and turn Hue on.</string>
+		</dict>
+	</dict>
+	<key>on %lld checked apps</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>on %lld checked app</string>
+			<key>other</key>
+			<string>on %lld checked apps</string>
+		</dict>
+	</dict>
+	<key>stars · %lld repos</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>stars · %lld repo</string>
+			<key>other</key>
+			<string>stars · %lld repos</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

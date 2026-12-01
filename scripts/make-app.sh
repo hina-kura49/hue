@@ -30,9 +30,9 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/Hue" "$APP/Contents/MacOS/Hue"
 cp "$BIN/hue-helper" "$APP/Contents/MacOS/hue-helper"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
-# Translations (compiled from Sources/HueCore/Resources/Localizable.xcstrings). Copied into the app itself so
+# Translations (compiled from Sources/HueCore/Localizable.xcstrings by scripts/compile-strings.sh). Copied into the app itself so
 # SwiftUI's Text("…"), which reads Bundle.main, finds them too.
-cp -R "$BIN/Hue_HueCore.bundle/Contents/Resources/"*.lproj "$APP/Contents/Resources/"
+cp -R Sources/HueCore/Resources/*.lproj "$APP/Contents/Resources/"
 # The lock screen saver, installed by Hue › Desktop Widgets › Lock Screen.
 ARCHS="$ARCHS" SIGN_IDENTITY="$SIGN_IDENTITY" ./scripts/make-saver.sh
 cp -R build/Hue.saver "$APP/Contents/Resources/Hue.saver"

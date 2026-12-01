@@ -10,7 +10,7 @@ enum TestLanguage {
         let res = root.appendingPathComponent("Contents/Resources", isDirectory: true)
         if !FileManager.default.fileExists(atPath: res.path) {
             try? FileManager.default.createDirectory(at: res, withIntermediateDirectories: true)
-            if let lproj = src.url(forResource: lang, withExtension: "lproj") {
+            if let lproj = lprojURL(in: src, lang) {
                 try? FileManager.default.copyItem(at: lproj, to: res.appendingPathComponent("\(lang).lproj"))
             }
             let plist: [String: Any] = ["CFBundleIdentifier": "hue.tests.l10n.\(lang)", "CFBundleDevelopmentRegion": lang,
@@ -21,6 +21,13 @@ enum TestLanguage {
     }
 
     static let english = bundle(only: "en")
+
+    /// SwiftPM's native build system lowercases folder names (zh-hans.lproj), so look them up case-insensitively.
+    static func lprojURL(in bundle: Bundle, _ lang: String) -> URL? {
+        guard let res = bundle.resourceURL,
+              let items = try? FileManager.default.contentsOfDirectory(at: res, includingPropertiesForKeys: nil) else { return nil }
+        return items.first { $0.lastPathComponent.lowercased() == "\(lang).lproj".lowercased() }
+    }
 
     static func useEnglish() { HueL10n.bundle = english }
 }

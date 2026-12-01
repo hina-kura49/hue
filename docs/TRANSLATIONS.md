@@ -22,7 +22,7 @@ Hue uses the language you set in **System Settings › General › Language & Re
 
 ## How to improve a translation
 
-All strings live in one String Catalog: [`Sources/HueCore/Resources/Localizable.xcstrings`](../Sources/HueCore/Resources/Localizable.xcstrings).
+All strings live in one String Catalog: [`Sources/HueCore/Localizable.xcstrings`](../Sources/HueCore/Localizable.xcstrings).
 
 1. Fork the repository and open the catalog:
    - **In Xcode** (easiest): open the package folder in Xcode, select `Localizable.xcstrings`, pick your language
@@ -36,19 +36,26 @@ All strings live in one String Catalog: [`Sources/HueCore/Resources/Localizable.
 4. Strings with a plural (for example “Apply to %lld apps”) have `one` / `other` forms (`other` only for Japanese,
    Chinese and Korean). Add the forms your language needs (`zero`, `two`, `few`, `many`).
 5. Keep it short: many strings are on small buttons and pills.
-6. Run the tests — `LocalizationTests` fails if any string is missing for a language or a placeholder doesn't match:
+6. Compile the catalog into the `.lproj` folders the app ships (needs Xcode's command line tools) and include
+   them in your pull request:
+
+   ```sh
+   ./scripts/compile-strings.sh
+   ```
+
+7. Run the tests — `LocalizationTests` fails if any string is missing for a language or a placeholder doesn't match:
 
    ```sh
    swift test --filter LocalizationTests
    ```
 
-7. To see your change in the app, build it with `ARCHS=native ./scripts/make-app.sh` and start it in your language:
+8. To see your change in the app, build it with `ARCHS=native ./scripts/make-app.sh` and start it in your language:
 
    ```sh
    build/Hue.app/Contents/MacOS/Hue -AppleLanguages "(de)"
    ```
 
-8. Open a pull request. Please mention your language in the title, e.g. “Improve the German translation”.
+9. Open a pull request. Please mention your language in the title, e.g. “Improve the German translation”.
 
 ## Adding a language
 
@@ -61,7 +68,9 @@ bottom of the language list). The tests tell you what is still missing. Add a ro
 - In SwiftUI views, literal strings (`Text("…")`, `Button("…")`, `.help("…")`) are localized automatically.
 - Everything that is a `String` (status lines, tooltips passed as variables, model and widget text) goes through
   `L("…")` from HueCore. Interpolations become placeholders: `L("Apply to \(n) apps")` → `Apply to %lld apps`.
-- The build compiles the catalog into `Hue_HueCore.bundle`; `make-app.sh` and `make-saver.sh` copy its `.lproj`
-  folders into Hue.app and Hue.saver. The screen saver reads them from its own bundle.
+- `scripts/compile-strings.sh` compiles the catalog into `Sources/HueCore/Resources/*.lproj` (checked in, because
+  SwiftPM's native build system doesn't compile `.xcstrings`). SwiftPM bundles them as `Hue_HueCore.bundle`;
+  `make-app.sh` and `make-saver.sh` copy them into Hue.app and Hue.saver. The screen saver reads them from its own
+  bundle. `LocalizationTests` fails if the compiled files are older than the catalog.
 - New strings: build once, then Xcode adds them to the catalog. Without Xcode, add them to the JSON by hand (the
   tests catch untranslated ones).

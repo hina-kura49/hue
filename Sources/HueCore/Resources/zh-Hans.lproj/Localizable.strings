@@ -1,0 +1,894 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%@ (default)</key>
+	<string>%@（默认）</string>
+	<key>%@ (not approved)</key>
+	<string>%@（未批准）</string>
+	<key>%@ / %@ GB</key>
+	<string>%@ / %@ GB</string>
+	<key>%@ GB used</key>
+	<string>已用 %@ GB</string>
+	<key>%@ is selected</key>
+	<string>已选择%@</string>
+	<key>%@ total</key>
+	<string>共 %@</string>
+	<key>%lld changed · %lld failed</key>
+	<string>%lld 个已更改 · %lld 个失败</string>
+	<key>%lld could not be restored</key>
+	<string>%lld 个无法恢复</string>
+	<key>%lld failed (check App Management).</key>
+	<string>%lld 个失败（请检查“App管理”）。</string>
+	<key>%lld%% left this week</key>
+	<string>本周剩余 %lld%%</string>
+	<key>+%lldh</key>
+	<string>+%lld小时</string>
+	<key>24-hour time</key>
+	<string>24 小时制</string>
+	<key>7 days</key>
+	<string>7 天</string>
+	<key>A custom widget shows a number, gauge, label or bar chart from JSON. The JSON comes from a command you add here (it must print JSON) or from an https:// URL. Hue only runs sources you added and approved, runs commands without a shell (unless the command itself is /bin/sh), stops them after the time limit, and never runs a changed command until you approve it again.</key>
+	<string>自定小组件可根据 JSON 显示数字、仪表、标签或条形图。JSON 来自你在此添加的命令（必须输出 JSON）或 https:// URL。Hue 只运行你添加并批准的来源，不通过 shell 运行命令（除非命令本身就是 /bin/sh），超时后会停止命令，且命令一旦更改，在你再次批准前绝不会运行。</string>
+	<key>A macOS system app. macOS doesn't let any app change its icon.</key>
+	<string>macOS 系统 App。macOS 不允许任何 App 更改其图标。</string>
+	<key>A picture of yours in a glass frame.</key>
+	<string>用玻璃相框展示你的照片。</string>
+	<key>Add</key>
+	<string>添加</string>
+	<key>Add Widget</key>
+	<string>添加小组件</string>
+	<key>Add a command or an https:// URL.</key>
+	<string>添加命令或 https:// URL。</string>
+	<key>Add a source (JSON)</key>
+	<string>添加来源（JSON）</string>
+	<key>Add a widget</key>
+	<string>添加小组件</string>
+	<key>Add and approve sources under “Custom data”.</key>
+	<string>在“自定数据”中添加并批准来源。</string>
+	<key>Add repositories (owner/name) in the widget's settings.</key>
+	<string>在小组件设置中添加仓库（owner/name）。</string>
+	<key>Add your first widget</key>
+	<string>添加你的第一个小组件</string>
+	<key>Added %@ to your desktop</key>
+	<string>已将%@添加到桌面</string>
+	<key>After</key>
+	<string>之后</string>
+	<key>After app updates</key>
+	<string>App 更新后</string>
+	<key>All day</key>
+	<string>全天</string>
+	<key>All green</key>
+	<string>一切正常</string>
+	<key>Allow Calendar access for Hue in System Settings › Privacy &amp; Security › Calendars.</key>
+	<string>请在“系统设置”›“隐私与安全”›“日历”中允许 Hue 访问日历。</string>
+	<key>Allow Hue to change apps…</key>
+	<string>允许 Hue 更改 App…</string>
+	<key>Allow Hue to change your apps</key>
+	<string>允许 Hue 更改你的 App</string>
+	<key>Allow in System Settings…</key>
+	<string>在系统设置中允许…</string>
+	<key>Allowed</key>
+	<string>已允许</string>
+	<key>Allowed. You are all set.</key>
+	<string>已允许，一切就绪。</string>
+	<key>An IANA name such as Asia/Tokyo or America/New_York.</key>
+	<string>IANA 名称，例如 Asia/Tokyo 或 America/New_York。</string>
+	<key>Analog</key>
+	<string>指针</string>
+	<key>App Management</key>
+	<string>App管理</string>
+	<key>App Management permission…</key>
+	<string>“App管理”权限…</string>
+	<key>App Store</key>
+	<string>App Store</string>
+	<key>Applied</key>
+	<string>已应用</string>
+	<key>Apply</key>
+	<string>应用</string>
+	<key>Apply to this app</key>
+	<string>应用到此 App</string>
+	<key>Apply… (password)</key>
+	<string>应用…（需要密码）</string>
+	<key>Approve</key>
+	<string>批准</string>
+	<key>Approve this command in Hue › Desktop Widgets before it runs.</key>
+	<string>此命令需先在 Hue ›“桌面小组件”中批准才能运行。</string>
+	<key>Approved</key>
+	<string>已批准</string>
+	<key>Approve…</key>
+	<string>批准…</string>
+	<key>Apps owned by the system (App Store apps, many installers) are changed through the standard macOS administrator prompt. You type your password into the system dialog; Hue never sees or stores it.</key>
+	<string>归系统所有的 App（App Store 中的 App、许多安装器安装的 App）会通过 macOS 标准的管理员提示进行更改。你在系统对话框中输入密码，Hue 永远不会看到或存储它。</string>
+	<key>Arrangement</key>
+	<string>排列方式</string>
+	<key>Arrangement only applies to “My desktop widgets”. Presets are always centered.</key>
+	<string>排列方式仅适用于“我的桌面小组件”。预设始终居中。</string>
+	<key>Auto re-apply is off.</key>
+	<string>自动重新应用已关闭。</string>
+	<key>Backdrop</key>
+	<string>背景</string>
+	<key>Background picture</key>
+	<string>背景图片</string>
+	<key>Bad location</key>
+	<string>位置无效</string>
+	<key>Battery</key>
+	<string>电池</string>
+	<key>Before</key>
+	<string>之前</string>
+	<key>Blocked</key>
+	<string>已阻止</string>
+	<key>Blurred wallpaper</key>
+	<string>模糊墙纸</string>
+	<key>Book: chapter 4</key>
+	<string>读书：第 4 章</string>
+	<key>Builds</key>
+	<string>构建</string>
+	<key>By default only the clock, weather, system and photo widgets are shown. Calendar is redacted to a count (“3 events today”, no titles). Coding plan usage, GitHub and custom JSON widgets are hidden until you turn them on.</key>
+	<string>默认只显示时钟、天气、系统和照片小组件。日历只显示数量（“今天有 3 个日程”，不显示标题）。编程套餐用量、GitHub 和自定 JSON 小组件在你打开前保持隐藏。</string>
+	<key>CPU</key>
+	<string>CPU</string>
+	<key>CPU, last minute</key>
+	<string>CPU（最近一分钟）</string>
+	<key>CPU, memory and battery gauges.</key>
+	<string>CPU、内存和电池仪表。</string>
+	<key>Calendar</key>
+	<string>日历</string>
+	<key>Calendar access was not allowed. Turn it on in System Settings › Privacy &amp; Security › Calendars.</key>
+	<string>未允许访问日历。请在“系统设置”›“隐私与安全”›“日历”中打开。</string>
+	<key>Cancel</key>
+	<string>取消</string>
+	<key>Cancelled. No icons were changed.</key>
+	<string>已取消。未更改任何图标。</string>
+	<key>Caption</key>
+	<string>说明文字</string>
+	<key>Centered</key>
+	<string>居中</string>
+	<key>Charging</key>
+	<string>正在充电</string>
+	<key>Check again</key>
+	<string>再次检查</string>
+	<key>Check apps to preview a theme on just those apps</key>
+	<string>勾选 App，仅在这些 App 上预览主题</string>
+	<key>Check the previews</key>
+	<string>检查预览</string>
+	<key>Chess club</key>
+	<string>国际象棋俱乐部</string>
+	<key>Choose a picture in Hue › Desktop Widgets.</key>
+	<string>请在 Hue ›“桌面小组件”中选取图片。</string>
+	<key>Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).</key>
+	<string>选择你拥有或有权使用的图像（PNG、JPEG、HEIC、SVG 或 ICNS）。</string>
+	<key>Choose another image</key>
+	<string>选择其他图像</string>
+	<key>Choose which apps are listed</key>
+	<string>选择要列出的 App</string>
+	<key>Choose…</key>
+	<string>选择…</string>
+	<key>City</key>
+	<string>城市</string>
+	<key>Clear</key>
+	<string>透明</string>
+	<key>Clear Dark</key>
+	<string>深色透明</string>
+	<key>Clear styles may not look good for this app — try Tint or Mono, or import your own image.</key>
+	<string>透明风格可能不适合此 App——试试“着色”或“单色”，或导入你自己的图像。</string>
+	<key>Click **Open System Settings** below.</key>
+	<string>点按下方的**打开系统设置**。</string>
+	<key>Click a theme below</key>
+	<string>点按下方的主题</string>
+	<key>Click a widget to put it on your desktop. Turn on “Move widgets” to drag it where you like.</key>
+	<string>点按小组件即可将其放到桌面。打开“移动小组件”即可随意拖移。</string>
+	<key>Click an app on the left to see it bigger, pick its own style or color, or use your own image.</key>
+	<string>点按左侧的 App 可放大查看、选取它专属的风格或颜色，或使用你自己的图像。</string>
+	<key>Click an app to fine-tune it</key>
+	<string>点按 App 进行微调</string>
+	<key>Click to open the settings.</key>
+	<string>点按以打开设置。</string>
+	<key>Clicks pass through</key>
+	<string>点按穿透</string>
+	<key>Clock</key>
+	<string>时钟</string>
+	<key>Clock + Weather</key>
+	<string>时钟 + 天气</string>
+	<key>Clock, Weather + System</key>
+	<string>时钟、天气 + 系统</string>
+	<key>Cloudy</key>
+	<string>多云</string>
+	<key>Coding plan usage (ccbar)</key>
+	<string>编程套餐用量（ccbar）</string>
+	<key>Color</key>
+	<string>颜色</string>
+	<key>Come back to Hue. It checks again automatically.</key>
+	<string>回到 Hue，它会自动再次检查。</string>
+	<key>Copy the newest version and your current widgets</key>
+	<string>拷贝最新版本和你当前的小组件</string>
+	<key>Could not prepare the icon for %@.</key>
+	<string>无法为 %@ 准备图标。</string>
+	<key>Could not start: %@</key>
+	<string>无法启动：%@</string>
+	<key>Could not turn on auto re-apply: %@</key>
+	<string>无法打开自动重新应用：%@</string>
+	<key>Couldn't find “%@”.</key>
+	<string>找不到“%@”。</string>
+	<key>Couldn't save widgets: %@</key>
+	<string>无法存储小组件：%@</string>
+	<key>Current step</key>
+	<string>当前步骤</string>
+	<key>Current weather and forecast for a city you type (Open-Meteo, no account).</key>
+	<string>你输入的城市的当前天气和预报（Open-Meteo，无需账户）。</string>
+	<key>Currently blocked by macOS.</key>
+	<string>目前被 macOS 阻止。</string>
+	<key>Custom</key>
+	<string>自定</string>
+	<key>Custom (JSON)</key>
+	<string>自定（JSON）</string>
+	<key>Custom data</key>
+	<string>自定数据</string>
+	<key>Dark</key>
+	<string>深色</string>
+	<key>Data source</key>
+	<string>数据来源</string>
+	<key>Delete Hue's screen saver from this Mac</key>
+	<string>从这台 Mac 删除 Hue 的屏幕保护程序</string>
+	<key>Deletes Hue.saver and the files it shows. If Hue is your screen saver now, pick another one in System Settings.</key>
+	<string>删除 Hue.saver 及其显示的文件。如果 Hue 是你当前的屏幕保护程序，请在系统设置中选择其他屏幕保护程序。</string>
+	<key>Design review</key>
+	<string>设计评审</string>
+	<key>Desktop Widgets</key>
+	<string>桌面小组件</string>
+	<key>Desktop widgets and the lock screen, in the style of your Hue theme</key>
+	<string>桌面小组件和锁屏，采用你的 Hue 主题风格</string>
+	<key>Digital</key>
+	<string>数字</string>
+	<key>Dock restarted.</key>
+	<string>程序坞已重新启动。</string>
+	<key>Done</key>
+	<string>完成</string>
+	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
+	<string>完成。你的图标已更改。随时可用“全部恢复”换回原始图标。</string>
+	<key>Drag widgets on the desktop; they snap to the grid. Positions are saved for each display.</key>
+	<string>在桌面上拖移小组件，它们会对齐网格。位置按每台显示器分别存储。</string>
+	<key>Drawn by Hue</key>
+	<string>由 Hue 绘制</string>
+	<key>Drizzle</key>
+	<string>毛毛雨</string>
+	<key>Drop a PNG, JPEG, HEIC, SVG or ICNS here</key>
+	<string>将 PNG、JPEG、HEIC、SVG 或 ICNS 拖到此处</string>
+	<key>Duotone</key>
+	<string>双色调</string>
+	<key>Error:</key>
+	<string>错误：</string>
+	<key>Event</key>
+	<string>日程</string>
+	<key>Every %lld s · time limit %@ s</key>
+	<string>每 %lld 秒 · 时间限制 %@ 秒</string>
+	<key>Every icon Hue changed goes back to how it was. Your styles stay in the preview, so you can apply them again.</key>
+	<string>Hue 更改过的每个图标都会恢复原样。你的风格仍保留在预览中，可以再次应用。</string>
+	<key>Exited with %d</key>
+	<string>退出代码 %d</string>
+	<key>Exited with %d: %@</key>
+	<string>退出代码 %d：%@</string>
+	<key>Export Theme…</key>
+	<string>导出主题…</string>
+	<key>Export failed: %@</key>
+	<string>导出失败：%@</string>
+	<key>Export theme…</key>
+	<string>导出主题…</string>
+	<key>Exported “%@” (apps: %lld).</key>
+	<string>已导出“%@”（App 数：%lld）。</string>
+	<key>Face</key>
+	<string>表盘</string>
+	<key>Failed %lld: %@</key>
+	<string>失败 %lld 个：%@</string>
+	<key>Filter</key>
+	<string>过滤</string>
+	<key>Fog</key>
+	<string>雾</string>
+	<key>Follow Hue theme (%@)</key>
+	<string>跟随 Hue 主题（%@）</string>
+	<key>Forget</key>
+	<string>忘记</string>
+	<key>Format reference</key>
+	<string>格式参考</string>
+	<key>Found</key>
+	<string>已找到</string>
+	<key>Free from Apple. Also included with Xcode.</key>
+	<string>由 Apple 免费提供，也随附于 Xcode。</string>
+	<key>Fresh week</key>
+	<string>新的一周</string>
+	<key>Get Icon Composer</key>
+	<string>获取 Icon Composer</string>
+	<key>Getting started</key>
+	<string>入门</string>
+	<key>Ghostty Dark</key>
+	<string>Ghostty 深色</string>
+	<key>GitHub Stars</key>
+	<string>GitHub 星标</string>
+	<key>GitHub didn't answer. Hue will try again later.</key>
+	<string>GitHub 没有响应。Hue 稍后会重试。</string>
+	<key>GitHub stars</key>
+	<string>GitHub 星标</string>
+	<key>Glass frame</key>
+	<string>玻璃相框</string>
+	<key>Glass quality %lld/100</key>
+	<string>玻璃效果 %lld/100</string>
+	<key>Glass quality %lld/100: %@</key>
+	<string>玻璃效果 %lld/100：%@</string>
+	<key>Glyph</key>
+	<string>图形</string>
+	<key>Glyph color</key>
+	<string>图形颜色</string>
+	<key>Go back to the app's own icon shape</key>
+	<string>恢复为 App 自身的图标形状</string>
+	<key>Got it</key>
+	<string>知道了</string>
+	<key>Gradient</key>
+	<string>渐变</string>
+	<key>Grid</key>
+	<string>网格</string>
+	<key>H:%lld°  L:%lld°</key>
+	<string>最高 %lld°  最低 %lld°</string>
+	<key>Hidden while locked</key>
+	<string>锁定时隐藏</string>
+	<key>Hide</key>
+	<string>隐藏</string>
+	<key>Hide guide</key>
+	<string>隐藏指南</string>
+	<key>Hide the app details</key>
+	<string>隐藏 App 详细信息</string>
+	<key>Hide these steps</key>
+	<string>隐藏这些步骤</string>
+	<key>Highlights</key>
+	<string>高光</string>
+	<key>Hue</key>
+	<string>Hue</string>
+	<key>Hue adds a screen saver with your widgets in Liquid Glass. Set up copies it to your Mac and opens Screen Saver settings, where you choose “Hue” yourself. Hue never changes your screen saver or lock settings.</key>
+	<string>Hue 会添加一个以 Liquid Glass 风格显示你的小组件的屏幕保护程序。“设置”会将其拷贝到你的 Mac 并打开“屏幕保护程序”设置，由你自己选择“Hue”。Hue 绝不会更改你的屏幕保护程序或锁定设置。</string>
+	<key>Hue also checks by itself when you come back</key>
+	<string>你回来时，Hue 也会自动检查</string>
+	<key>Hue can change this icon.</key>
+	<string>Hue 可以更改此图标。</string>
+	<key>Hue can't read “%@” as an image. Use PNG, JPEG, HEIC, SVG or ICNS.</key>
+	<string>Hue 无法将“%@”读取为图像。请使用 PNG、JPEG、HEIC、SVG 或 ICNS。</string>
+	<key>Hue has no record of changing %@.</key>
+	<string>Hue 没有更改 %@ 的记录。</string>
+	<key>Hue looks the city up with Open-Meteo. It never uses your Mac's location.</key>
+	<string>Hue 通过 Open-Meteo 查找城市，绝不使用你 Mac 的位置。</string>
+	<key>Hue only writes each app's Finder icon. It never changes the app's code, and **Restore all** puts every icon back.</key>
+	<string>Hue 只写入每个 App 的 Finder 图标，绝不更改 App 的代码，且**全部恢复**可还原所有图标。</string>
+	<key>Hue will re-apply your icons after app updates. Look for the palette in the menu bar.</key>
+	<string>App 更新后，Hue 会重新应用你的图标。请留意菜单栏中的调色板图标。</string>
+	<key>Hue will run this every %lld s as you, with a time limit of %@ s:</key>
+	<string>Hue 将以你的身份每 %lld 秒运行一次此命令，时间限制为 %@ 秒：</string>
+	<key>Hue — auto re-apply is on</key>
+	<string>Hue — 自动重新应用已打开</string>
+	<key>Hue's screen saver can be seen by anyone at your locked Mac. “Redacted” shows only the widget's name and a summary such as “3 events today”; “Hide” keeps its data out of the screen saver's files.</key>
+	<string>任何人都能在你锁定的 Mac 上看到 Hue 的屏幕保护程序。“隐去”只显示小组件名称和摘要（如“今天有 3 个日程”）；“隐藏”则不让其数据进入屏幕保护程序的文件。</string>
+	<key>Hue.saver isn't included in this build. Run scripts/make-saver.sh (or scripts/make-app.sh).</key>
+	<string>此版本未包含 Hue.saver。请运行 scripts/make-saver.sh（或 scripts/make-app.sh）。</string>
+	<key>Icon</key>
+	<string>图标</string>
+	<key>Icon Composer</key>
+	<string>Icon Composer</string>
+	<key>Icon: the picture itself, fitted into the squircle. Glyph: the shape that Clear, Clear Dark, Tinted, Dark and Metal put on their glass plate.</key>
+	<string>图标：图片本身，适配到圆角方形中。图形：透明、深色透明、色调、深色和金属风格放在玻璃底板上的形状。</string>
+	<key>If the Dock still shows old icons, use Restart Dock.</key>
+	<string>如果程序坞仍显示旧图标，请使用“重新启动程序坞”。</string>
+	<key>Image</key>
+	<string>图像</string>
+	<key>Images are copied into Hue's folder. Exported themes include them, so only use images you own or may share.</key>
+	<string>图像会拷贝到 Hue 的文件夹中。导出的主题会包含这些图像，因此请只使用你拥有或有权分享的图像。</string>
+	<key>Images you imported are included in the theme file; app icons themselves are not. Share only images you own.</key>
+	<string>你导入的图像会包含在主题文件中，App 图标本身则不会。请只分享你拥有的图像。</string>
+	<key>Import Theme…</key>
+	<string>导入主题…</string>
+	<key>Import theme…</key>
+	<string>导入主题…</string>
+	<key>Imported “%@”. Apps previewed: %lld.</key>
+	<string>已导入“%@”。已预览的 App：%lld 个。</string>
+	<key>In **Privacy &amp; Security › App Management**, turn on **Hue**. (Use **+** to add it if it is not listed.)</key>
+	<string>在**隐私与安全 › App管理**中，打开 **Hue**。（如果未列出，请用 **+** 添加。）</string>
+	<key>Include %lld anyway</key>
+	<string>仍包含这 %lld 个</string>
+	<key>Install Hue's screen saver and open Screen Saver settings</key>
+	<string>安装 Hue 的屏幕保护程序并打开“屏幕保护程序”设置</string>
+	<key>Its settings are deleted. You can add it again from the gallery.</key>
+	<string>它的设置将被删除。你可以从小组件库再次添加。</string>
+	<key>Label</key>
+	<string>标签</string>
+	<key>Large</key>
+	<string>大</string>
+	<key>Layout</key>
+	<string>布局</string>
+	<key>Left out %lld that may not look good.</key>
+	<string>已略过 %lld 个可能效果不佳的 App。</string>
+	<key>Light</key>
+	<string>浅色</string>
+	<key>Liquid Glass rendering</key>
+	<string>Liquid Glass 渲染</string>
+	<key>Lives on the read-only system volume. macOS does not allow changing it.</key>
+	<string>位于只读的系统宗卷上。macOS 不允许更改。</string>
+	<key>Loading stars…</key>
+	<string>正在载入星标…</string>
+	<key>Loading weather…</key>
+	<string>正在载入天气…</string>
+	<key>Loading…</key>
+	<string>正在载入…</string>
+	<key>Lock Screen</key>
+	<string>锁屏</string>
+	<key>Lock screen</key>
+	<string>锁屏</string>
+	<key>Look</key>
+	<string>外观</string>
+	<key>Look ahead (days)</key>
+	<string>提前显示（天）</string>
+	<key>Low glass</key>
+	<string>玻璃效果差</string>
+	<key>Lunch with Aki</key>
+	<string>与 Aki 共进午餐</string>
+	<key>Medium</key>
+	<string>中</string>
+	<key>Memory</key>
+	<string>内存</string>
+	<key>Metal</key>
+	<string>金属</string>
+	<key>Mono</key>
+	<string>单色</string>
+	<key>More</key>
+	<string>更多</string>
+	<key>More actions</key>
+	<string>更多操作</string>
+	<key>More styles</key>
+	<string>更多风格</string>
+	<key>Move widgets</key>
+	<string>移动小组件</string>
+	<key>My Hue theme</key>
+	<string>我的 Hue 主题</string>
+	<key>My desktop widgets</key>
+	<string>我的桌面小组件</string>
+	<key>Needs password</key>
+	<string>需要密码</string>
+	<key>Needs password: macOS asks for your Mac password when you apply</key>
+	<string>需要密码：应用时 macOS 会要求输入你的 Mac 密码</string>
+	<key>Needs permission</key>
+	<string>需要权限</string>
+	<key>Needs permission: allow Hue in System Settings › App Management</key>
+	<string>需要权限：在“系统设置”›“App管理”中允许 Hue</string>
+	<key>Needs re-apply</key>
+	<string>需重新应用</string>
+	<key>No app selected</key>
+	<string>未选择 App</string>
+	<key>No changes to save yet</key>
+	<string>尚无要存储的更改</string>
+	<key>No data from ccbar yet. Install ccbar and connect it (see its README); Hue then reads ~/Library/Caches/ccbar/state.json.</key>
+	<string>尚无来自 ccbar 的数据。请安装 ccbar 并连接（参见其 README）；之后 Hue 会读取 ~/Library/Caches/ccbar/state.json。</string>
+	<key>No events today</key>
+	<string>今天没有日程</string>
+	<key>No more events</key>
+	<string>没有更多日程</string>
+	<key>No result from the helper.</key>
+	<string>辅助工具没有返回结果。</string>
+	<key>No value at “%@”.</key>
+	<string>“%@”处没有值。</string>
+	<key>None yet</key>
+	<string>暂无</string>
+	<key>Not a valid widget description: %@</key>
+	<string>不是有效的小组件描述：%@</string>
+	<key>Not checked yet.</key>
+	<string>尚未检查。</string>
+	<key>Not installed</key>
+	<string>未安装</string>
+	<key>Not installed: %lld.</key>
+	<string>未安装：%lld 个。</string>
+	<key>Not now</key>
+	<string>以后再说</string>
+	<key>Not set</key>
+	<string>未设置</string>
+	<key>Nothing scheduled</key>
+	<string>没有日程</string>
+	<key>Nothing to restore: Hue hasn't changed any icons yet.</key>
+	<string>没有可恢复的图标：Hue 尚未更改任何图标。</string>
+	<key>Nothing yet</key>
+	<string>暂无</string>
+	<key>Now</key>
+	<string>现在</string>
+	<key>OK</key>
+	<string>好</string>
+	<key>OK:</key>
+	<string>正常：</string>
+	<key>Off by default: Hue draws every style itself. If you turn this on and Icon Composer is on your Mac (it comes with Xcode, or as a free app from Apple), Hue asks Apple's own tool to draw Clear, Clear Dark, Tinted and Dark. Hue doesn't include or download any Apple tools.</key>
+	<string>默认关闭：Hue 会自行绘制所有风格。如果打开此选项且你的 Mac 上有 Icon Composer（随 Xcode 提供，或作为 Apple 的免费 App），Hue 会请 Apple 自己的工具绘制透明、深色透明、色调和深色风格。Hue 不包含也不下载任何 Apple 工具。</string>
+	<key>Older styles (Metal)</key>
+	<string>旧版风格（金属）</string>
+	<key>On battery</key>
+	<string>使用电池</string>
+	<key>On power</key>
+	<string>使用电源</string>
+	<key>On your desktop</key>
+	<string>在你的桌面上</string>
+	<key>On: widgets sit below the desktop icons and ignore the mouse. Off: they sit above the icons and can be clicked.</key>
+	<string>打开：小组件位于桌面图标下方，不响应鼠标。关闭：小组件位于图标上方，可以点按。</string>
+	<key>Only approve commands you understand.</key>
+	<string>请只批准你理解的命令。</string>
+	<key>Only apps Hue can change</key>
+	<string>仅 Hue 可更改的 App</string>
+	<key>Only https:// URLs are allowed (%@).</key>
+	<string>只允许 https:// URL（%@）。</string>
+	<key>Only needed above 60 requests an hour. Stored in your Keychain; a read-only token without scopes is enough.</key>
+	<string>仅在每小时请求超过 60 次时需要。存储在你的钥匙串中；不带任何权限范围的只读令牌即可。</string>
+	<key>Open App Management settings</key>
+	<string>打开“App管理”设置</string>
+	<key>Open App Management settings…</key>
+	<string>打开“App管理”设置…</string>
+	<key>Open Hue</key>
+	<string>打开 Hue</string>
+	<key>Open Screen Saver Settings</key>
+	<string>打开“屏幕保护程序”设置</string>
+	<key>Open System Settings</key>
+	<string>打开系统设置</string>
+	<key>Open the widget gallery</key>
+	<string>打开小组件库</string>
+	<key>Opens Privacy &amp; Security › App Management</key>
+	<string>打开“隐私与安全”›“App管理”</string>
+	<key>Opens Privacy &amp; Security › App Management. Turn Hue on, then come back.</key>
+	<string>打开“隐私与安全”›“App管理”。打开 Hue 后再回来。</string>
+	<key>Opens System Settings › Privacy &amp; Security › App Management</key>
+	<string>打开“系统设置”›“隐私与安全”›“App管理”</string>
+	<key>Optional</key>
+	<string>可选</string>
+	<key>Options</key>
+	<string>选项</string>
+	<key>Original</key>
+	<string>原始</string>
+	<key>Output is larger than 256 KB.</key>
+	<string>输出大于 256 KB。</string>
+	<key>Owned by the system. macOS will ask for your Mac password when you apply (Hue never sees it).</key>
+	<string>归系统所有。应用时 macOS 会要求输入你的 Mac 密码（Hue 永远不会看到）。</string>
+	<key>Owned by the system. macOS will ask for your password when you apply.</key>
+	<string>归系统所有。应用时 macOS 会要求输入你的密码。</string>
+	<key>PNG, JPEG, HEIC, SVG… Hue keeps a copy in its own folder.</key>
+	<string>PNG、JPEG、HEIC、SVG… Hue 会在自己的文件夹中保留一份拷贝。</string>
+	<key>Padding</key>
+	<string>边距</string>
+	<key>Partly cloudy</key>
+	<string>局部多云</string>
+	<key>Pastel</key>
+	<string>粉彩</string>
+	<key>Permissions</key>
+	<string>权限</string>
+	<key>Photo</key>
+	<string>照片</string>
+	<key>Pick a data source in the widget's settings.</key>
+	<string>请在小组件设置中选取数据来源。</string>
+	<key>Pick a theme</key>
+	<string>选取主题</string>
+	<key>Pick a theme or check some apps first.</key>
+	<string>请先选取主题或勾选一些 App。</string>
+	<key>Pick a theme to preview it on your apps.</key>
+	<string>选取主题，在你的 App 上预览。</string>
+	<key>Pick an image file</key>
+	<string>选取图像文件</string>
+	<key>Picture</key>
+	<string>图片</string>
+	<key>Plate tint</key>
+	<string>底板色调</string>
+	<key>Preset: Big clock</key>
+	<string>预设：大时钟</string>
+	<key>Preset: Clock, weather and system</key>
+	<string>预设：时钟、天气和系统</string>
+	<key>Presets are always centered. Choose “My desktop widgets” to change this.</key>
+	<string>预设始终居中。选择“我的桌面小组件”即可更改。</string>
+	<key>Press Apply to write the icons.</key>
+	<string>按下“应用”以写入图标。</string>
+	<key>Preview %@ for this app</key>
+	<string>在此 App 上预览%@</string>
+	<key>Preview %@. Nothing changes until you press Apply.</key>
+	<string>预览“%@”。按下“应用”前不会有任何更改。</string>
+	<key>Preview on</key>
+	<string>预览背景</string>
+	<key>Previewing %@.</key>
+	<string>正在预览“%@”。</string>
+	<key>Previews the %@ theme on the checked apps</key>
+	<string>在勾选的 App 上预览“%@”主题</string>
+	<key>Public repositories. Hue asks GitHub at most every 30 minutes and caches the counts.</key>
+	<string>公共仓库。Hue 最多每 30 分钟向 GitHub 查询一次，并缓存数量。</string>
+	<key>Put %@ on your desktop</key>
+	<string>将%@放到桌面</string>
+	<key>Put back the original icon of every app Hue changed (%lld)</key>
+	<string>恢复 Hue 更改过的每个 App 的原始图标（%lld 个）</string>
+	<key>Put back the original icons of the apps you just changed</key>
+	<string>恢复刚刚更改的 App 的原始图标</string>
+	<key>Put back the original icons?</key>
+	<string>恢复原始图标？</string>
+	<key>Put back this app's original icon</key>
+	<string>恢复此 App 的原始图标</string>
+	<key>Quick start</key>
+	<string>快速开始</string>
+	<key>Rain</key>
+	<string>雨</string>
+	<key>Re-applied %@ at %@.</key>
+	<string>已于 %2$@ 重新应用%1$@。</string>
+	<key>Re-apply all</key>
+	<string>全部重新应用</string>
+	<key>Re-apply my icons automatically</key>
+	<string>自动重新应用我的图标</string>
+	<key>Re-apply now</key>
+	<string>立即重新应用</string>
+	<key>Redacted</key>
+	<string>隐去</string>
+	<key>Remove</key>
+	<string>移除</string>
+	<key>Remove Hue's screen saver?</key>
+	<string>移除 Hue 的屏幕保护程序？</string>
+	<key>Remove Screen Saver</key>
+	<string>移除屏幕保护程序</string>
+	<key>Remove image</key>
+	<string>移除图像</string>
+	<key>Remove the selected widget from your desktop</key>
+	<string>从桌面移除所选小组件</string>
+	<key>Remove this widget from your desktop?</key>
+	<string>从桌面移除此小组件？</string>
+	<key>Remove widget</key>
+	<string>移除小组件</string>
+	<key>Remove widget…</key>
+	<string>移除小组件…</string>
+	<key>Removed Hue.saver and its exported data. If Hue was your screen saver, pick another one in System Settings.</key>
+	<string>已移除 Hue.saver 及其导出的数据。如果 Hue 曾是你的屏幕保护程序，请在系统设置中选择其他屏幕保护程序。</string>
+	<key>Remove…</key>
+	<string>移除…</string>
+	<key>Rendered by Apple's Icon Composer</key>
+	<string>由 Apple 的 Icon Composer 渲染</string>
+	<key>Replace…</key>
+	<string>替换…</string>
+	<key>Repositories</key>
+	<string>仓库</string>
+	<key>Reset template</key>
+	<string>重置模板</string>
+	<key>Reset — fresh week</key>
+	<string>已重置——新的一周</string>
+	<key>Resets %@</key>
+	<string>%@重置</string>
+	<key>Restart Dock</key>
+	<string>重新启动程序坞</string>
+	<key>Restore all…</key>
+	<string>全部恢复…</string>
+	<key>Restore original</key>
+	<string>恢复原始图标</string>
+	<key>Run it once now and show the result</key>
+	<string>立即运行一次并显示结果</string>
+	<key>Run this command?</key>
+	<string>运行此命令？</string>
+	<key>Running…</key>
+	<string>正在运行…</string>
+	<key>Same as desktop</key>
+	<string>与桌面相同</string>
+	<key>Save</key>
+	<string>存储</string>
+	<key>Save it in your Keychain</key>
+	<string>存储到你的钥匙串</string>
+	<key>Save your changes</key>
+	<string>存储你的更改</string>
+	<key>Saved in Keychain</key>
+	<string>已存储在钥匙串中</string>
+	<key>Screen saver installed</key>
+	<string>屏幕保护程序已安装</string>
+	<key>Search apps</key>
+	<string>搜索 App</string>
+	<key>Select a widget in the list first.</key>
+	<string>请先在列表中选择小组件。</string>
+	<key>Set up the lock screen in Hue › Desktop Widgets › Lock Screen.</key>
+	<string>请在 Hue ›“桌面小组件”›“锁屏”中设置锁屏。</string>
+	<key>Set up…</key>
+	<string>设置…</string>
+	<key>Shadows</key>
+	<string>阴影</string>
+	<key>Ship Hue 1.1</key>
+	<string>发布 Hue 1.1</string>
+	<key>Show</key>
+	<string>显示</string>
+	<key>Show all-day events</key>
+	<string>显示全天日程</string>
+	<key>Show on desktop</key>
+	<string>在桌面上显示</string>
+	<key>Show on lock screen saver</key>
+	<string>在锁屏屏幕保护程序中</string>
+	<key>Show system apps</key>
+	<string>显示系统 App</string>
+	<key>Show the app details</key>
+	<string>显示 App 详细信息</string>
+	<key>Show your widgets on the lock screen</key>
+	<string>在锁屏上显示你的小组件</string>
+	<key>Show your widgets on the lock screen (screen saver)</key>
+	<string>在锁屏上显示你的小组件（屏幕保护程序）</string>
+	<key>Shows a number, gauge, label or bar chart from a command or URL you added.</key>
+	<string>根据你添加的命令或 URL 显示数字、仪表、标签或条形图。</string>
+	<key>Size</key>
+	<string>尺寸</string>
+	<key>Small</key>
+	<string>小</string>
+	<key>Snow</key>
+	<string>雪</string>
+	<key>Star counts of public repositories (no account needed).</key>
+	<string>公共仓库的星标数（无需账户）。</string>
+	<key>Stopped after %@ s (time limit).</key>
+	<string>%@ 秒后已停止（时间限制）。</string>
+	<key>Style</key>
+	<string>风格</string>
+	<key>System</key>
+	<string>系统</string>
+	<key>System Settings › Screen Saver</key>
+	<string>“系统设置”›“屏幕保护程序”</string>
+	<key>System: macOS doesn't let any app change its icon</key>
+	<string>系统：macOS 不允许任何 App 更改其图标</string>
+	<key>Test</key>
+	<string>测试</string>
+	<key>The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only.</key>
+	<string>ccbar 菜单栏 App 记录的 7 天用量。需要 ccbar；仅读取其本地文件。</string>
+	<key>The administrator prompt failed.</key>
+	<string>管理员提示失败。</string>
+	<key>The hue-helper tool is missing from Hue.app. Reinstall Hue.</key>
+	<string>Hue.app 中缺少 hue-helper 工具。请重新安装 Hue。</string>
+	<key>The output is not JSON.</key>
+	<string>输出不是 JSON。</string>
+	<key>The screen saver runs in Apple's sandboxed screen saver host. It has no network access or passwords of its own: Hue copies the layout, the last weather and GitHub values it fetched, and the pictures it needs into ~/Library/Application Support/Hue/LockScreen, and refreshes them while Hue runs.</key>
+	<string>屏幕保护程序在 Apple 的沙盒屏幕保护程序宿主中运行，本身没有网络访问权限或密码：Hue 会将布局、最近获取的天气和 GitHub 数据以及所需图片拷贝到 ~/Library/Application Support/Hue/LockScreen，并在 Hue 运行时刷新它们。</string>
+	<key>Theme</key>
+	<string>主题</string>
+	<key>These apps' shapes can't be cut out cleanly, so Clear styles may look noisy or faint.</key>
+	<string>这些 App 的形状无法干净地抠出，因此透明风格可能显得杂乱或黯淡。</string>
+	<key>This app is owned by %@. macOS will ask for an administrator password when you apply; you type it into the system dialog, Hue never sees it.</key>
+	<string>此 App 归 %@ 所有。应用时 macOS 会要求输入管理员密码；你在系统对话框中输入，Hue 永远不会看到。</string>
+	<key>This file is not a Hue theme.</key>
+	<string>此文件不是 Hue 主题。</string>
+	<key>This is a macOS system app. macOS doesn't let any app change its icon.</key>
+	<string>这是 macOS 系统 App。macOS 不允许任何 App 更改其图标。</string>
+	<key>This theme was made by a newer Hue (format %lld).</key>
+	<string>此主题由较新版本的 Hue 制作（格式 %lld）。</string>
+	<key>Thunderstorm</key>
+	<string>雷雨</string>
+	<key>Time and date, digital or analog, in any time zone.</key>
+	<string>时间和日期，数字或指针表盘，支持任意时区。</string>
+	<key>Time zone</key>
+	<string>时区</string>
+	<key>Tint</key>
+	<string>着色</string>
+	<key>Tinted</key>
+	<string>色调</string>
+	<key>To use it, choose “Hue” in System Settings › Screen Saver. After you change widgets, press Update.</key>
+	<string>若要使用，请在“系统设置”›“屏幕保护程序”中选择“Hue”。更改小组件后，请按“更新”。</string>
+	<key>Today's date and your next events (asks for Calendar access when added).</key>
+	<string>今天的日期和你接下来的日程（添加时会请求日历访问权限）。</string>
+	<key>Token (optional)</key>
+	<string>令牌（可选）</string>
+	<key>Turn Hue on in Privacy &amp; Security › App Management</key>
+	<string>在“隐私与安全”›“App管理”中打开 Hue</string>
+	<key>Turn all desktop widgets on or off</key>
+	<string>打开或关闭所有桌面小组件</string>
+	<key>Turn off auto re-apply</key>
+	<string>关闭自动重新应用</string>
+	<key>Type a city in the widget's settings.</key>
+	<string>请在小组件设置中输入城市。</string>
+	<key>Type or paste a token first</key>
+	<string>请先输入或粘贴令牌</string>
+	<key>Unavailable</key>
+	<string>不可用</string>
+	<key>Unavailable: Icon Composer isn't on this Mac. Install it (below), then come back.</key>
+	<string>不可用：这台 Mac 上没有 Icon Composer。请安装（见下方）后再回来。</string>
+	<key>Undo</key>
+	<string>撤销</string>
+	<key>Undone. Original icons are back.</key>
+	<string>已撤销。原始图标已恢复。</string>
+	<key>Units</key>
+	<string>单位</string>
+	<key>Unknown</key>
+	<string>未知</string>
+	<key>Update</key>
+	<string>更新</string>
+	<key>Updates usually replace an app and drop its custom icon. When this is on, a small Hue helper starts at login, sits in the menu bar, watches /Applications and ~/Applications, and re-applies your saved styles. Apps that need an administrator password are not changed silently; the menu bar shows them instead.</key>
+	<string>App 更新通常会替换 App 并丢失其自定图标。打开此选项后，一个小型 Hue 辅助程序会在登录时启动，常驻菜单栏，监视 /Applications 和 ~/Applications，并重新应用你存储的风格。需要管理员密码的 App 不会被悄悄更改，而是显示在菜单栏中。</string>
+	<key>Usage · ccbar</key>
+	<string>用量 · ccbar</string>
+	<key>Use Apple's renderer when Xcode/Icon Composer is installed (optional)</key>
+	<string>安装了 Xcode/Icon Composer 时使用 Apple 的渲染器（可选）</string>
+	<key>Use as</key>
+	<string>用作</string>
+	<key>Use either a command or a URL, not both.</key>
+	<string>请使用命令或 URL 之一，不要同时使用。</string>
+	<key>Use the full path of the program (e.g. /usr/bin/%@).</key>
+	<string>请使用程序的完整路径（例如 /usr/bin/%@）。</string>
+	<key>Use your own image</key>
+	<string>使用你自己的图像</string>
+	<key>Using “%@” for %@. Press Apply to write it.</key>
+	<string>将“%@”用于%@。按下“应用”以写入。</string>
+	<key>Waiting for ccbar…</key>
+	<string>正在等待 ccbar…</string>
+	<key>Wallpaper</key>
+	<string>墙纸</string>
+	<key>Watching for app updates.</key>
+	<string>正在监视 App 更新。</string>
+	<key>Weather</key>
+	<string>天气</string>
+	<key>Weather service returned no data.</key>
+	<string>天气服务没有返回数据。</string>
+	<key>What the badges mean</key>
+	<string>标记的含义</string>
+	<key>Widgets</key>
+	<string>小组件</string>
+	<key>Widgets that show numbers from your own command or URL</key>
+	<string>显示你自己的命令或 URL 所得数字的小组件</string>
+	<key>Working… please wait a moment.</key>
+	<string>正在处理…请稍候。</string>
+	<key>Write this icon now. You can restore the original any time.</key>
+	<string>立即写入此图标。你可以随时恢复原始图标。</string>
+	<key>Write your saved icons again, for example after app updates</key>
+	<string>再次写入你存储的图标，例如在 App 更新后</string>
+	<key>Writes the icons. You can undo</key>
+	<string>写入图标，可以撤销</string>
+	<key>Writes the new icons. You can undo it.</key>
+	<string>写入新图标，可以撤销。</string>
+	<key>You can still change apps that aren't protected</key>
+	<string>你仍然可以更改未受保护的 App</string>
+	<key>You have no desktop widgets yet. Add some with “Add Widget”, or pick a preset under Layout › Widgets.</key>
+	<string>你还没有桌面小组件。请通过“添加小组件”添加，或在“布局”›“小组件”中选取预设。</string>
+	<key>You own this app, but macOS App Management protection blocks changes to it. Allow Hue in System Settings › Privacy &amp; Security › App Management.</key>
+	<string>你拥有此 App，但 macOS 的 App管理保护会阻止对它的更改。请在“系统设置”›“隐私与安全”›“App管理”中允许 Hue。</string>
+	<key>You'll be asked to approve it first</key>
+	<string>系统会先请你批准</string>
+	<key>Your limit has reset</key>
+	<string>你的限额已重置</string>
+	<key>Your sources</key>
+	<string>你的来源</string>
+	<key>background too busy to separate the glyph</key>
+	<string>背景过于复杂，无法分离图形</string>
+	<key>busy background (separated by Vision)</key>
+	<string>背景复杂（已由 Vision 分离）</string>
+	<key>e.g. Europe/London (empty = this Mac)</key>
+	<string>例如 Europe/London（留空 = 这台 Mac）</string>
+	<key>e.g. London</key>
+	<string>例如 London</string>
+	<key>e.g. Tokyo</key>
+	<string>例如 Tokyo</string>
+	<key>glyph fills most of the icon</key>
+	<string>图形占据了图标的大部分</string>
+	<key>glyph has many pieces</key>
+	<string>图形碎片较多</string>
+	<key>glyph is broken into %lld pieces</key>
+	<string>图形分成了 %lld 块碎片</string>
+	<key>glyph is tiny</key>
+	<string>图形过小</string>
+	<key>hairline strokes turn faint in Clear</key>
+	<string>细线条在透明风格中会变淡</string>
+	<key>in %@</key>
+	<string>%@后</string>
+	<key>macOS asks for your administrator password. Hue never sees it.</key>
+	<string>macOS 会要求输入你的管理员密码，Hue 永远不会看到。</string>
+	<key>macOS blocks changes to this app until you turn Hue on in System Settings › Privacy &amp; Security › App Management.</key>
+	<string>在你于“系统设置”›“隐私与安全”›“App管理”中打开 Hue 之前，macOS 会阻止更改此 App。</string>
+	<key>macOS protects %lld of your apps from being modified by other apps. To recolor their icons, turn Hue on under **App Management**.</key>
+	<string>macOS 会保护你的 %lld 个 App，防止其他 App 修改。若要为它们的图标重新着色，请在**App管理**中打开 Hue。</string>
+	<key>macOS protects this app. Allow Hue once in System Settings › Privacy &amp; Security › App Management.</key>
+	<string>macOS 保护着此 App。请在“系统设置”›“隐私与安全”›“App管理”中允许 Hue（只需一次）。</string>
+	<key>macOS refused to change the icon of %@. Allow Hue in System Settings › Privacy &amp; Security › App Management.</key>
+	<string>macOS 拒绝更改 %@ 的图标。请在“系统设置”›“隐私与安全”›“App管理”中允许 Hue。</string>
+	<key>macOS shows the screen saver before the lock screen and while it waits for your password, so **anyone at your Mac can see it**. Choose below what each widget shows there.</key>
+	<string>macOS 会在锁屏之前以及等待你输入密码时显示屏幕保护程序，因此**你 Mac 前的任何人都能看到它**。请在下方选择每个小组件在其中显示的内容。</string>
+	<key>many colors or shading are lost in Clear</key>
+	<string>许多颜色或阴影会在透明风格中丢失</string>
+	<key>noisy edges</key>
+	<string>边缘杂乱</string>
+	<key>on all apps Hue can change</key>
+	<string>所有 Hue 可更改的 App</string>
+	<key>owner/name, one per line</key>
+	<string>owner/name，每行一个</string>
+	<key>resets in %@</key>
+	<string>%@后重置</string>
+	<key>this app</key>
+	<string>此 App</string>
+	<key>weather.clear</key>
+	<string>晴</string>
+	<key>“%@” is not a list of numbers.</key>
+	<string>“%@”不是数字列表。</string>
+	<key>“%@” is not a number.</key>
+	<string>“%@”不是数字。</string>
+</dict>
+</plist>
