@@ -3,6 +3,7 @@
 #
 #   ./scripts/make-saver.sh                # universal, ad-hoc signed
 #   ARCHS=native ./scripts/make-saver.sh   # current architecture only (faster)
+#   SIGN_IDENTITY="Developer ID Application: …" ./scripts/make-saver.sh
 #
 # SwiftPM can't build .saver bundles, so it builds the HueSaver dynamic library and this script wraps it in a
 # bundle. The bundle loader only needs a Mach-O it can dlopen and an NSPrincipalClass.
@@ -48,6 +49,8 @@ cat > "$SAVER/Contents/Info.plist" <<PLIST
 </dict></plist>
 PLIST
 
-codesign --force --options runtime --timestamp=none --sign "$SIGN_IDENTITY" "$SAVER"
+# Hardened runtime; a real identity also gets a secure timestamp (needed for notarization of Hue.app).
+if [ "$SIGN_IDENTITY" = "-" ]; then TIMESTAMP=--timestamp=none; else TIMESTAMP=--timestamp; fi
+codesign --force --options runtime "$TIMESTAMP" --sign "$SIGN_IDENTITY" "$SAVER"
 codesign --verify --strict "$SAVER"
 echo "$SAVER"

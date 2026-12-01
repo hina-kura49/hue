@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- launchd plist of the optional privileged helper (docs/privileged-helper.md). make-app.sh copies it into
+     Hue.app/Contents/Library/LaunchDaemons only when PRIVILEGED_HELPER=1; SMAppService registers it. -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>io.github.hina-kura49.hue.helper</string>
+  <key>BundleProgram</key><string>Contents/MacOS/hue-helper</string>
+  <key>ProgramArguments</key><array><string>hue-helper</string><string>--daemon</string></array>
+  <key>MachServices</key><dict><key>io.github.hina-kura49.hue.helper</key><true/></dict>
+  <key>AssociatedBundleIdentifiers</key><array><string>io.github.hina-kura49.hue</string></array>
+</dict></plist>

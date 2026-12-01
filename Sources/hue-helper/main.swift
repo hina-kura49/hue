@@ -5,6 +5,12 @@ import HueIconFS
 // (the user types their own password into the system dialog; Hue never sees it). It can do exactly two
 // things to an .app bundle in /Applications or ~/Applications: install a prepared custom icon, or remove it.
 // See HelperCommand for the command syntax.
+//
+// `hue-helper --daemon` instead runs the optional launchd daemon (Daemon.swift, docs/privileged-helper.md).
+
+if CommandLine.arguments.dropFirst().first == "--daemon" {
+    HelperDaemon.run()
+}
 
 let homes = ((try? FileManager.default.contentsOfDirectory(atPath: "/Users")) ?? [])
     .filter { !$0.hasPrefix(".") && $0 != "Shared" }

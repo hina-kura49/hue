@@ -42,7 +42,9 @@ public enum IconApplier {
     /// The default admin performer: the system administrator prompt via the bundled helper.
     /// Call it from the main thread.
     public static let systemAdmin: AdminPerformer = { ops in
-        try MainActor.assumeIsolated { try AdminIconWriter.perform(ops) }
+        // With the optional privileged helper installed (signed builds only), skip the password prompt.
+        if PrivilegedHelper.state == .installed { return try PrivilegedHelper.perform(ops) }
+        return try MainActor.assumeIsolated { try AdminIconWriter.perform(ops) }
     }
 
     // MARK: Apply

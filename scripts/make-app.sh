@@ -3,7 +3,9 @@
 #
 #   ./scripts/make-app.sh            # universal, ad-hoc signed
 #   ARCHS=native ./scripts/make-app.sh   # current architecture only (faster)
-#   SIGN_IDENTITY="Developer ID Application: …" ./scripts/make-app.sh
+#   SIGN_IDENTITY="Developer ID Application: …" ./scripts/make-app.sh   # hardened runtime + secure timestamp
+#   SIGN_IDENTITY=… NOTARIZE=1 ./scripts/make-app.sh   # also notarize and staple (needs NOTARY_* , see docs/signing.md)
+#   PRIVILEGED_HELPER=1 …   # bundle the optional SMAppService helper (signed builds only, docs/privileged-helper.md)
 #
 # Output: build/Hue.app, build/Hue-<version>-macOS.zip and its .sha256.
 set -eu
@@ -13,6 +15,8 @@ VERSION="1.1.0"
 BUILD_NUMBER="${BUILD_NUMBER:-1}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 ARCHS="${ARCHS:-universal}"
+NOTARIZE="${NOTARIZE:-0}"
+PRIVILEGED_HELPER="${PRIVILEGED_HELPER:-0}"
 
 if [ "$ARCHS" = "universal" ]; then
   swift build -c release --arch arm64 --arch x86_64 --product Hue
@@ -53,13 +57,34 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 </dict></plist>
 PLIST
 
-# Sign the helper first, then the app (ad-hoc unless SIGN_IDENTITY is set).
-codesign --force --options runtime --timestamp=none --sign "$SIGN_IDENTITY" "$APP/Contents/MacOS/hue-helper"
-codesign --force --options runtime --timestamp=none --sign "$SIGN_IDENTITY" "$APP"
+# The optional privileged helper's launchd plist (off by default; see docs/privileged-helper.md).
+if [ "$PRIVILEGED_HELPER" = 1 ]; then
+  mkdir -p "$APP/Contents/Library/LaunchDaemons"
+  cp Resources/signing/io.github.hina-kura49.hue.helper.plist "$APP/Contents/Library/LaunchDaemons/"
+fi
+
+# Sign nested code inside-out: the helper, then (already signed by make-saver.sh) Hue.saver, then the app.
+# Ad-hoc unless SIGN_IDENTITY is set; a real identity also gets a secure timestamp, which notarization needs.
+if [ "$SIGN_IDENTITY" = "-" ]; then TIMESTAMP=--timestamp=none; else TIMESTAMP=--timestamp; fi
+codesign --force --options runtime "$TIMESTAMP" --identifier io.github.hina-kura49.hue.helper \
+  --sign "$SIGN_IDENTITY" "$APP/Contents/MacOS/hue-helper"
+codesign --force --options runtime "$TIMESTAMP" --entitlements Resources/signing/Hue.entitlements \
+  --sign "$SIGN_IDENTITY" "$APP"
+codesign --verify --deep --strict --verbose=2 "$APP"
 
 ZIP="build/Hue-$VERSION-macOS.zip"
 rm -f "$ZIP" "$ZIP.sha256"
 ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
+if [ "$NOTARIZE" = 1 ]; then
+  # Notarize the zip, staple the ticket to the app, then zip the stapled app again for the release.
+  [ "$SIGN_IDENTITY" != "-" ] || { echo "NOTARIZE=1 needs SIGN_IDENTITY (a Developer ID Application identity)" >&2; exit 1; }
+  ./scripts/signing/notarize.sh "$ZIP"
+  xcrun stapler staple "$APP"
+  xcrun stapler validate "$APP"
+  spctl -a -vv -t exec "$APP" 2>&1 | tee /dev/stderr | grep -q "source=Notarized Developer ID"
+  rm -f "$ZIP"
+  ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
+fi
 (cd build && shasum -a 256 "$(basename "$ZIP")" > "$(basename "$ZIP").sha256")
 
 lipo -info "$APP/Contents/MacOS/Hue"
