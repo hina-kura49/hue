@@ -66,7 +66,7 @@ struct ContentView: View {
                 } label: { Label("More", systemImage: "ellipsis.circle") }
                 .help("More actions")
                 Button { showInspector.toggle() } label: { Image(systemName: "sidebar.right") }
-                    .help(showInspector ? "Hide the app details" : "Show the app details")
+                    .help(showInspector ? L("Hide the app details") : L("Show the app details"))
             }
         }
         .navigationTitle("Hue")
@@ -100,8 +100,8 @@ struct ContentView: View {
                         themePill(theme)
                     }
                     Menu {
-                        Button(model.previewedThemeID == Theme.metal.id ? "✓ Metal" : "Metal") { model.applyTheme(Theme.metal) }
-                    } label: { Text(model.previewedThemeID == Theme.metal.id ? "Metal" : "More") }
+                        Button(model.previewedThemeID == Theme.metal.id ? "✓ " + Theme.metal.name : Theme.metal.name) { model.applyTheme(Theme.metal) }
+                    } label: { Text(model.previewedThemeID == Theme.metal.id ? Theme.metal.name : L("More")) }
                     .menuStyle(.button)
                     .buttonStyle(.glassPill(selected: model.previewedThemeID == Theme.metal.id))
                     .fixedSize()
@@ -110,7 +110,7 @@ struct ContentView: View {
                 .padding(.vertical, 3).padding(.horizontal, 2)
             }
             .layoutPriority(-1)
-            Text(model.included.isEmpty ? "on all apps Hue can change" : "on \(model.included.count) checked apps")
+            Text(model.included.isEmpty ? L("on all apps Hue can change") : L("on \(model.included.count) checked apps"))
                 .font(.callout).foregroundStyle(.secondary).lineLimit(1).fixedSize()
                 .help("Check apps to preview a theme on just those apps")
         }
@@ -135,22 +135,22 @@ struct ContentView: View {
                     .foregroundStyle(f.isError ? Color.orange : Color.green)
                     .lineLimit(1)
                 if !f.undoPaths.isEmpty {
-                    HueButton("Undo", help: "Put back the original icons of the apps you just changed") { model.undoLastApply() }
+                    HueButton(L("Undo"), help: L("Put back the original icons of the apps you just changed")) { model.undoLastApply() }
                 }
                 Text(model.status).font(.caption).foregroundStyle(.secondary).lineLimit(2)
             } else {
                 Text(model.status).font(.callout).foregroundStyle(.secondary).lineLimit(2)
             }
             if !model.skippedLowQuality.isEmpty {
-                HueButton("Include \(model.skippedLowQuality.count) anyway",
-                          help: "These apps' shapes can't be cut out cleanly, so Clear styles may look noisy or faint.") {
+                HueButton(L("Include \(model.skippedLowQuality.count) anyway"),
+                          help: L("These apps' shapes can't be cut out cleanly, so Clear styles may look noisy or faint.")) {
                     model.includeSkipped()
                 }
             }
             Spacer(minLength: 8)
-            HueButton("Restore all…",
-                      unavailable: model.appliedPaths.isEmpty ? "Nothing to restore: Hue hasn't changed any icons yet." : nil,
-                      help: "Put back the original icon of every app Hue changed (\(model.appliedPaths.count))") {
+            HueButton(L("Restore all…"),
+                      unavailable: model.appliedPaths.isEmpty ? L("Nothing to restore: Hue hasn't changed any icons yet.") : nil,
+                      help: L("Put back the original icon of every app Hue changed (\(model.appliedPaths.count))")) {
                 confirmRestoreAll = true
             }
             Text(avail.isReady ? "" : avail.hint)
@@ -184,14 +184,14 @@ struct GuideBar: View {
                 Label("Done. Your icons are changed. “Restore all” puts the originals back any time.", systemImage: "checkmark.seal.fill")
                     .font(.callout.weight(.medium)).foregroundStyle(.green)
             } else {
-                item(1, "Pick a theme", "Click a theme below", step)
+                item(1, L("Pick a theme"), L("Click a theme below"), step)
                 chevron
-                item(2, "Check the previews", "Click an app to fine-tune it", step)
+                item(2, L("Check the previews"), L("Click an app to fine-tune it"), step)
                 chevron
-                item(3, "Apply", "Writes the icons. You can undo", step)
+                item(3, L("Apply"), L("Writes the icons. You can undo"), step)
             }
             Spacer(minLength: 0)
-            HueButton(step >= 4 ? "Got it" : "Hide guide", help: "Hide these steps") { hide() }
+            HueButton(step >= 4 ? L("Got it") : L("Hide guide"), help: L("Hide these steps")) { hide() }
         }
         .padding(.horizontal, 14).padding(.vertical, 8)
         .glassSurface(cornerRadius: 14)
@@ -209,7 +209,7 @@ struct GuideBar: View {
             ZStack {
                 Circle().fill(current ? HueControl.fill(accent) : done ? Color.green : Color.primary.opacity(0.12))
                 if done { Image(systemName: "checkmark").font(.caption.weight(.bold)).foregroundStyle(.white) }
-                else { Text("\(n)").font(.callout.weight(.bold)).foregroundStyle(current ? .white : .secondary) }
+                else { Text(verbatim: "\(n)").font(.callout.weight(.bold)).foregroundStyle(current ? .white : .secondary) }
             }
             .frame(width: 24, height: 24)
             VStack(alignment: .leading, spacing: 0) {
@@ -218,7 +218,7 @@ struct GuideBar: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityValue(done ? "Done" : current ? "Current step" : "")
+        .accessibilityValue(done ? L("Done") : current ? L("Current step") : "")
     }
 }
 
@@ -266,27 +266,27 @@ struct AppCard: View {
         HStack(spacing: 4) {
             switch app.access {
             case .writable: EmptyView()
-            case .system: InfoBadge(text: "System", symbol: "gearshape", color: .gray, explanation: AccessBadgeText.system)
+            case .system: InfoBadge(text: L("System"), symbol: "gearshape", color: .gray, explanation: AccessBadgeText.system)
             case .locked:
-                InfoBadge(text: "Needs password", symbol: "lock.fill", color: .orange, explanation: AccessBadgeText.password)
+                InfoBadge(text: L("Needs password"), symbol: "lock.fill", color: .orange, explanation: AccessBadgeText.password)
             case .protected:
                 if model.appManagement != .allowed {
                     Button { model.openAppManagementSettings() } label: {
-                        Badge(text: "Needs permission", symbol: "hand.raised.fill", color: .purple)
+                        Badge(text: L("Needs permission"), symbol: "hand.raised.fill", color: .purple)
                     }
                     .buttonStyle(.plain)
                     .modifier(PointingHandCursor(active: true))
-                    .help(AccessBadgeText.permission + " Click to open the settings.")
+                    .help(AccessBadgeText.permission + " " + L("Click to open the settings."))
                     .accessibilityHint("Opens System Settings › Privacy & Security › App Management")
                 }
             }
-            if app.isAppStore { Badge(text: "App Store", symbol: "bag", color: .blue) }
+            if app.isAppStore { Badge(text: L("App Store"), symbol: "bag", color: .blue) }
             if model.lowQualityWarning(app.path) != nil {
-                Badge(text: "Low glass", symbol: "exclamationmark.triangle", color: .yellow).help(GlassQuality.advice)
+                Badge(text: L("Low glass"), symbol: "exclamationmark.triangle", color: .yellow).help(GlassQuality.advice)
             }
-            if model.settings[app.path]?.custom != nil { Badge(text: "Image", symbol: "photo", color: .teal) }
-            if model.lostPaths.contains(app.path) { Badge(text: "Needs re-apply", symbol: "arrow.clockwise", color: .red) }
-            else if model.appliedPaths.contains(app.path) { Badge(text: "Applied", symbol: "checkmark", color: .green) }
+            if model.settings[app.path]?.custom != nil { Badge(text: L("Image"), symbol: "photo", color: .teal) }
+            if model.lostPaths.contains(app.path) { Badge(text: L("Needs re-apply"), symbol: "arrow.clockwise", color: .red) }
+            else if model.appliedPaths.contains(app.path) { Badge(text: L("Applied"), symbol: "checkmark", color: .green) }
         }
         .frame(height: 18)
     }
@@ -301,9 +301,9 @@ struct AppCard: View {
 
 /// What the access badges on app tiles mean (tooltips, popovers and the legend in the Filter menu).
 enum AccessBadgeText {
-    static let password = "Owned by the system. macOS will ask for your Mac password when you apply (Hue never sees it)."
-    static let permission = "macOS protects this app. Allow Hue once in System Settings › Privacy & Security › App Management."
-    static let system = "A macOS system app. macOS doesn't let any app change its icon."
+    static var password: String { L("Owned by the system. macOS will ask for your Mac password when you apply (Hue never sees it).") }
+    static var permission: String { L("macOS protects this app. Allow Hue once in System Settings › Privacy & Security › App Management.") }
+    static var system: String { L("A macOS system app. macOS doesn't let any app change its icon.") }
 }
 
 /// A badge you can hover for a tooltip or click for the same explanation in a popover.
@@ -329,6 +329,7 @@ struct Badge: View {
     var body: some View {
         Label(text, systemImage: symbol)
             .font(.caption2.weight(.medium))
+            .lineLimit(1).minimumScaleFactor(0.8)
             .padding(.horizontal, 6).padding(.vertical, 2)
             .background(Capsule().fill(color.opacity(0.18)))
             .foregroundStyle(color)
@@ -365,19 +366,36 @@ struct InspectorView: View {
         }
     }
 
-    private func styleGrid(_ app: AppEntry, _ s: IconSettings, styles: [IconStyle]) -> some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
-            ForEach(styles) { style in
-                Button {
-                    var n = s; n.style = style
-                    // A white tint would make Tinted look like Clear: start from the theme color.
-                    if style == .tinted && min(n.primary.r, n.primary.g, n.primary.b) > 0.9 { n.primary = Theme.tintedColor }
-                    model.update(app.path, n)
-                } label: {
-                    Text(style.label).frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.glassPill(selected: s.style == style))
-                .help(s.style == style ? "\(style.label) is selected" : "Preview \(style.label) for this app")
+    /// The English style names fit three equal columns. Longer names (German, French…) wrap in rows instead, so no
+    /// pill overflows its neighbor.
+    private static let namesFitGrid: Bool = {
+        let font = NSFont.systemFont(ofSize: NSFont.preferredFont(forTextStyle: .callout).pointSize, weight: .semibold)
+        func width(_ s: String) -> CGFloat { (s as NSString).size(withAttributes: [.font: font]).width }
+        let widest = (basicStyles + advancedStyles).map { width($0.label) }.max() ?? 0
+        return widest <= width("Clear Dark") + 2
+    }()
+
+    private func styleButton(_ app: AppEntry, _ s: IconSettings, _ style: IconStyle, fill: Bool) -> some View {
+        Button {
+            var n = s; n.style = style
+            // A white tint would make Tinted look like Clear: start from the theme color.
+            if style == .tinted && min(n.primary.r, n.primary.g, n.primary.b) > 0.9 { n.primary = Theme.tintedColor }
+            model.update(app.path, n)
+        } label: {
+            Text(style.label).frame(maxWidth: fill ? .infinity : nil)
+        }
+        .buttonStyle(.glassPill(selected: s.style == style))
+        .help(s.style == style ? L("\(style.label) is selected") : L("Preview \(style.label) for this app"))
+    }
+
+    @ViewBuilder private func styleGrid(_ app: AppEntry, _ s: IconSettings, styles: [IconStyle]) -> some View {
+        if Self.namesFitGrid {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
+                ForEach(styles) { styleButton(app, s, $0, fill: true) }
+            }
+        } else {
+            FlowLayout(spacing: 6) {
+                ForEach(styles) { styleButton(app, s, $0, fill: false) }
             }
         }
     }
@@ -386,20 +404,20 @@ struct InspectorView: View {
     @ViewBuilder private func applyRow(_ app: AppEntry) -> some View {
         HStack {
             if blocked(app) {
-                HueButton("Allow in System Settings…", kind: .prominent,
-                          help: "Opens Privacy & Security › App Management. Turn Hue on, then come back.") {
+                HueButton(L("Allow in System Settings…"), kind: .prominent,
+                          help: L("Opens Privacy & Security › App Management. Turn Hue on, then come back.")) {
                     model.openAppManagementSettings()
                 }
             } else {
-                HueButton(app.access.needsAdmin ? "Apply… (password)" : "Apply to this app", kind: .prominent,
-                          help: app.access.needsAdmin ? "macOS asks for your administrator password. Hue never sees it."
-                                                      : "Write this icon now. You can restore the original any time.") {
+                HueButton(app.access.needsAdmin ? L("Apply… (password)") : L("Apply to this app"), kind: .prominent,
+                          help: app.access.needsAdmin ? L("macOS asks for your administrator password. Hue never sees it.")
+                                                      : L("Write this icon now. You can restore the original any time.")) {
                     model.apply([app.path])
                 }
                 .disabled(model.busy)
             }
             if model.appliedPaths.contains(app.path) {
-                HueButton("Restore original", help: "Put back this app's original icon") { model.restore(app.path) }
+                HueButton(L("Restore original"), help: L("Put back this app's original icon")) { model.restore(app.path) }
             }
         }
         .padding(.top, 4)
@@ -413,8 +431,8 @@ struct InspectorView: View {
                     Text(app.name).font(.title2.bold())
                     Text(app.path).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
                     HStack {
-                        big(model.before[app.path], "Before")
-                        big(model.after[app.path], "After")
+                        big(model.before[app.path], L("Before"))
+                        big(model.after[app.path], L("After"))
                     }
                     .padding(.vertical, 8)
                     .background(BackdropTile(kind: backdrop, cornerRadius: 12))
@@ -446,7 +464,7 @@ struct InspectorView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Label(GlassQuality.advice, systemImage: "exclamationmark.triangle.fill")
                                     .font(.callout).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
-                                Text("Glass quality \(Int((q.score * 100).rounded()))/100" + (q.reasons.isEmpty ? "" : ": " + q.reasons.joined(separator: ", ")))
+                                Text(Self.qualityLine(q))
                                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                             }
                         }
@@ -471,6 +489,13 @@ struct InspectorView: View {
                                    description: Text("Click an app on the left to see it bigger, pick its own style or color, or use your own image."))
                 .background(HueWindowBackground(themeID: model.activeThemeID))
         }
+    }
+
+    private static func qualityLine(_ q: GlassQuality) -> String {
+        let score: Int = Int((q.score * 100).rounded())
+        if q.reasons.isEmpty { return L("Glass quality \(score)/100") }
+        let reasons: String = q.reasons.formatted(.list(type: .and, width: .narrow))
+        return L("Glass quality \(score)/100: \(reasons)")
     }
 
     private func big(_ img: NSImage?, _ label: String) -> some View {
@@ -517,10 +542,10 @@ struct OnboardingView: View {
             Text("Hue only writes each app's Finder icon. It never changes the app's code, and **Restore all** puts every icon back.")
                 .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack {
-                HueButton("Not now", help: "You can still change apps that aren't protected") { model.dismissOnboarding() }
+                HueButton(L("Not now"), help: L("You can still change apps that aren't protected")) { model.dismissOnboarding() }
                 Spacer()
-                HueButton("Check again", help: "Hue also checks by itself when you come back") { model.checkAppManagement() }
-                HueButton("Open System Settings", kind: .prominent, help: "Opens Privacy & Security › App Management") {
+                HueButton(L("Check again"), help: L("Hue also checks by itself when you come back")) { model.checkAppManagement() }
+                HueButton(L("Open System Settings"), kind: .prominent, help: L("Opens Privacy & Security › App Management")) {
                     model.openAppManagementSettings()
                 }
                 .keyboardShortcut(.defaultAction)
@@ -537,15 +562,15 @@ struct OnboardingView: View {
 
     private var statusLine: String {
         switch model.appManagement {
-        case .allowed: "Allowed. You are all set."
-        case .denied: "Currently blocked by macOS."
-        case .unknown: "Not checked yet."
+        case .allowed: L("Allowed. You are all set.")
+        case .denied: L("Currently blocked by macOS.")
+        case .unknown: L("Not checked yet.")
         }
     }
 
     private func step(_ n: Int, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text("\(n)").font(.callout.bold()).frame(width: 22, height: 22)
+            Text(verbatim: "\(n)").font(.callout.bold()).frame(width: 22, height: 22)
                 .background(Circle().fill(Color.accentColor.opacity(0.18)))
             Text(text).fixedSize(horizontal: false, vertical: true)
         }
@@ -569,7 +594,7 @@ struct SettingsView: View {
                        isOn: Binding(get: { model.useIconComposer }, set: { model.setUseIconComposer($0) }))
                     .disabled(!IconComposer.isAvailable && !model.useIconComposer)
                     .help(IconComposer.isAvailable || model.useIconComposer ? ""
-                          : "Unavailable: Icon Composer isn't on this Mac. Install it (below), then come back.")
+                          : L("Unavailable: Icon Composer isn't on this Mac. Install it (below), then come back."))
                 LabeledContent("Icon Composer") {
                     if IconComposer.isAvailable {
                         Label("Found", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
@@ -587,7 +612,7 @@ struct SettingsView: View {
             }
             Section("Permissions") {
                 LabeledContent("App Management") {
-                    Text(model.appManagement == .allowed ? "Allowed" : model.appManagement == .denied ? "Blocked" : "Unknown")
+                    Text(model.appManagement == .allowed ? L("Allowed") : model.appManagement == .denied ? L("Blocked") : L("Unknown"))
                         .foregroundStyle(model.appManagement == .allowed ? .green : .orange)
                 }
                 if model.appManagement != .allowed {
@@ -683,14 +708,14 @@ struct CustomImageSection: View {
                     }
                 }
                 HStack {
-                    HueButton("Replace…", help: "Choose another image") { model.chooseImage(for: app.path) }
-                    HueButton("Remove image", help: "Go back to the app's own icon shape") { model.setCustom(app.path, nil) }
+                    HueButton(L("Replace…"), help: L("Choose another image")) { model.chooseImage(for: app.path) }
+                    HueButton(L("Remove image"), help: L("Go back to the app's own icon shape")) { model.setCustom(app.path, nil) }
                 }
             } else {
                 VStack(spacing: 6) {
                     Image(systemName: "photo.badge.plus").font(.title2).foregroundStyle(.secondary)
                     Text("Drop a PNG, JPEG, HEIC, SVG or ICNS here").font(.caption).foregroundStyle(.secondary)
-                    HueButton("Choose…", help: "Pick an image file") { model.chooseImage(for: app.path) }
+                    HueButton(L("Choose…"), help: L("Pick an image file")) { model.chooseImage(for: app.path) }
                 }
                 .frame(maxWidth: .infinity).padding(.vertical, 10)
                 .background(RoundedRectangle(cornerRadius: 10).strokeBorder(style: StrokeStyle(lineWidth: 1.2, dash: [5, 4]))
@@ -716,4 +741,54 @@ struct TransparentWindow: NSViewRepresentable {
         return v
     }
     func updateNSView(_ nsView: NSView, context: Context) {}
+}
+
+/// Lays out its children left to right and wraps to a new row when the next one doesn't fit.
+struct FlowLayout: Layout {
+    var spacing: CGFloat = 6
+
+    private func rows(_ subviews: Subviews, width: CGFloat) -> [[(index: Int, size: CGSize)]] {
+        var rows: [[(index: Int, size: CGSize)]] = [[]]
+        var x: CGFloat = 0
+        for (i, v) in subviews.enumerated() {
+            let size = v.sizeThatFits(.unspecified)
+            if x > 0 && x + size.width > width { rows.append([]); x = 0 }
+            rows[rows.count - 1].append((i, size))
+            x += size.width + spacing
+        }
+        return rows
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? .infinity
+        let rows = rows(subviews, width: width)
+        var height: CGFloat = 0
+        var used: CGFloat = 0
+        for (n, row) in rows.enumerated() {
+            var rowWidth: CGFloat = 0
+            var rowHeight: CGFloat = 0
+            for item in row {
+                rowWidth += item.size.width
+                rowHeight = max(rowHeight, item.size.height)
+            }
+            rowWidth += spacing * CGFloat(max(0, row.count - 1))
+            used = max(used, rowWidth)
+            height += rowHeight + (n > 0 ? spacing : 0)
+        }
+        return CGSize(width: proposal.width ?? used, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in rows(subviews, width: bounds.width) {
+            var x = bounds.minX
+            var h: CGFloat = 0
+            for item in row { h = max(h, item.size.height) }
+            for item in row {
+                subviews[item.index].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(item.size))
+                x += item.size.width + spacing
+            }
+            y += h + spacing
+        }
+    }
 }

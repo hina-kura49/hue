@@ -7,9 +7,9 @@ public enum WidgetSize: String, Codable, CaseIterable, Sendable, Identifiable {
     public var id: String { rawValue }
     public var label: String {
         switch self {
-        case .small: "Small"
-        case .medium: "Medium"
-        case .large: "Large"
+        case .small: L("Small")
+        case .medium: L("Medium")
+        case .large: L("Large")
         }
     }
     /// Size in grid units (like iOS: small is square, medium is two smalls wide, large is a 2x2 block).

@@ -116,10 +116,10 @@ public enum SaverExport {
         if inst.kind == "calendar" {
             let cal = Calendar.current
             let n = (value as? [CalendarEvent])?.filter { cal.isDate($0.start, inSameDayAs: now) }.count
-            let text = n.map { $0 == 0 ? "No events today" : $0 == 1 ? "1 event today" : "\($0) events today" } ?? "Calendar"
+            let text = n.map { $0 == 0 ? L("No events today") : L("\($0) events today") } ?? L("Calendar")
             return RedactedSummary(title: module.name, symbol: module.symbol, text: text)
         }
-        return RedactedSummary(title: module.name, symbol: module.symbol, text: "Hidden while locked")
+        return RedactedSummary(title: module.name, symbol: module.symbol, text: L("Hidden while locked"))
     }
 
     /// Preset layouts. They reuse the user's own weather widget (city, units) when there is one.

@@ -29,6 +29,8 @@ final class LockPrivacyTests: XCTestCase {
 }
 
 final class SaverExportTests: XCTestCase {
+    override func setUp() { super.setUp(); TestLanguage.useEnglish() }
+
     let registry = WidgetRegistry.builtIn
     let now = Calendar(identifier: .gregorian).date(from: DateComponents(year: 2026, month: 12, day: 1, hour: 9))!
 

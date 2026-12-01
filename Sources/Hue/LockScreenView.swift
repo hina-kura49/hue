@@ -13,7 +13,7 @@ struct LockVisibilityPicker: View {
             var n = instance; LockPrivacy.set(v, on: &n); manager.update(n)
         })) {
             ForEach(LockVisibility.allCases) { v in
-                Text(v.label + (v == LockPrivacy.defaultVisibility(for: instance.kind) ? " (default)" : "")).tag(v)
+                Text(v == LockPrivacy.defaultVisibility(for: instance.kind) ? L("\(v.label) (default)") : v.label).tag(v)
             }
         }
     }
@@ -44,7 +44,7 @@ struct LockScreenView: View {
                     ForEach(SaverSettings.Arrangement.allCases) { Text($0.label).tag($0) }
                 }
                 .disabled(manager.board.saver.source != .desktop)
-                .help(manager.board.saver.source == .desktop ? "" : "Presets are always centered. Choose “My desktop widgets” to change this.")
+                .help(manager.board.saver.source == .desktop ? "" : L("Presets are always centered. Choose “My desktop widgets” to change this."))
                 if manager.board.saver.source != .desktop {
                     Text("Arrangement only applies to “My desktop widgets”. Presets are always centered.")
                         .font(.caption).foregroundStyle(.secondary)
@@ -99,25 +99,25 @@ struct LockScreenView: View {
                     .font(.system(size: 30)).foregroundStyle(installed ? Color.green : Color.secondary)
                     .frame(width: 36)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(installed ? "Screen saver installed" : "Show your widgets on the lock screen").font(.title3.bold())
+                    Text(installed ? L("Screen saver installed") : L("Show your widgets on the lock screen")).font(.title3.bold())
                     Text(installed
-                         ? "To use it, choose “Hue” in System Settings › Screen Saver. After you change widgets, press Update."
-                         : "Hue adds a screen saver with your widgets in Liquid Glass. Set up copies it to your Mac and opens Screen Saver settings, where you choose “Hue” yourself. Hue never changes your screen saver or lock settings.")
+                         ? L("To use it, choose “Hue” in System Settings › Screen Saver. After you change widgets, press Update.")
+                         : L("Hue adds a screen saver with your widgets in Liquid Glass. Set up copies it to your Mac and opens Screen Saver settings, where you choose “Hue” yourself. Hue never changes your screen saver or lock settings."))
                         .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
             }
             HStack(spacing: 8) {
                 if busy { ProgressView().controlSize(.small) }
-                HueButton(installed ? "Update" : "Set up…", kind: .prominent,
-                          unavailable: busy ? "Working… please wait a moment." : nil,
-                          help: installed ? "Copy the newest version and your current widgets" : "Install Hue's screen saver and open Screen Saver settings") {
+                HueButton(installed ? L("Update") : L("Set up…"), kind: .prominent,
+                          unavailable: busy ? L("Working… please wait a moment.") : nil,
+                          help: installed ? L("Copy the newest version and your current widgets") : L("Install Hue's screen saver and open Screen Saver settings")) {
                     install()
                 }
-                HueButton("Open Screen Saver Settings", help: "System Settings › Screen Saver") { SaverInstaller.openSettings() }
+                HueButton(L("Open Screen Saver Settings"), help: L("System Settings › Screen Saver")) { SaverInstaller.openSettings() }
                 Spacer()
                 if installed {
-                    HueButton("Remove…", unavailable: busy ? "Working… please wait a moment." : nil,
-                              help: "Delete Hue's screen saver from this Mac") { confirmUninstall = true }
+                    HueButton(L("Remove…"), unavailable: busy ? L("Working… please wait a moment.") : nil,
+                              help: L("Delete Hue's screen saver from this Mac")) { confirmUninstall = true }
                 }
             }
         }
@@ -136,7 +136,7 @@ struct LockScreenView: View {
                 try SaverInstaller.install()
                 let layout = try await manager.exportLockScreen()
                 installed = true
-                status = "Installed. \(layout.items.count) widget(s) on the lock screen."
+                status = L("Installed. \(layout.items.count) widgets on the lock screen.")
                 SaverInstaller.openSettings()
             } catch {
                 status = error.localizedDescription
@@ -148,7 +148,7 @@ struct LockScreenView: View {
         do {
             try SaverInstaller.uninstall()
             installed = false
-            status = "Removed Hue.saver and its exported data. If Hue was your screen saver, pick another one in System Settings."
+            status = L("Removed Hue.saver and its exported data. If Hue was your screen saver, pick another one in System Settings.")
         } catch {
             status = error.localizedDescription
         }
@@ -160,7 +160,7 @@ struct LockScreenView: View {
 enum SaverInstaller {
     enum InstallError: LocalizedError {
         case notBundled
-        var errorDescription: String? { "Hue.saver isn't included in this build. Run scripts/make-saver.sh (or scripts/make-app.sh)." }
+        var errorDescription: String? { L("Hue.saver isn't included in this build. Run scripts/make-saver.sh (or scripts/make-app.sh).") }
     }
 
     /// Inside Hue.app (Contents/Resources/Hue.saver), or build/Hue.saver next to a development build.

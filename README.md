@@ -22,6 +22,7 @@ put every icon back at any time.
 - **Keeps up with updates:** optional menu bar helper re-applies your styles after an app update replaces it.
 - **Search, filter, share:** find apps fast, hide the ones you can't change, export/import your setup as JSON.
 - Free and open source (MIT). macOS 14 or later, Apple silicon and Intel.
+- **Languages:** English, 日本語, 简体中文, 繁體中文, 한국어, Español, Français, Deutsch, Português (Brasil). Translations are first drafts — [help improve them](docs/TRANSLATIONS.md).
 
 Hue doesn't bundle, download or require any Apple tools. Screenshots use fictional sample icons and the author's own apps.
 

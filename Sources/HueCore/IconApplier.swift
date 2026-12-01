@@ -11,8 +11,8 @@ public enum HueError: LocalizedError {
         switch self {
         case .notWritable(let why): why
         case .setIconFailed(let path):
-            "macOS refused to change the icon of \((path as NSString).lastPathComponent). Allow Hue in System Settings › Privacy & Security › App Management."
-        case .notRecorded(let path): "Hue has no record of changing \(path)."
+            L("macOS refused to change the icon of \((path as NSString).lastPathComponent). Allow Hue in System Settings › Privacy & Security › App Management.")
+        case .notRecorded(let path): L("Hue has no record of changing \(path).")
         case .admin(let why): why
         }
     }

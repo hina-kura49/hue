@@ -162,7 +162,7 @@ private struct GlassPillBody: View {
         .animation(.easeOut(duration: 0.12), value: hovering)
         .animation(.easeOut(duration: 0.08), value: configuration.isPressed)
         .accessibilityAddTraits(kind == .selected ? .isSelected : [])
-        .accessibilityValue(enabled ? "" : "Unavailable")
+        .accessibilityValue(enabled ? "" : L("Unavailable"))
     }
 
     private var foreground: Color {

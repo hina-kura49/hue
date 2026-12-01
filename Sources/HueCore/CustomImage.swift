@@ -26,7 +26,7 @@ public final class CustomImageStore: @unchecked Sendable {
         case unreadable(String)
         public var errorDescription: String? {
             switch self {
-            case .unreadable(let name): "Hue can't read “\(name)” as an image. Use PNG, JPEG, HEIC, SVG or ICNS."
+            case .unreadable(let name): L("Hue can't read “\(name)” as an image. Use PNG, JPEG, HEIC, SVG or ICNS.")
             }
         }
     }

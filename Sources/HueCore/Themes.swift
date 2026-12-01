@@ -7,28 +7,28 @@ public struct Theme: Identifiable, Sendable {
     public let name: String
     public let make: @Sendable (CGImage) -> IconSettings
 
-    public static let original = Theme(id: "original", name: "Original") { _ in .original }
+    public static let original = Theme(id: "original", name: L("Original")) { _ in .original }
 
-    public static let mono = Theme(id: "mono", name: "Mono") { _ in IconSettings(style: .monochrome) }
+    public static let mono = Theme(id: "mono", name: L("Mono")) { _ in IconSettings(style: .monochrome) }
 
     /// Soft tint derived from each icon's own dominant hue, so apps stay recognizable.
-    public static let pastel = Theme(id: "pastel", name: "Pastel") { img in
+    public static let pastel = Theme(id: "pastel", name: L("Pastel")) { img in
         let h = IconRenderer.dominantHue(img) ?? 0.62
         return IconSettings(style: .tint, primary: .hsb(h, 0.38, 0.92))
     }
 
     /// Dark terminal-style duotone (charcoal shadows, pale foreground).
-    public static let ghosttyDark = Theme(id: "ghostty-dark", name: "Ghostty Dark") { _ in
+    public static let ghosttyDark = Theme(id: "ghostty-dark", name: L("Ghostty Dark")) { _ in
         IconSettings(style: .duotone, primary: RGBA(hex: "#1d1f26"), secondary: RGBA(hex: "#d8dee9"))
     }
 
     /// iOS 26 / Tahoe "Clear": a see-through plate with a frosted white glyph.
-    public static let clear = Theme(id: "clear", name: "Clear") { _ in
+    public static let clear = Theme(id: "clear", name: L("Clear")) { _ in
         IconSettings(style: .clear, primary: .white)
     }
 
     /// "Clear" on a dark translucent plate.
-    public static let clearDark = Theme(id: "clear-dark", name: "Clear Dark") { _ in
+    public static let clearDark = Theme(id: "clear-dark", name: L("Clear Dark")) { _ in
         IconSettings(style: .clearDark, primary: .white)
     }
 
@@ -37,15 +37,15 @@ public struct Theme: Identifiable, Sendable {
     public static let tintedColor = RGBA(hex: "#ffb340")
 
     /// "Clear" with the glyph and rim in one color.
-    public static let tinted = Theme(id: "tinted", name: "Tinted") { _ in
+    public static let tinted = Theme(id: "tinted", name: L("Tinted")) { _ in
         IconSettings(style: .tinted, primary: tintedColor)
     }
 
     /// Original-colored glyphs on a dark plate.
-    public static let dark = Theme(id: "dark", name: "Dark") { _ in IconSettings(style: .dark) }
+    public static let dark = Theme(id: "dark", name: L("Dark")) { _ in IconSettings(style: .dark) }
 
     /// 1.0's "Glass": an opaque, polished plate in the icon's own colors.
-    public static let metal = Theme(id: "metal", name: "Metal") { _ in
+    public static let metal = Theme(id: "metal", name: L("Metal")) { _ in
         IconSettings(style: .glass, primary: .white)
     }
 

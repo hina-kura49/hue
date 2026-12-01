@@ -19,7 +19,7 @@ final class BackgroundAgent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var statusItem: NSStatusItem?
     private var watcher: FolderWatcher?
     private var pendingCheck: DispatchWorkItem?
-    private var lastActivity = "Watching for app updates."
+    private var lastActivity = L("Watching for app updates.")
     private var adminPending: [String] = []
     private let roots = AppScanner.defaultRoots.map(\.path)
 
@@ -69,10 +69,10 @@ final class BackgroundAgent: NSObject, NSApplicationDelegate, NSMenuDelegate {
         adminPending = IconApplier.needsReapply(store: store).filter { AppScanner.access(for: URL(fileURLWithPath: $0)).needsAdmin }
         let names = result.rendered.keys.map { ($0 as NSString).lastPathComponent.replacingOccurrences(of: ".app", with: "") }.sorted()
         if !names.isEmpty {
-            lastActivity = "Re-applied \(names.joined(separator: ", ")) at \(Date().formatted(date: .omitted, time: .shortened))."
+            lastActivity = L("Re-applied \(names.formatted(.list(type: .and))) at \(Date().formatted(date: .omitted, time: .shortened)).")
         }
         if !result.failures.isEmpty {
-            lastActivity += " \(result.failures.count) failed (check App Management)."
+            lastActivity += " " + L("\(result.failures.count) failed (check App Management).")
         }
         statusItem?.button?.image = NSImage(systemSymbolName: adminPending.isEmpty ? "paintpalette" : "paintpalette.fill",
                                             accessibilityDescription: "Hue")
@@ -82,7 +82,7 @@ final class BackgroundAgent: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
-        let header = NSMenuItem(title: "Hue — auto re-apply is on", action: nil, keyEquivalent: "")
+        let header = NSMenuItem(title: L("Hue — auto re-apply is on"), action: nil, keyEquivalent: "")
         header.isEnabled = false
         menu.addItem(header)
         let info = NSMenuItem(title: lastActivity, action: nil, keyEquivalent: "")
@@ -90,12 +90,12 @@ final class BackgroundAgent: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(info)
         menu.addItem(.separator())
         if !adminPending.isEmpty {
-            menu.addItem(item("Re-apply \(adminPending.count) app(s) that need your password…", #selector(reapplyAdmin)))
+            menu.addItem(item(L("Re-apply \(adminPending.count) apps that need your password…"), #selector(reapplyAdmin)))
         }
-        menu.addItem(item("Re-apply now", #selector(reapplyNow)))
-        menu.addItem(item("Open Hue", #selector(openMainAppAction)))
+        menu.addItem(item(L("Re-apply now"), #selector(reapplyNow)))
+        menu.addItem(item(L("Open Hue"), #selector(openMainAppAction)))
         menu.addItem(.separator())
-        menu.addItem(item("Turn off auto re-apply", #selector(turnOff)))
+        menu.addItem(item(L("Turn off auto re-apply"), #selector(turnOff)))
     }
 
     private func item(_ title: String, _ action: Selector) -> NSMenuItem {
@@ -114,7 +114,7 @@ final class BackgroundAgent: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return (app, rec.settings)
         }
         let r = IconApplier.apply(jobs, store: store, admin: IconApplier.systemAdmin)
-        lastActivity = "Re-applied \(r.succeeded) app(s) with administrator rights."
+        lastActivity = L("Re-applied \(r.succeeded) apps with administrator rights.")
         reapplyLost()
     }
 

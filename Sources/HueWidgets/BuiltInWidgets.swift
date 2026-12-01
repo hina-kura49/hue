@@ -10,16 +10,16 @@ import HueCore
 public struct ClockWidget: HueWidget {
     public init() {}
     public let id = "clock"
-    public let name = "Clock"
-    public let summary = "Time and date, digital or analog, in any time zone."
+    public var name: String { L("Clock") }
+    public var summary: String { L("Time and date, digital or analog, in any time zone.") }
     public let symbol = "clock"
     public let sizes: [WidgetSize] = [.small, .medium, .large]
     public var fields: [WidgetField] {
-        [WidgetField("face", "Face", .choice([.init("digital", "Digital"), .init("analog", "Analog")]), default: "digital"),
-         WidgetField("24h", "24-hour time", .toggle, default: "true"),
-         WidgetField("timezone", "Time zone", .text(placeholder: "e.g. Europe/London (empty = this Mac)"),
-                     help: "An IANA name such as Asia/Tokyo or America/New_York."),
-         WidgetField("label", "Label", .text(placeholder: "e.g. London"))]
+        [WidgetField("face", L("Face"), .choice([.init("digital", L("Digital")), .init("analog", L("Analog"))]), default: "digital"),
+         WidgetField("24h", L("24-hour time"), .toggle, default: "true"),
+         WidgetField("timezone", L("Time zone"), .text(placeholder: L("e.g. Europe/London (empty = this Mac)")),
+                     help: L("An IANA name such as Asia/Tokyo or America/New_York.")),
+         WidgetField("label", L("Label"), .text(placeholder: L("e.g. London")))]
     }
     public func refreshInterval(_ ctx: WidgetContext) -> TimeInterval { 1 }
     public func load(_ ctx: WidgetContext) async throws -> Date { Date() }
@@ -78,8 +78,10 @@ public struct ClockWidget: HueWidget {
         }
     }
 
+    /// Times use fixed patterns; dates follow the user's language and region ("EEE d MMM" is a template).
     func format(_ d: Date, _ tz: TimeZone, _ f: String) -> String {
-        let df = DateFormatter(); df.timeZone = tz; df.locale = Locale(identifier: "en_US_POSIX"); df.dateFormat = f
+        let df = DateFormatter(); df.timeZone = tz; df.locale = .current
+        if ["HH:mm", "h:mm", "a"].contains(f) { df.dateFormat = f } else { df.setLocalizedDateFormatFromTemplate(f) }
         return df.string(from: d)
     }
 }
@@ -130,13 +132,13 @@ public struct CalendarEvent: Hashable, Sendable, Codable {
 public struct CalendarWidget: HueWidget {
     public init() {}
     public let id = "calendar"
-    public let name = "Calendar"
-    public let summary = "Today's date and your next events (asks for Calendar access when added)."
+    public var name: String { L("Calendar") }
+    public var summary: String { L("Today's date and your next events (asks for Calendar access when added).") }
     public let symbol = "calendar"
     public let sizes: [WidgetSize] = [.small, .medium, .large]
     public var fields: [WidgetField] {
-        [WidgetField("days", "Look ahead (days)", .number(min: 1, max: 14, step: 1), default: "3"),
-         WidgetField("allday", "Show all-day events", .toggle, default: "true")]
+        [WidgetField("days", L("Look ahead (days)"), .number(min: 1, max: 14, step: 1), default: "3"),
+         WidgetField("allday", L("Show all-day events"), .toggle, default: "true")]
     }
     public func refreshInterval(_ ctx: WidgetContext) -> TimeInterval { 300 }
 
@@ -145,7 +147,7 @@ public struct CalendarWidget: HueWidget {
     public func prepare(_ ctx: WidgetContext) async -> String? {
         do {
             let ok = try await Self.store.requestFullAccessToEvents()
-            return ok ? nil : "Calendar access was not allowed. Turn it on in System Settings › Privacy & Security › Calendars."
+            return ok ? nil : L("Calendar access was not allowed. Turn it on in System Settings › Privacy & Security › Calendars.")
         } catch {
             return error.localizedDescription
         }
@@ -153,7 +155,7 @@ public struct CalendarWidget: HueWidget {
 
     public func load(_ ctx: WidgetContext) async throws -> [CalendarEvent] {
         guard EKEventStore.authorizationStatus(for: .event) == .fullAccess else {
-            throw WidgetError.message("Allow Calendar access for Hue in System Settings › Privacy & Security › Calendars.")
+            throw WidgetError.message(L("Allow Calendar access for Hue in System Settings › Privacy & Security › Calendars."))
         }
         let days = Int(ctx.double("days") ?? 3)
         let start = Calendar.current.startOfDay(for: Date())
@@ -166,7 +168,7 @@ public struct CalendarWidget: HueWidget {
             .prefix(12)
             .map { e in
                 let c = e.calendar.map { NSColor(cgColor: $0.cgColor)?.usingColorSpace(.sRGB) } ?? nil
-                return CalendarEvent(title: e.title ?? "Event", start: e.startDate, end: e.endDate, allDay: e.isAllDay,
+                return CalendarEvent(title: e.title ?? L("Event"), start: e.startDate, end: e.endDate, allDay: e.isAllDay,
                                      color: c.map { RGBA(Double($0.redComponent), Double($0.greenComponent), Double($0.blueComponent)) } ?? RGBA(hex: "#6fd6c4"))
             }
     }
@@ -176,16 +178,19 @@ public struct CalendarWidget: HueWidget {
         let cal = Calendar(identifier: .gregorian)
         func at(_ d: Int, _ h: Int, _ m: Int = 0) -> Date { cal.date(from: DateComponents(year: 2026, month: 12, day: d, hour: h, minute: m))! }
         return [
-            CalendarEvent(title: "Design review", start: at(1, 11), end: at(1, 12), allDay: false, color: RGBA(hex: "#7ee0d2")),
-            CalendarEvent(title: "Lunch with Aki", start: at(1, 12, 30), end: at(1, 13, 30), allDay: false, color: RGBA(hex: "#ffb340")),
-            CalendarEvent(title: "Ship Hue 1.1", start: at(1, 16), end: at(1, 17), allDay: false, color: RGBA(hex: "#f7a8c8")),
-            CalendarEvent(title: "Chess club", start: at(2, 19), end: at(2, 21), allDay: false, color: RGBA(hex: "#a4b8ff")),
-            CalendarEvent(title: "Book: chapter 4", start: at(3, 9), end: at(3, 10), allDay: false, color: RGBA(hex: "#9fe6a0")),
+            CalendarEvent(title: L("Design review"), start: at(1, 11), end: at(1, 12), allDay: false, color: RGBA(hex: "#7ee0d2")),
+            CalendarEvent(title: L("Lunch with Aki"), start: at(1, 12, 30), end: at(1, 13, 30), allDay: false, color: RGBA(hex: "#ffb340")),
+            CalendarEvent(title: L("Ship Hue 1.1"), start: at(1, 16), end: at(1, 17), allDay: false, color: RGBA(hex: "#f7a8c8")),
+            CalendarEvent(title: L("Chess club"), start: at(2, 19), end: at(2, 21), allDay: false, color: RGBA(hex: "#a4b8ff")),
+            CalendarEvent(title: L("Book: chapter 4"), start: at(3, 9), end: at(3, 10), allDay: false, color: RGBA(hex: "#9fe6a0")),
         ]
     }
 
+    /// "HH:mm" and "d" are fixed patterns; anything else is a template localized for the user's language.
     static func time(_ d: Date, _ f: String = "HH:mm") -> String {
-        let df = DateFormatter(); df.locale = Locale(identifier: "en_US_POSIX"); df.dateFormat = f; return df.string(from: d)
+        let df = DateFormatter(); df.locale = .current
+        if ["HH:mm", "d"].contains(f) { df.dateFormat = f } else { df.setLocalizedDateFormatFromTemplate(f) }
+        return df.string(from: d)
     }
 
     public func body(_ value: [CalendarEvent]?, ctx: WidgetContext) -> some View {
@@ -202,7 +207,7 @@ public struct CalendarWidget: HueWidget {
                     if let e = events.first {
                         EventRow(event: e, theme: theme, compact: true)
                     } else {
-                        Text(value == nil ? " " : "No more events").font(.system(size: 11)).foregroundStyle(theme.secondaryColor)
+                        Text(value == nil ? " " : L("No more events")).font(.system(size: 11)).foregroundStyle(theme.secondaryColor)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).padding(16)
@@ -219,7 +224,7 @@ public struct CalendarWidget: HueWidget {
                     .frame(width: ctx.size == .large ? 150 : 84, alignment: .leading)
                     VStack(alignment: .leading, spacing: 7) {
                         if events.isEmpty {
-                            Text(value == nil ? "Loading…" : "Nothing scheduled").font(.system(size: 12)).foregroundStyle(theme.secondaryColor)
+                            Text(value == nil ? L("Loading…") : L("Nothing scheduled")).font(.system(size: 12)).foregroundStyle(theme.secondaryColor)
                         }
                         ForEach(Array(events.prefix(ctx.size == .large ? 8 : 3).enumerated()), id: \.offset) { _, e in
                             EventRow(event: e, theme: theme, compact: false)
@@ -241,7 +246,7 @@ struct EventRow: View {
             Capsule().fill(event.color.color).frame(width: 3.5)
             VStack(alignment: .leading, spacing: 1) {
                 Text(event.title).font(.system(size: compact ? 11 : 12, weight: .semibold)).lineLimit(1)
-                Text(event.allDay ? "All day" : CalendarWidget.time(event.start) + "–" + CalendarWidget.time(event.end))
+                Text(event.allDay ? L("All day") : CalendarWidget.time(event.start) + "–" + CalendarWidget.time(event.end))
                     .font(.system(size: 10, weight: .medium)).foregroundStyle(theme.secondaryColor).monospacedDigit()
             }
         }
@@ -251,6 +256,12 @@ struct EventRow: View {
 
 struct MonthGrid: View {
     let date: Date, theme: WidgetTheme
+    /// Monday-first one-letter weekday names in the user's language.
+    static var weekdayLetters: [String] {
+        var cal = Calendar(identifier: .gregorian); cal.locale = .current
+        let s = cal.veryShortStandaloneWeekdaySymbols
+        return Array(s[1...]) + [s[0]]
+    }
     var body: some View {
         let cal = Calendar(identifier: .gregorian)
         let comps = cal.dateComponents([.year, .month, .day], from: date)
@@ -260,15 +271,15 @@ struct MonthGrid: View {
         let cells = Array(repeating: 0, count: offset) + Array(1...days)
         return VStack(spacing: 3) {
             HStack(spacing: 0) {
-                ForEach(["M", "T", "W", "T", "F", "S", "S"].indices, id: \.self) { i in
-                    Text(["M", "T", "W", "T", "F", "S", "S"][i]).font(.system(size: 8, weight: .bold))
+                ForEach(Self.weekdayLetters.indices, id: \.self) { i in
+                    Text(Self.weekdayLetters[i]).font(.system(size: 8, weight: .bold))
                         .foregroundStyle(theme.secondaryColor).frame(maxWidth: .infinity)
                 }
             }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 7), spacing: 3) {
                 ForEach(cells.indices, id: \.self) { i in
                     let d = cells[i]
-                    Text(d == 0 ? "" : "\(d)").font(.system(size: 9, weight: d == comps.day ? .bold : .medium)).monospacedDigit()
+                    Text(verbatim: d == 0 ? "" : "\(d)").font(.system(size: 9, weight: d == comps.day ? .bold : .medium)).monospacedDigit()
                         .frame(width: 17, height: 15)
                         .background(Circle().fill(d == comps.day ? theme.accent.color.opacity(0.9) : .clear))
                         .foregroundStyle(d == comps.day ? Color.black.opacity(0.8) : theme.textColor)
@@ -293,25 +304,25 @@ public enum WidgetError: LocalizedError {
 public struct WeatherWidget: HueWidget {
     public init() {}
     public let id = "weather"
-    public let name = "Weather"
-    public let summary = "Current weather and forecast for a city you type (Open-Meteo, no account)."
+    public var name: String { L("Weather") }
+    public var summary: String { L("Current weather and forecast for a city you type (Open-Meteo, no account).") }
     public let symbol = "cloud.sun"
     public let sizes: [WidgetSize] = [.small, .medium, .large]
     public var fields: [WidgetField] {
-        [WidgetField("city", "City", .text(placeholder: "e.g. Tokyo"), default: "Tokyo",
-                     help: "Hue looks the city up with Open-Meteo. It never uses your Mac's location."),
-         WidgetField("units", "Units", .choice([.init("c", "°C"), .init("f", "°F")]), default: "c")]
+        [WidgetField("city", L("City"), .text(placeholder: L("e.g. Tokyo")), default: "Tokyo",
+                     help: L("Hue looks the city up with Open-Meteo. It never uses your Mac's location.")),
+         WidgetField("units", L("Units"), .choice([.init("c", "°C"), .init("f", "°F")]), default: "c")]
     }
     public func refreshInterval(_ ctx: WidgetContext) -> TimeInterval { 20 * 60 }
 
     public func load(_ ctx: WidgetContext) async throws -> WeatherData {
         let city = ctx.string("city").trimmingCharacters(in: .whitespaces)
-        guard !city.isEmpty, let gurl = OpenMeteo.geocodeURL(city: city) else { throw WidgetError.message("Type a city in the widget's settings.") }
+        guard !city.isEmpty, let gurl = OpenMeteo.geocodeURL(city: city) else { throw WidgetError.message(L("Type a city in the widget's settings.")) }
         let (gdata, _) = try await URLSession.shared.data(from: gurl)
-        guard let place = OpenMeteo.parsePlace(gdata) else { throw WidgetError.message("Couldn't find “\(city)”.") }
-        guard let furl = OpenMeteo.forecastURL(place, fahrenheit: ctx.string("units") == "f") else { throw WidgetError.message("Bad location") }
+        guard let place = OpenMeteo.parsePlace(gdata) else { throw WidgetError.message(L("Couldn't find “\(city)”.")) }
+        guard let furl = OpenMeteo.forecastURL(place, fahrenheit: ctx.string("units") == "f") else { throw WidgetError.message(L("Bad location")) }
         let (fdata, _) = try await URLSession.shared.data(from: furl)
-        guard let f = OpenMeteo.parseForecast(fdata) else { throw WidgetError.message("Weather service returned no data.") }
+        guard let f = OpenMeteo.parseForecast(fdata) else { throw WidgetError.message(L("Weather service returned no data.")) }
         return WeatherData(place: place.name, forecast: f)
     }
 
@@ -335,7 +346,7 @@ public struct WeatherWidget: HueWidget {
                 case .small:
                     VStack(alignment: .leading, spacing: 2) {
                         Text(w.place).font(.system(size: 13, weight: .semibold)).lineLimit(1)
-                        Text("\(Int(w.forecast.temperature.rounded()))°").font(.system(size: 42, weight: .medium, design: .rounded))
+                        Text(verbatim: "\(Int(w.forecast.temperature.rounded()))°").font(.system(size: 42, weight: .medium, design: .rounded))
                         Spacer(minLength: 0)
                         Image(systemName: d.symbol).symbolRenderingMode(.multicolor).font(.system(size: 18))
                         Text(d.text).font(.system(size: 11, weight: .semibold))
@@ -347,7 +358,7 @@ public struct WeatherWidget: HueWidget {
                         HStack(alignment: .top) {
                             VStack(alignment: .leading, spacing: 0) {
                                 Text(w.place).font(.system(size: 13, weight: .semibold))
-                                Text("\(Int(w.forecast.temperature.rounded()))°").font(.system(size: 40, weight: .medium, design: .rounded))
+                                Text(verbatim: "\(Int(w.forecast.temperature.rounded()))°").font(.system(size: 40, weight: .medium, design: .rounded))
                             }
                             Spacer()
                             VStack(alignment: .trailing, spacing: 3) {
@@ -356,7 +367,7 @@ public struct WeatherWidget: HueWidget {
                                 Text(hiLo(w.forecast)).font(.system(size: 11, weight: .medium)).foregroundStyle(theme.secondaryColor)
                             }
                         }
-                        GlassBars(values: w.forecast.hourly, labels: w.forecast.hourly.indices.map { $0 % 3 == 0 ? ($0 == 0 ? "Now" : "+\($0)h") : "" },
+                        GlassBars(values: w.forecast.hourly, labels: w.forecast.hourly.indices.map { $0 % 3 == 0 ? ($0 == 0 ? L("Now") : L("+\($0)h")) : "" },
                                   theme: theme, highlightLast: false)
                             .frame(height: ctx.size == .large ? 70 : 46)
                         if ctx.size == .large {
@@ -366,9 +377,9 @@ public struct WeatherWidget: HueWidget {
                                         Text(weekday(day.date)).font(.system(size: 12, weight: .semibold)).frame(width: 40, alignment: .leading)
                                         Image(systemName: OpenMeteo.describe(day.code).symbol).symbolRenderingMode(.multicolor).frame(width: 24)
                                         Spacer()
-                                        Text("\(Int(day.low.rounded()))°").foregroundStyle(theme.secondaryColor)
+                                        Text(verbatim: "\(Int(day.low.rounded()))°").foregroundStyle(theme.secondaryColor)
                                         Capsule().fill(theme.accentGradient).frame(width: 60, height: 4)
-                                        Text("\(Int(day.high.rounded()))°")
+                                        Text(verbatim: "\(Int(day.high.rounded()))°")
                                     }
                                     .font(.system(size: 12, weight: .medium)).monospacedDigit()
                                 }
@@ -378,19 +389,19 @@ public struct WeatherWidget: HueWidget {
                     .padding(16)
                 }
             } else {
-                WidgetMessage(symbol: "cloud", text: "Loading weather…", theme: theme)
+                WidgetMessage(symbol: "cloud", text: L("Loading weather…"), theme: theme)
             }
         }
     }
 
     func hiLo(_ f: OpenMeteo.Forecast) -> String {
         guard let h = f.high, let l = f.low else { return "" }
-        return "H:\(Int(h.rounded()))°  L:\(Int(l.rounded()))°"
+        return L("H:\(Int(h.rounded()))°  L:\(Int(l.rounded()))°")
     }
     func weekday(_ iso: String) -> String {
         let f = DateFormatter(); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
         guard let d = f.date(from: iso) else { return "" }
-        f.dateFormat = "EEE"; return f.string(from: d)
+        f.locale = .current; f.setLocalizedDateFormatFromTemplate("EEE"); return f.string(from: d)
     }
 }
 
@@ -399,8 +410,8 @@ public struct WeatherWidget: HueWidget {
 public struct SystemWidget: HueWidget {
     public init() {}
     public let id = "system"
-    public let name = "System"
-    public let summary = "CPU, memory and battery gauges."
+    public var name: String { L("System") }
+    public var summary: String { L("CPU, memory and battery gauges.") }
     public let symbol = "gauge.with.dots.needle.50percent"
     public let sizes: [WidgetSize] = [.small, .medium, .large]
     static let stats = SystemStats()
@@ -414,19 +425,19 @@ public struct SystemWidget: HueWidget {
     public func body(_ value: SystemStats.Snapshot?, ctx: WidgetContext) -> some View {
         let theme = ctx.theme
         let s = value
-        let cpu = GlassGauge(value: s?.cpu ?? 0, label: pct(s?.cpu), caption: "CPU", theme: theme,
+        let cpu = GlassGauge(value: s?.cpu ?? 0, label: pct(s?.cpu), caption: L("CPU"), theme: theme,
                              colors: [Color(red: 0.43, green: 0.84, blue: 0.77), Color(red: 0.62, green: 0.9, blue: 0.63)])
-        let mem = GlassGauge(value: s?.memory ?? 0, label: pct(s?.memory), caption: "Memory", theme: theme,
+        let mem = GlassGauge(value: s?.memory ?? 0, label: pct(s?.memory), caption: L("Memory"), theme: theme,
                              colors: [Color(red: 0.64, green: 0.72, blue: 1), Color(red: 0.86, green: 0.66, blue: 1)])
         let bat = GlassGauge(value: s?.battery ?? 0, label: s?.battery == nil ? "—" : pct(s?.battery),
-                             caption: s?.charging == true ? "Charging" : "Battery", theme: theme,
+                             caption: s?.charging == true ? L("Charging") : L("Battery"), theme: theme,
                              colors: [Color(red: 0.95, green: 0.45, blue: 0.5), Color(red: 1, green: 0.72, blue: 0.45)])
         return Group {
             switch ctx.size {
             case .small:
                 VStack(spacing: 6) {
                     HStack(spacing: 6) { cpu; mem }
-                    if let s { Text(String(format: "%.1f / %.0f GB", s.memoryUsedGB, s.memoryTotalGB)).font(.system(size: 10, weight: .medium))
+                    if let s { Text(L("\(String(format: "%.1f", locale: .current, s.memoryUsedGB)) / \(String(format: "%.0f", locale: .current, s.memoryTotalGB)) GB")).font(.system(size: 10, weight: .medium))
                         .foregroundStyle(theme.secondaryColor).monospacedDigit() }
                 }
                 .padding(12)
@@ -435,10 +446,10 @@ public struct SystemWidget: HueWidget {
             case .large:
                 VStack(spacing: 14) {
                     HStack(spacing: 10) { cpu; mem; bat }.frame(height: 110)
-                    WidgetHeader("CPU, last minute", symbol: "waveform.path.ecg", theme: theme)
+                    WidgetHeader(L("CPU, last minute"), symbol: "waveform.path.ecg", theme: theme)
                     GlassBars(values: s?.cpuHistory ?? [], theme: theme, highlightLast: true)
-                    if let s { HStack { GlassPill(String(format: "%.1f GB used", s.memoryUsedGB), symbol: "memorychip")
-                        Spacer(); GlassPill(s.charging ? "On power" : "On battery", symbol: s.charging ? "bolt.fill" : "battery.75", selected: true) } }
+                    if let s { HStack { GlassPill(L("\(String(format: "%.1f", locale: .current, s.memoryUsedGB)) GB used"), symbol: "memorychip")
+                        Spacer(); GlassPill(s.charging ? L("On power") : L("On battery"), symbol: s.charging ? "bolt.fill" : "battery.75", selected: true) } }
                 }
                 .padding(16)
             }
@@ -452,14 +463,14 @@ public struct SystemWidget: HueWidget {
 public struct PhotoWidget: HueWidget {
     public init() {}
     public let id = "photo"
-    public let name = "Photo"
-    public let summary = "A picture of yours in a glass frame."
+    public var name: String { L("Photo") }
+    public var summary: String { L("A picture of yours in a glass frame.") }
     public let symbol = "photo"
     public let sizes: [WidgetSize] = [.small, .medium, .large]
     public var fields: [WidgetField] {
-        [WidgetField("image", "Picture", .image, help: "PNG, JPEG, HEIC, SVG… Hue keeps a copy in its own folder."),
-         WidgetField("caption", "Caption", .text(placeholder: "Optional")),
-         WidgetField("frame", "Glass frame", .toggle, default: "true")]
+        [WidgetField("image", L("Picture"), .image, help: L("PNG, JPEG, HEIC, SVG… Hue keeps a copy in its own folder.")),
+         WidgetField("caption", L("Caption"), .text(placeholder: L("Optional"))),
+         WidgetField("frame", L("Glass frame"), .toggle, default: "true")]
     }
     public func refreshInterval(_ ctx: WidgetContext) -> TimeInterval { 3600 }
     public func load(_ ctx: WidgetContext) async throws -> String { ctx.string("image") }
@@ -479,7 +490,7 @@ public struct PhotoWidget: HueWidget {
                     GlassPill(ctx.string("caption"), symbol: "sparkles").padding(inset + 10)
                 }
             } else {
-                WidgetMessage(symbol: "photo.badge.plus", text: "Choose a picture in Hue › Desktop Widgets.", theme: theme)
+                WidgetMessage(symbol: "photo.badge.plus", text: L("Choose a picture in Hue › Desktop Widgets."), theme: theme)
             }
         }
     }
@@ -490,25 +501,25 @@ public struct PhotoWidget: HueWidget {
 public struct GitHubStarsWidget: HueWidget {
     public init() {}
     public let id = "github-stars"
-    public let name = "GitHub Stars"
-    public let summary = "Star counts of public repositories (no account needed)."
+    public var name: String { L("GitHub Stars") }
+    public var summary: String { L("Star counts of public repositories (no account needed).") }
     public let symbol = "star"
     public let sizes: [WidgetSize] = [.small, .medium, .large]
     public static let tokenAccount = "github-token"
     public var fields: [WidgetField] {
-        [WidgetField("repos", "Repositories", .multiline(placeholder: "owner/name, one per line"),
-                     help: "Public repositories. Hue asks GitHub at most every 30 minutes and caches the counts."),
-         WidgetField(Self.tokenAccount, "Token (optional)", .secret,
-                     help: "Only needed above 60 requests an hour. Stored in your Keychain; a read-only token without scopes is enough.")]
+        [WidgetField("repos", L("Repositories"), .multiline(placeholder: L("owner/name, one per line")),
+                     help: L("Public repositories. Hue asks GitHub at most every 30 minutes and caches the counts.")),
+         WidgetField(Self.tokenAccount, L("Token (optional)"), .secret,
+                     help: L("Only needed above 60 requests an hour. Stored in your Keychain; a read-only token without scopes is enough."))]
     }
     public func refreshInterval(_ ctx: WidgetContext) -> TimeInterval { 30 * 60 }
     static let cache = GitHubStars.Cache()
 
     public func load(_ ctx: WidgetContext) async throws -> [GitHubStars.Repo] {
         let repos = GitHubStars.repos(from: ctx.string("repos"))
-        guard !repos.isEmpty else { throw WidgetError.message("Add repositories (owner/name) in the widget's settings.") }
+        guard !repos.isEmpty else { throw WidgetError.message(L("Add repositories (owner/name) in the widget's settings.")) }
         let list = await GitHubStars.fetch(repos, cache: Self.cache, token: Keychain.get(Self.tokenAccount))
-        guard !list.isEmpty else { throw WidgetError.message("GitHub didn't answer. Hue will try again later.") }
+        guard !list.isEmpty else { throw WidgetError.message(L("GitHub didn't answer. Hue will try again later.")) }
         return list
     }
 
@@ -518,7 +529,7 @@ public struct GitHubStarsWidget: HueWidget {
         let total = repos.reduce(0) { $0 + $1.stars }
         return Group {
             if value == nil {
-                WidgetMessage(symbol: "star", text: "Loading stars…", theme: theme)
+                WidgetMessage(symbol: "star", text: L("Loading stars…"), theme: theme)
             } else {
                 switch ctx.size {
                 case .small:
@@ -526,15 +537,15 @@ public struct GitHubStarsWidget: HueWidget {
                         WidgetHeader("GitHub", symbol: "star.fill", theme: theme)
                         Spacer(minLength: 0)
                         Text(Self.short(total)).font(.system(size: 42, weight: .semibold, design: .rounded)).monospacedDigit()
-                        Text(repos.count == 1 ? repos[0].fullName.split(separator: "/").last.map(String.init) ?? "" : "stars · \(repos.count) repos")
+                        Text(repos.count == 1 ? repos[0].fullName.split(separator: "/").last.map(String.init) ?? "" : L("stars · \(repos.count) repos"))
                             .font(.system(size: 11, weight: .medium)).foregroundStyle(theme.secondaryColor).lineLimit(1)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading).padding(16)
                 case .medium, .large:
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            WidgetHeader("GitHub stars", symbol: "star.fill", theme: theme)
-                            GlassPill("\(Self.short(total)) total", symbol: "star.fill", selected: true)
+                            WidgetHeader(L("GitHub stars"), symbol: "star.fill", theme: theme)
+                            GlassPill(L("\(Self.short(total)) total"), symbol: "star.fill", selected: true)
                         }
                         let top = Array(repos.prefix(ctx.size == .large ? 8 : 3))
                         let maxStars = Double(max(top.first?.stars ?? 1, 1))
@@ -573,15 +584,15 @@ public struct GitHubStarsWidget: HueWidget {
 public struct CCBarWidget: HueWidget {
     public init() {}
     public let id = "ccbar"
-    public let name = "Coding plan usage (ccbar)"
-    public let summary = "The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only."
+    public var name: String { L("Coding plan usage (ccbar)") }
+    public var summary: String { L("The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only.") }
     public let symbol = "chart.pie"
     public let sizes: [WidgetSize] = [.small, .medium]
     public func refreshInterval(_ ctx: WidgetContext) -> TimeInterval { 60 }
 
     public func load(_ ctx: WidgetContext) async throws -> CCBarUsage.State {
         guard let s = CCBarUsage.read() else {
-            throw WidgetError.message("No data from ccbar yet. Install ccbar and connect it (see its README); Hue then reads ~/Library/Caches/ccbar/state.json.")
+            throw WidgetError.message(L("No data from ccbar yet. Install ccbar and connect it (see its README); Hue then reads ~/Library/Caches/ccbar/state.json."))
         }
         return s
     }
@@ -598,14 +609,14 @@ public struct CCBarWidget: HueWidget {
             if let s = value {
                 let reset = s.isReset(now: now)
                 let gauge = GlassGauge(value: reset ? 0 : s.usedPercent / 100, label: reset ? "0%" : "\(Int(s.usedPercent.rounded()))%",
-                                       caption: "7 days", theme: theme,
+                                       caption: L("7 days"), theme: theme,
                                        colors: s.usedPercent > 80 ? [Color(red: 1, green: 0.55, blue: 0.4), Color(red: 1, green: 0.35, blue: 0.45)]
                                        : [theme.accent.color, theme.accent2.color], lineWidth: 10)
                 switch ctx.size {
                 case .small:
                     VStack(spacing: 4) {
                         gauge
-                        Text(reset ? "Reset — fresh week" : "resets in " + Self.until(s.resetsAt, now: now))
+                        Text(reset ? L("Reset — fresh week") : L("resets in \(Self.until(s.resetsAt, now: now))"))
                             .font(.system(size: 10, weight: .medium)).foregroundStyle(theme.secondaryColor)
                     }
                     .padding(12)
@@ -613,26 +624,29 @@ public struct CCBarWidget: HueWidget {
                     HStack(spacing: 14) {
                         gauge.frame(width: 110)
                         VStack(alignment: .leading, spacing: 6) {
-                            WidgetHeader("Usage · ccbar", symbol: "chart.pie.fill", theme: theme)
-                            Text(reset ? "Your limit has reset" : "\(Int((100 - s.usedPercent).rounded()))% left this week")
+                            WidgetHeader(L("Usage · ccbar"), symbol: "chart.pie.fill", theme: theme)
+                            Text(reset ? L("Your limit has reset") : L("\(Int((100 - s.usedPercent).rounded()))% left this week"))
                                 .font(.system(size: 15, weight: .semibold))
-                            GlassPill(reset ? "Fresh week" : "Resets " + CalendarWidget.time(s.resetsAt, "EEE HH:mm"), symbol: "arrow.clockwise")
-                            Text("in " + Self.until(s.resetsAt, now: now)).font(.system(size: 11)).foregroundStyle(theme.secondaryColor)
+                            GlassPill(reset ? L("Fresh week") : L("Resets \(CalendarWidget.time(s.resetsAt, "EEE HH:mm"))"), symbol: "arrow.clockwise")
+                            Text(L("in \(Self.until(s.resetsAt, now: now))")).font(.system(size: 11)).foregroundStyle(theme.secondaryColor)
                         }
                         Spacer(minLength: 0)
                     }
                     .padding(16)
                 }
             } else {
-                WidgetMessage(symbol: "chart.pie", text: "Waiting for ccbar…", theme: theme)
+                WidgetMessage(symbol: "chart.pie", text: L("Waiting for ccbar…"), theme: theme)
             }
         }
     }
 
     static func until(_ d: Date, now: Date) -> String {
         let s = max(0, Int(d.timeIntervalSince(now)))
-        let days = s / 86400, h = (s % 86400) / 3600, m = (s % 3600) / 60
-        return days > 0 ? "\(days)d \(h)h" : h > 0 ? "\(h)h \(m)m" : "\(m)m"
+        let f = DateComponentsFormatter()
+        f.unitsStyle = .abbreviated
+        f.allowedUnits = s >= 86400 ? [.day, .hour] : [.hour, .minute]
+        f.maximumUnitCount = 2
+        return f.string(from: TimeInterval(s - s % 60)) ?? ""
     }
 }
 
@@ -641,25 +655,25 @@ public struct CCBarWidget: HueWidget {
 public struct CommandWidget: HueWidget {
     public init() {}
     public let id = "command"
-    public let name = "Custom (JSON)"
-    public let summary = "Shows a number, gauge, label or bar chart from a command or URL you added."
+    public var name: String { L("Custom (JSON)") }
+    public var summary: String { L("Shows a number, gauge, label or bar chart from a command or URL you added.") }
     public let symbol = "terminal"
     public let sizes: [WidgetSize] = [.small, .medium]
     public var fields: [WidgetField] {
-        [WidgetField("spec", "Data source", .commandSpec, help: "Add and approve sources under “Custom data sources”.")]
+        [WidgetField("spec", L("Data source"), .commandSpec, help: L("Add and approve sources under “Custom data”."))]
     }
     public func refreshInterval(_ ctx: WidgetContext) -> TimeInterval { spec(ctx)?.effectiveInterval ?? 60 }
     func spec(_ ctx: WidgetContext) -> CommandWidgetSpec? { ctx.commands.first { $0.id == ctx.string("spec") } }
 
     public func load(_ ctx: WidgetContext) async throws -> WidgetValue {
-        guard let spec = spec(ctx) else { throw WidgetError.message("Pick a data source in the widget's settings.") }
+        guard let spec = spec(ctx) else { throw WidgetError.message(L("Pick a data source in the widget's settings.")) }
         return try await CommandRunner.fetch(spec)
     }
 
     public func sample(_ ctx: WidgetContext) -> WidgetValue? {
         switch spec(ctx)?.display ?? .gauge {
-        case .series: WidgetValue(label: "Builds", series: [3, 5, 2, 6, 4, 7, 5])
-        case .label: WidgetValue(label: "All green")
+        case .series: WidgetValue(label: L("Builds"), series: [3, 5, 2, 6, 4, 7, 5])
+        case .label: WidgetValue(label: L("All green"))
         default: WidgetValue(number: 58, label: "Macintosh HD")
         }
     }
@@ -667,7 +681,7 @@ public struct CommandWidget: HueWidget {
     public func body(_ value: WidgetValue?, ctx: WidgetContext) -> some View {
         let theme = ctx.theme
         let spec = spec(ctx)
-        let name = spec?.name ?? "Custom"
+        let name = spec?.name ?? L("Custom")
         let unit = spec?.unit ?? ""
         return VStack(alignment: .leading, spacing: 6) {
             WidgetHeader(name, symbol: "terminal", theme: theme)

@@ -28,6 +28,8 @@ rm -rf "$SAVER"
 mkdir -p "$SAVER/Contents/MacOS" "$SAVER/Contents/Resources"
 cp "$BIN/libHueSaver.dylib" "$SAVER/Contents/MacOS/Hue"
 install_name_tool -id "@loader_path/Hue" "$SAVER/Contents/MacOS/Hue" 2>/dev/null || true
+# Translations: the saver reads them from its own bundle (HueL10n.bundle).
+cp -R Sources/HueCore/Resources/*.lproj "$SAVER/Contents/Resources/"
 for f in Resources/saver/thumbnail.png Resources/saver/thumbnail@2x.png; do
   [ -f "$f" ] && cp "$f" "$SAVER/Contents/Resources/"
 done
@@ -39,6 +41,11 @@ cat > "$SAVER/Contents/Info.plist" <<PLIST
   <key>CFBundleDisplayName</key><string>Hue</string>
   <key>CFBundleIdentifier</key><string>io.github.hina-kura49.hue.saver</string>
   <key>CFBundleExecutable</key><string>Hue</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array>
+    <string>en</string><string>ja</string><string>zh-Hans</string><string>zh-Hant</string><string>ko</string>
+    <string>es</string><string>fr</string><string>de</string><string>pt-BR</string>
+  </array>
   <key>CFBundlePackageType</key><string>BNDL</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
   <key>CFBundleVersion</key><string>$BUILD_NUMBER</string>

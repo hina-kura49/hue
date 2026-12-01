@@ -150,7 +150,7 @@ public struct SaverSceneView: View {
                         .offset(x: o.x + d.width, y: o.y + d.height)
                 }
                 if !model.configured {
-                    Text("Set up the lock screen in Hue › Desktop Widgets › Lock Screen.")
+                    Text(L("Set up the lock screen in Hue › Desktop Widgets › Lock Screen."))
                         .font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.75))
                         .frame(width: size.width).offset(y: size.height - 60 + d.height)
                 }

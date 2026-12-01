@@ -183,7 +183,7 @@ public final class DesktopWidgetManager: ObservableObject {
     // MARK: Editing the board
 
     func save() {
-        do { try store.save(board) } catch { lastMessage = "Couldn't save widgets: \(error.localizedDescription)" }
+        do { try store.save(board) } catch { lastMessage = L("Couldn't save widgets: \(error.localizedDescription)") }
         lockScreenChanged()
     }
 

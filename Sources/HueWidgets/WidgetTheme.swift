@@ -29,49 +29,49 @@ public struct WidgetTheme: Hashable, Sendable {
 
     /// Theme ids that can be picked as the active theme or a per-widget override.
     public static let choices: [(id: String, name: String)] = [
-        ("clear", "Clear"), ("clear-dark", "Clear Dark"), ("tinted", "Tinted"), ("dark", "Dark"),
-        ("mono", "Mono"), ("pastel", "Pastel"), ("ghostty-dark", "Ghostty Dark"), ("metal", "Metal"),
+        ("clear", L("Clear")), ("clear-dark", L("Clear Dark")), ("tinted", L("Tinted")), ("dark", L("Dark")),
+        ("mono", L("Mono")), ("pastel", L("Pastel")), ("ghostty-dark", L("Ghostty Dark")), ("metal", L("Metal")),
     ]
 
     public static func named(_ id: String?) -> WidgetTheme {
         switch id {
         case "clear-dark":
-            WidgetTheme(id: "clear-dark", name: "Clear Dark", tint: RGBA(0.05, 0.05, 0.08, 0.38),
+            WidgetTheme(id: "clear-dark", name: L("Clear Dark"), tint: RGBA(0.05, 0.05, 0.08, 0.38),
                         sheenTop: RGBA(1, 1, 1, 0.10), sheenBottom: RGBA(1, 1, 1, 0.0), text: .white,
                         secondaryText: RGBA(1, 1, 1, 0.66), accent: RGBA(hex: "#7ee0d2"), accent2: RGBA(hex: "#a4b8ff"),
                         rim: 0.45, dark: true)
         case "tinted":
-            WidgetTheme(id: "tinted", name: "Tinted", tint: Theme.tintedColor.withAlpha(0.20),
+            WidgetTheme(id: "tinted", name: L("Tinted"), tint: Theme.tintedColor.withAlpha(0.20),
                         sheenTop: RGBA(1, 1, 1, 0.20), sheenBottom: Theme.tintedColor.withAlpha(0.06), text: .white,
                         secondaryText: RGBA(1, 0.95, 0.88, 0.75), accent: Theme.tintedColor, accent2: RGBA(hex: "#ff7a59"),
                         rim: 0.6, dark: false)
         case "dark":
-            WidgetTheme(id: "dark", name: "Dark", tint: RGBA(0.06, 0.06, 0.07, 0.62),
+            WidgetTheme(id: "dark", name: L("Dark"), tint: RGBA(0.06, 0.06, 0.07, 0.62),
                         sheenTop: RGBA(1, 1, 1, 0.07), sheenBottom: RGBA(0, 0, 0, 0.1), text: .white,
                         secondaryText: RGBA(1, 1, 1, 0.6), accent: RGBA(hex: "#64d2ff"), accent2: RGBA(hex: "#30d158"),
                         rim: 0.3, dark: true)
         case "mono":
-            WidgetTheme(id: "mono", name: "Mono", tint: RGBA(0.5, 0.5, 0.52, 0.18),
+            WidgetTheme(id: "mono", name: L("Mono"), tint: RGBA(0.5, 0.5, 0.52, 0.18),
                         sheenTop: RGBA(1, 1, 1, 0.16), sheenBottom: RGBA(1, 1, 1, 0.02), text: .white,
                         secondaryText: RGBA(1, 1, 1, 0.7), accent: RGBA(0.95, 0.95, 0.95), accent2: RGBA(0.62, 0.62, 0.64),
                         rim: 0.5, dark: false)
         case "pastel":
-            WidgetTheme(id: "pastel", name: "Pastel", tint: RGBA(hex: "#f4c6e7").withAlpha(0.20),
+            WidgetTheme(id: "pastel", name: L("Pastel"), tint: RGBA(hex: "#f4c6e7").withAlpha(0.20),
                         sheenTop: RGBA(hex: "#c9e7ff").withAlpha(0.22), sheenBottom: RGBA(hex: "#ffd9c9").withAlpha(0.12),
                         text: .white, secondaryText: RGBA(1, 1, 1, 0.78), accent: RGBA(hex: "#8fe3cf"),
                         accent2: RGBA(hex: "#f7a8c8"), rim: 0.6, dark: false)
         case "ghostty-dark":
-            WidgetTheme(id: "ghostty-dark", name: "Ghostty Dark", tint: RGBA(hex: "#1d1f26").withAlpha(0.66),
+            WidgetTheme(id: "ghostty-dark", name: L("Ghostty Dark"), tint: RGBA(hex: "#1d1f26").withAlpha(0.66),
                         sheenTop: RGBA(hex: "#d8dee9").withAlpha(0.08), sheenBottom: RGBA(0, 0, 0, 0.05),
                         text: RGBA(hex: "#d8dee9"), secondaryText: RGBA(hex: "#d8dee9").withAlpha(0.6),
                         accent: RGBA(hex: "#88c0d0"), accent2: RGBA(hex: "#b48ead"), rim: 0.25, dark: true)
         case "metal":
-            WidgetTheme(id: "metal", name: "Metal", tint: RGBA(0.78, 0.8, 0.84, 0.42),
+            WidgetTheme(id: "metal", name: L("Metal"), tint: RGBA(0.78, 0.8, 0.84, 0.42),
                         sheenTop: RGBA(1, 1, 1, 0.45), sheenBottom: RGBA(0.35, 0.37, 0.42, 0.25), text: .white,
                         secondaryText: RGBA(1, 1, 1, 0.78), accent: RGBA(hex: "#ffffff"), accent2: RGBA(hex: "#a8b4c8"),
                         rim: 0.85, dark: false)
         default:
-            WidgetTheme(id: "clear", name: "Clear", tint: RGBA(1, 1, 1, 0.10),
+            WidgetTheme(id: "clear", name: L("Clear"), tint: RGBA(1, 1, 1, 0.10),
                         sheenTop: RGBA(1, 1, 1, 0.16), sheenBottom: RGBA(1, 1, 1, 0.03), text: .white,
                         secondaryText: RGBA(1, 1, 1, 0.72), accent: RGBA(hex: "#6fd6c4"), accent2: RGBA(hex: "#9fe6a0"),
                         rim: 0.6, dark: false)

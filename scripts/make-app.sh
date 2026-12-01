@@ -34,6 +34,9 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/Hue" "$APP/Contents/MacOS/Hue"
 cp "$BIN/hue-helper" "$APP/Contents/MacOS/hue-helper"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+# Translations (compiled from Sources/HueCore/Localizable.xcstrings by scripts/compile-strings.sh). Copied into the app itself so
+# SwiftUI's Text("…"), which reads Bundle.main, finds them too.
+cp -R Sources/HueCore/Resources/*.lproj "$APP/Contents/Resources/"
 # The lock screen saver, installed by Hue › Desktop Widgets › Lock Screen.
 ARCHS="$ARCHS" SIGN_IDENTITY="$SIGN_IDENTITY" ./scripts/make-saver.sh
 cp -R build/Hue.saver "$APP/Contents/Resources/Hue.saver"
@@ -45,6 +48,11 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleDisplayName</key><string>Hue</string>
   <key>CFBundleIdentifier</key><string>io.github.hina-kura49.hue</string>
   <key>CFBundleExecutable</key><string>Hue</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array>
+    <string>en</string><string>ja</string><string>zh-Hans</string><string>zh-Hant</string><string>ko</string>
+    <string>es</string><string>fr</string><string>de</string><string>pt-BR</string>
+  </array>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>

@@ -37,8 +37,8 @@ public struct ThemeFile: Codable, Equatable, Sendable {
         case notATheme, unsupportedVersion(Int)
         public var errorDescription: String? {
             switch self {
-            case .notATheme: "This file is not a Hue theme."
-            case .unsupportedVersion(let v): "This theme was made by a newer Hue (format \(v))."
+            case .notATheme: L("This file is not a Hue theme.")
+            case .unsupportedVersion(let v): L("This theme was made by a newer Hue (format \(v)).")
             }
         }
     }

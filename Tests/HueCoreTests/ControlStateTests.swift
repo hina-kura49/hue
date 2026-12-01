@@ -2,6 +2,8 @@ import XCTest
 @testable import HueCore
 
 final class ControlStateTests: XCTestCase {
+    override func setUp() { super.setUp(); TestLanguage.useEnglish() }
+
     private let systemBlue = RGBA(hex: "#0a64d6")
 
     func testContrastRatioMatchesKnownValues() {
