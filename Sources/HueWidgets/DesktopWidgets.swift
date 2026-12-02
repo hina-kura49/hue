@@ -118,6 +118,54 @@ final class WidgetWindow: NSPanel {
     }
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }
+
+    /// Drag the widget by pressing anywhere on it, like macOS desktop widgets (outside edit mode).
+    var directDrag = false
+    private var press: (start: NSPoint, origin: NSPoint)?
+    private var dragging = false
+
+    /// A press goes to the widget as usual, so its buttons still react. Once the pointer moves past
+    /// `WidgetDrag.threshold`, the press is cancelled for the content and the whole window follows the pointer;
+    /// releasing then saves the position and opens nothing. A press released without moving stays a click.
+    override func sendEvent(_ event: NSEvent) {
+        guard directDrag else { super.sendEvent(event); return }
+        switch event.type {
+        case .leftMouseDown:
+            press = (NSEvent.mouseLocation, frame.origin)
+            dragging = false
+            super.sendEvent(event)
+        case .leftMouseDragged:
+            guard let press else { super.sendEvent(event); return }
+            let p = NSEvent.mouseLocation
+            if !dragging {
+                guard WidgetDrag.hasStarted(from: press.start, to: p) else { super.sendEvent(event); return }
+                dragging = true
+                cancelPress(like: event)
+                NSCursor.closedHand.push()
+            }
+            setFrameOrigin(NSPoint(x: press.origin.x + p.x - press.start.x, y: press.origin.y + p.y - press.start.y))
+        case .leftMouseUp:
+            let wasDragging = dragging
+            press = nil; dragging = false
+            if wasDragging {
+                NSCursor.pop()
+                onDragEnd?(frame.origin)
+            } else {
+                super.sendEvent(event)
+            }
+        default:
+            super.sendEvent(event)
+        }
+    }
+
+    /// Ends the content's press far outside the window, so a button that was tracking it cancels instead of firing.
+    private func cancelPress(like event: NSEvent) {
+        guard let up = NSEvent.mouseEvent(with: .leftMouseUp, location: NSPoint(x: -100_000, y: -100_000),
+                                          modifierFlags: event.modifierFlags, timestamp: event.timestamp,
+                                          windowNumber: windowNumber, context: nil, eventNumber: event.eventNumber,
+                                          clickCount: 1, pressure: 0) else { return }
+        super.sendEvent(up)
+    }
 }
 
 /// Takes the first click even though widget windows never become key, so buttons work with one click.
@@ -398,6 +446,8 @@ public final class DesktopWidgetManager: ObservableObject {
             // Launchers are clicked, so they always sit above the desktop icons and take the mouse.
             window.level = editing ? .floating : module.interactive ? Self.desktopIconLevel : desktopLevel
             window.ignoresMouseEvents = !editing && board.clickThrough && !module.interactive
+            // Widgets that take the mouse can be dragged straight away; edit mode uses the overlay (and the grid).
+            window.directDrag = !editing && !window.ignoresMouseEvents
             let id = inst.id
             window.onDragEnd = { [weak self] origin in self?.dropped(id, at: origin) }
             window.orderFrontRegardless()
@@ -417,19 +467,19 @@ public final class DesktopWidgetManager: ObservableObject {
         if changed { try? store.save(board) }
     }
 
-    /// Snaps a dragged widget to the grid on the display it was dropped on and saves the position.
+    /// Saves where a dragged widget was dropped: on the display under it, kept fully on that display's visible
+    /// area. Edit mode snaps to the grid; direct drags (outside edit mode) are placed freely.
     private func dropped(_ id: UUID, at origin: NSPoint) {
         guard let i = board.widgets.firstIndex(where: { $0.id == id }) else { return }
         let size = board.widgets[i].points
-        let center = NSPoint(x: origin.x + size.width / 2, y: origin.y + size.height / 2)
-        guard let screen = NSScreen.screens.first(where: { $0.frame.contains(center) }) ?? NSScreen.main else { return }
-        let vf = screen.visibleFrame
-        let raw = WidgetPlacement(x: origin.x - vf.minX, y: vf.maxY - (origin.y + size.height))
-        let p = WidgetLayout.snap(raw, size: size, grid: board.grid, in: vf.size)
-        board.widgets[i].placements[screen.displayKey] = p
-        board.widgets[i].display = screen.displayKey
+        let displays = NSScreen.screens.map { WidgetDrag.Display(key: $0.displayKey, frame: $0.frame, visibleFrame: $0.visibleFrame) }
+        let frame = CGRect(origin: origin, size: size)
+        guard let drop = WidgetDrag.drop(frame: frame, on: displays, grid: editing ? board.grid : 1),
+              let display = displays.first(where: { $0.key == drop.key }) else { return }
+        board.widgets[i].placements[drop.key] = drop.placement
+        board.widgets[i].display = drop.key
         save()
-        windows[id]?.setFrame(NSRect(x: vf.minX + p.x, y: vf.maxY - p.y - size.height, width: size.width, height: size.height), display: true)
+        windows[id]?.setFrame(WidgetDrag.windowFrame(drop.placement, size: size, in: display.visibleFrame), display: true)
     }
 
     private func restart(_ id: UUID) {

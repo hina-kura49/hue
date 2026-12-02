@@ -216,8 +216,8 @@
 	<string>아래의 **시스템 설정 열기**를 클릭하십시오.</string>
 	<key>Click a theme below</key>
 	<string>아래에서 테마를 클릭하십시오</string>
-	<key>Click a widget to put it on your desktop. Turn on “Move widgets” to drag it where you like.</key>
-	<string>위젯을 클릭하면 데스크탑에 배치됩니다. 원하는 위치로 드래그하려면 ‘위젯 이동’을 켜십시오.</string>
+	<key>Click a widget to put it on your desktop. Then drag it where you like; if clicks pass through it, turn on “Move widgets” first.</key>
+	<string>위젯을 클릭하면 데스크탑에 놓입니다. 그런 다음 원하는 곳으로 드래그하세요. 클릭이 통과하는 위젯이라면 먼저 ‘위젯 이동’을 켜세요.</string>
 	<key>Click an app on the left to see it bigger, pick its own style or color, or use your own image.</key>
 	<string>왼쪽에서 앱을 클릭하면 크게 보거나, 개별 스타일이나 색상을 선택하거나, 직접 이미지를 사용할 수 있습니다.</string>
 	<key>Click an app to fine-tune it</key>
@@ -314,8 +314,6 @@
 	<string>드래그하여 순서 변경</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
 	<string>드래그하여 순서를 바꿉니다. 런처 위젯에 앱을 바로 놓아도 됩니다.</string>
-	<key>Drag widgets on the desktop; they snap to the grid. Positions are saved for each display.</key>
-	<string>데스크탑에서 위젯을 드래그하면 격자에 맞춰집니다. 위치는 디스플레이별로 저장됩니다.</string>
 	<key>Drawn by Hue</key>
 	<string>Hue가 그림</string>
 	<key>Drizzle</key>
@@ -1032,6 +1030,8 @@
 	<string>위젯</string>
 	<key>Widgets that show numbers from your own command or URL</key>
 	<string>나만의 명령이나 URL에서 가져온 숫자를 보여주는 위젯</string>
+	<key>Widgets you can click can be dragged on the desktop at any time. This mode also moves widgets that let clicks pass through, snapping them to the grid. Positions are saved for each display.</key>
+	<string>클릭할 수 있는 위젯은 언제든지 데스크탑에서 드래그해 옮길 수 있습니다. 이 모드에서는 클릭이 통과하는 위젯도 옮길 수 있으며 격자에 맞춰집니다. 위치는 디스플레이별로 저장됩니다.</string>
 	<key>Working… please wait a moment.</key>
 	<string>작업 중… 잠시 기다려 주십시오.</string>
 	<key>Write this icon now. You can restore the original any time.</key>

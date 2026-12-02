@@ -126,7 +126,7 @@ struct WidgetsView: View {
             Toggle("Show on desktop", isOn: Binding(get: { manager.board.visible }, set: { manager.setVisible($0) }))
                 .help("Turn all desktop widgets on or off")
             Toggle("Move widgets", isOn: $manager.editing)
-                .help("Drag widgets on the desktop; they snap to the grid. Positions are saved for each display.")
+                .help("Widgets you can click can be dragged on the desktop at any time. This mode also moves widgets that let clicks pass through, snapping them to the grid. Positions are saved for each display.")
             if manager.editing {
                 Picker("Grid", selection: Binding(get: { manager.board.grid }, set: { manager.setGrid($0) })) {
                     Text(verbatim: "10 pt").tag(10.0); Text(verbatim: "20 pt").tag(20.0); Text(verbatim: "40 pt").tag(40.0)
@@ -167,7 +167,7 @@ struct WidgetGallery: View {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(manager.board.widgets.isEmpty ? L("Add your first widget") : L("Add a widget")).font(.title2.bold())
-                    Text("Click a widget to put it on your desktop. Turn on “Move widgets” to drag it where you like.")
+                    Text("Click a widget to put it on your desktop. Then drag it where you like; if clicks pass through it, turn on “Move widgets” first.")
                         .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 HStack(spacing: 8) {

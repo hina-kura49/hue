@@ -216,8 +216,8 @@
 	<string>Clique em **Abrir Ajustes do Sistema** abaixo.</string>
 	<key>Click a theme below</key>
 	<string>Clique em um tema abaixo</string>
-	<key>Click a widget to put it on your desktop. Turn on “Move widgets” to drag it where you like.</key>
-	<string>Clique em um widget para colocá-lo na sua mesa. Ative “Mover widgets” para arrastá-lo para onde quiser.</string>
+	<key>Click a widget to put it on your desktop. Then drag it where you like; if clicks pass through it, turn on “Move widgets” first.</key>
+	<string>Clique em um widget para colocá-lo na mesa. Depois arraste-o para onde quiser; se ele deixar os cliques passar, ative “Mover widgets” primeiro.</string>
 	<key>Click an app on the left to see it bigger, pick its own style or color, or use your own image.</key>
 	<string>Clique em um app à esquerda para vê-lo maior, escolher um estilo ou cor próprios ou usar sua própria imagem.</string>
 	<key>Click an app to fine-tune it</key>
@@ -314,8 +314,6 @@
 	<string>Arraste para reordenar</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
 	<string>Arraste para reordenar. Você também pode soltar apps no próprio widget do lançador.</string>
-	<key>Drag widgets on the desktop; they snap to the grid. Positions are saved for each display.</key>
-	<string>Arraste os widgets na mesa; eles se alinham à grade. As posições são salvas para cada tela.</string>
 	<key>Drawn by Hue</key>
 	<string>Desenhado pelo Hue</string>
 	<key>Drizzle</key>
@@ -1032,6 +1030,8 @@
 	<string>Widgets</string>
 	<key>Widgets that show numbers from your own command or URL</key>
 	<string>Widgets que mostram números do seu próprio comando ou URL</string>
+	<key>Widgets you can click can be dragged on the desktop at any time. This mode also moves widgets that let clicks pass through, snapping them to the grid. Positions are saved for each display.</key>
+	<string>Widgets que aceitam cliques podem ser arrastados na mesa a qualquer momento. Este modo também move os widgets que deixam os cliques passar, alinhando-os à grade. As posições são salvas para cada tela.</string>
 	<key>Working… please wait a moment.</key>
 	<string>Processando… aguarde um momento.</string>
 	<key>Write this icon now. You can restore the original any time.</key>

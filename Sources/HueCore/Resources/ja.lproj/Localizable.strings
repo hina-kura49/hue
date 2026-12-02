@@ -216,8 +216,8 @@
 	<string>下の **システム設定を開く** をクリックします。</string>
 	<key>Click a theme below</key>
 	<string>下のテーマをクリック</string>
-	<key>Click a widget to put it on your desktop. Turn on “Move widgets” to drag it where you like.</key>
-	<string>ウィジェットをクリックすると、デスクトップに置かれます。「ウィジェットを移動」をオンにすると、好きな場所にドラッグできます。</string>
+	<key>Click a widget to put it on your desktop. Then drag it where you like; if clicks pass through it, turn on “Move widgets” first.</key>
+	<string>ウィジェットをクリックすると、デスクトップに置けます。あとはドラッグで好きな場所へ動かせます。クリックが通り抜けるウィジェットは、先に「ウィジェットを移動」をオンにしてください。</string>
 	<key>Click an app on the left to see it bigger, pick its own style or color, or use your own image.</key>
 	<string>左のアプリをクリックすると、大きく表示したり、個別にスタイルや色を選んだり、自分の画像を使ったりできます。</string>
 	<key>Click an app to fine-tune it</key>
@@ -314,8 +314,6 @@
 	<string>ドラッグで並べ替え</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
 	<string>ドラッグで並べ替えられます。ランチャーのウィジェットに直接アプリをドロップしても追加できます。</string>
-	<key>Drag widgets on the desktop; they snap to the grid. Positions are saved for each display.</key>
-	<string>デスクトップ上でウィジェットをドラッグすると、グリッドに吸着します。位置はディスプレイごとに保存されます。</string>
 	<key>Drawn by Hue</key>
 	<string>Hue で描画</string>
 	<key>Drizzle</key>
@@ -1032,6 +1030,8 @@
 	<string>ウィジェット</string>
 	<key>Widgets that show numbers from your own command or URL</key>
 	<string>自分のコマンドや URL の数値を表示するウィジェット</string>
+	<key>Widgets you can click can be dragged on the desktop at any time. This mode also moves widgets that let clicks pass through, snapping them to the grid. Positions are saved for each display.</key>
+	<string>クリックできるウィジェットは、いつでもデスクトップ上でドラッグして動かせます。このモードでは、クリックが通り抜けるウィジェットも動かせて、グリッドにそろいます。位置はディスプレイごとに保存されます。</string>
 	<key>Working… please wait a moment.</key>
 	<string>処理中… しばらくお待ちください。</string>
 	<key>Write this icon now. You can restore the original any time.</key>

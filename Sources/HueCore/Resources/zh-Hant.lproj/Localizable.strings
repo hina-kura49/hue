@@ -216,8 +216,8 @@
 	<string>按一下下方的**打開系統設定**。</string>
 	<key>Click a theme below</key>
 	<string>按一下下方的主題</string>
-	<key>Click a widget to put it on your desktop. Turn on “Move widgets” to drag it where you like.</key>
-	<string>按一下小工具即可放到桌面。開啟「移動小工具」即可拖到想要的位置。</string>
+	<key>Click a widget to put it on your desktop. Then drag it where you like; if clicks pass through it, turn on “Move widgets” first.</key>
+	<string>點按小工具即可放到桌面上，然後拖到你想要的位置；如果點按會穿透它，請先開啟「移動小工具」。</string>
 	<key>Click an app on the left to see it bigger, pick its own style or color, or use your own image.</key>
 	<string>按一下左側的 App 可放大檢視、選擇它專屬的風格或顏色，或使用你自己的影像。</string>
 	<key>Click an app to fine-tune it</key>
@@ -314,8 +314,6 @@
 	<string>拖移以重新排列</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
 	<string>拖移以重新排序。也可以把 App 直接拖到啟動器小工具上。</string>
-	<key>Drag widgets on the desktop; they snap to the grid. Positions are saved for each display.</key>
-	<string>在桌面上拖移小工具，它們會對齊格線。位置會依每台顯示器分別儲存。</string>
 	<key>Drawn by Hue</key>
 	<string>由 Hue 繪製</string>
 	<key>Drizzle</key>
@@ -1032,6 +1030,8 @@
 	<string>小工具</string>
 	<key>Widgets that show numbers from your own command or URL</key>
 	<string>顯示你自己的指令或 URL 數字的小工具</string>
+	<key>Widgets you can click can be dragged on the desktop at any time. This mode also moves widgets that let clicks pass through, snapping them to the grid. Positions are saved for each display.</key>
+	<string>可點按的小工具隨時都能在桌面上拖移。此模式也能移動讓點按穿透的小工具，並對齊格線。位置會依每台顯示器分別儲存。</string>
 	<key>Working… please wait a moment.</key>
 	<string>處理中…請稍候。</string>
 	<key>Write this icon now. You can restore the original any time.</key>

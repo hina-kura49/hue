@@ -6843,54 +6843,54 @@
         }
       }
     },
-    "Click a widget to put it on your desktop. Turn on “Move widgets” to drag it where you like." : {
+    "Click a widget to put it on your desktop. Then drag it where you like; if clicks pass through it, turn on “Move widgets” first." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klicke auf ein Widget, um es auf den Schreibtisch zu legen. Schalte „Widgets bewegen“ ein, um es frei zu verschieben."
+            "value" : "Klicke auf ein Widget, um es auf den Schreibtisch zu legen. Zieh es dann, wohin du möchtest; gehen Klicks hindurch, schalte zuerst „Widgets bewegen“ ein."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Haz clic en un widget para ponerlo en el escritorio. Activa “Mover widgets” para arrastrarlo donde quieras."
+            "value" : "Haz clic en un widget para ponerlo en el escritorio. Luego arrástralo donde quieras; si deja pasar los clics, activa primero «Mover widgets»."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cliquez sur un widget pour le placer sur votre bureau. Activez « Déplacer les widgets » pour le faire glisser où vous voulez."
+            "value" : "Cliquez sur un widget pour le placer sur le bureau. Faites-le ensuite glisser où vous voulez ; s’il laisse passer les clics, activez d’abord « Déplacer les widgets »."
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ウィジェットをクリックすると、デスクトップに置かれます。「ウィジェットを移動」をオンにすると、好きな場所にドラッグできます。"
+            "state" : "translated",
+            "value" : "ウィジェットをクリックすると、デスクトップに置けます。あとはドラッグで好きな場所へ動かせます。クリックが通り抜けるウィジェットは、先に「ウィジェットを移動」をオンにしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "위젯을 클릭하면 데스크탑에 배치됩니다. 원하는 위치로 드래그하려면 ‘위젯 이동’을 켜십시오."
+            "value" : "위젯을 클릭하면 데스크탑에 놓입니다. 그런 다음 원하는 곳으로 드래그하세요. 클릭이 통과하는 위젯이라면 먼저 ‘위젯 이동’을 켜세요."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clique em um widget para colocá-lo na sua mesa. Ative “Mover widgets” para arrastá-lo para onde quiser."
+            "value" : "Clique em um widget para colocá-lo na mesa. Depois arraste-o para onde quiser; se ele deixar os cliques passar, ative “Mover widgets” primeiro."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "点按小组件即可将其放到桌面。打开“移动小组件”即可随意拖移。"
+            "value" : "点按小组件即可放到桌面上，然后拖到你想要的位置；如果点按会穿透它，请先打开“移动小组件”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "按一下小工具即可放到桌面。開啟「移動小工具」即可拖到想要的位置。"
+            "value" : "點按小工具即可放到桌面上，然後拖到你想要的位置；如果點按會穿透它，請先開啟「移動小工具」。"
           }
         }
       }
@@ -9387,58 +9387,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "拖移以重新排序。也可以把 App 直接拖到啟動器小工具上。"
-          }
-        }
-      }
-    },
-    "Drag widgets on the desktop; they snap to the grid. Positions are saved for each display." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zieh Widgets auf dem Schreibtisch; sie rasten im Raster ein. Positionen werden pro Bildschirm gesichert."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Arrastra los widgets por el escritorio; se ajustan a la cuadrícula. Las posiciones se guardan para cada pantalla."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Faites glisser les widgets sur le bureau ; ils s’alignent sur la grille. Les positions sont enregistrées pour chaque écran."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "デスクトップ上でウィジェットをドラッグすると、グリッドに吸着します。位置はディスプレイごとに保存されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "데스크탑에서 위젯을 드래그하면 격자에 맞춰집니다. 위치는 디스플레이별로 저장됩니다."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Arraste os widgets na mesa; eles se alinham à grade. As posições são salvas para cada tela."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "在桌面上拖移小组件，它们会对齐网格。位置按每台显示器分别存储。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "在桌面上拖移小工具，它們會對齊格線。位置會依每台顯示器分別儲存。"
           }
         }
       }
@@ -29191,6 +29139,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "顯示你自己的指令或 URL 數字的小工具"
+          }
+        }
+      }
+    },
+    "Widgets you can click can be dragged on the desktop at any time. This mode also moves widgets that let clicks pass through, snapping them to the grid. Positions are saved for each display." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Widgets, die Klicks annehmen, kannst du jederzeit auf dem Schreibtisch ziehen. Dieser Modus bewegt auch Widgets, durch die Klicks hindurchgehen, und lässt sie im Raster einrasten. Positionen werden pro Bildschirm gesichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los widgets que aceptan clics se pueden arrastrar por el escritorio en cualquier momento. Este modo también mueve los widgets que dejan pasar los clics y los ajusta a la cuadrícula. Las posiciones se guardan para cada pantalla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les widgets cliquables peuvent être déplacés sur le bureau à tout moment. Ce mode déplace aussi les widgets qui laissent passer les clics, en les alignant sur la grille. Les positions sont enregistrées pour chaque écran."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリックできるウィジェットは、いつでもデスクトップ上でドラッグして動かせます。このモードでは、クリックが通り抜けるウィジェットも動かせて、グリッドにそろいます。位置はディスプレイごとに保存されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "클릭할 수 있는 위젯은 언제든지 데스크탑에서 드래그해 옮길 수 있습니다. 이 모드에서는 클릭이 통과하는 위젯도 옮길 수 있으며 격자에 맞춰집니다. 위치는 디스플레이별로 저장됩니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Widgets que aceitam cliques podem ser arrastados na mesa a qualquer momento. Este modo também move os widgets que deixam os cliques passar, alinhando-os à grade. As posições são salvas para cada tela."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "可点按的小组件随时都能在桌面上拖移。此模式还能移动让点按穿透的小组件，并对齐网格。位置按每台显示器分别存储。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "可點按的小工具隨時都能在桌面上拖移。此模式也能移動讓點按穿透的小工具，並對齊格線。位置會依每台顯示器分別儲存。"
           }
         }
       }
