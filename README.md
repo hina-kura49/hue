@@ -116,6 +116,11 @@ for one **App Icon** per app, laid out like the grid, and each icon can then be 
 icons macOS puts on the desktop. The Home overlay still shows the launcher's apps, and **Group into a Launcher** puts
 them back together. Dropping apps from Finder or the Dock on the Widgets window adds single app icons too.
 
+App icons aren't limited to apps: drop any file or folder from Finder on the Widgets window (or pick one with
+**Choose…**) and it gets its own icon on the desktop. A click opens it with its default app (folders open in Finder),
+and the right-click menu has **Open**, **Show in Finder** and **Remove from Desktop**. With Finder's own desktop icons
+hidden, this makes Hue's icons your desktop. If an item is moved or deleted, its icon turns into a dimmed placeholder.
+
 Widgets are drawn by Hue itself (not WidgetKit), with SwiftUI's Liquid Glass on macOS 26 and a behind-window blur on
 earlier versions. They run while Hue is open; Hue keeps running when you close its window as long as widgets are on
 the desktop. Want another widget? See [docs/widgets.md](docs/widgets.md) — a widget is one small Swift file, or a

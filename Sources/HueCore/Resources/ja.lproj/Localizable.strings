@@ -14,6 +14,8 @@
 	<string>%@ を選択中</string>
 	<key>%@ total</key>
 	<string>合計 %@</string>
+	<key>%@ was moved or deleted</key>
+	<string>%@ は移動されたか削除されました</string>
 	<key>%lld changed · %lld failed</key>
 	<string>%lld個変更 · %lld個失敗</string>
 	<key>%lld could not be restored</key>
@@ -90,12 +92,12 @@
 	<string>許可されました。準備完了です。</string>
 	<key>An IANA name such as Asia/Tokyo or America/New_York.</key>
 	<string>Asia/Tokyo や America/New_York のような IANA の名前。</string>
+	<key>An app, file or folder on its own: click to open, drag it anywhere on the desktop.</key>
+	<string>アプリ・ファイル・フォルダを 1 つずつ置きます。クリックで開き、デスクトップの好きな場所へドラッグできます。</string>
 	<key>Analog</key>
 	<string>アナログ</string>
 	<key>Another app already uses this shortcut.</key>
 	<string>ほかのアプリがこのショートカットを使っています。</string>
-	<key>App</key>
-	<string>アプリ</string>
 	<key>App Icon</key>
 	<string>アプリのアイコン</string>
 	<key>App Launcher</key>
@@ -110,6 +112,8 @@
 	<string>デスクトップのアプリランチャーと、ショートカットで開くホーム画面</string>
 	<key>App names</key>
 	<string>アプリ名</string>
+	<key>App, file or folder</key>
+	<string>アプリ・ファイル・フォルダ</string>
 	<key>Appearance</key>
 	<string>外観</string>
 	<key>Application windows</key>
@@ -200,8 +204,6 @@
 	<string>チェスクラブ</string>
 	<key>Choose</key>
 	<string>選ぶ</string>
-	<key>Choose App…</key>
-	<string>アプリを選ぶ…</string>
 	<key>Choose a picture in Hue › Desktop Widgets.</key>
 	<string>Hue › デスクトップウィジェット で写真を選んでください。</string>
 	<key>Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).</key>
@@ -322,8 +324,8 @@
 	<string>完了</string>
 	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
 	<string>完了しました。アイコンが変わりました。「すべて元に戻す」でいつでもオリジナルに戻せます。</string>
-	<key>Drag an app icon on the desktop to move it. Drop apps from Finder or the Dock on this window to add more.</key>
-	<string>デスクトップのアイコンはドラッグで動かせます。Finder や Dock からこのウインドウへアプリをドロップすると、アイコンが増えます。</string>
+	<key>Drag an icon on the desktop to move it. Drop apps, files or folders from Finder or the Dock on this window to add more.</key>
+	<string>デスクトップのアイコンはドラッグで動かせます。Finder や Dock からこのウインドウへアプリ・ファイル・フォルダをドロップすると、アイコンが増えます。</string>
 	<key>Drag to reorder</key>
 	<string>ドラッグで並べ替え</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
@@ -664,8 +666,6 @@
 	<string>デスクトップ上</string>
 	<key>On: widgets sit below the desktop icons and ignore the mouse. Off: they sit above the icons and can be clicked.</key>
 	<string>オン：ウィジェットはデスクトップのアイコンの下に置かれ、マウス操作を受け付けません。オフ：アイコンの上に置かれ、クリックできます。</string>
-	<key>One app on its own: click to open, drag it anywhere on the desktop.</key>
-	<string>アプリを 1 つずつ置きます。クリックで開き、デスクトップの好きな場所へドラッグできます。</string>
 	<key>Only approve commands you understand.</key>
 	<string>内容を理解しているコマンドだけを承認してください。</string>
 	<key>Only apps Hue can change</key>

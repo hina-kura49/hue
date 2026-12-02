@@ -14,6 +14,8 @@
 	<string>%@ 선택됨</string>
 	<key>%@ total</key>
 	<string>총 %@</string>
+	<key>%@ was moved or deleted</key>
+	<string>%@ 항목이 이동되었거나 삭제되었습니다</string>
 	<key>%lld changed · %lld failed</key>
 	<string>%lld개 변경됨 · %lld개 실패</string>
 	<key>%lld could not be restored</key>
@@ -90,12 +92,12 @@
 	<string>허용되었습니다. 모든 준비가 끝났습니다.</string>
 	<key>An IANA name such as Asia/Tokyo or America/New_York.</key>
 	<string>Asia/Seoul 또는 America/New_York 같은 IANA 이름.</string>
+	<key>An app, file or folder on its own: click to open, drag it anywhere on the desktop.</key>
+	<string>앱, 파일 또는 폴더 하나만 따로: 클릭하면 열리고, 데스크탑 어디로든 드래그할 수 있습니다.</string>
 	<key>Analog</key>
 	<string>아날로그</string>
 	<key>Another app already uses this shortcut.</key>
 	<string>다른 앱이 이미 이 단축키를 사용 중입니다.</string>
-	<key>App</key>
-	<string>앱</string>
 	<key>App Icon</key>
 	<string>앱 아이콘</string>
 	<key>App Launcher</key>
@@ -110,6 +112,8 @@
 	<string>데스크탑의 앱 런처와 단축키로 여는 홈 오버레이</string>
 	<key>App names</key>
 	<string>앱 이름</string>
+	<key>App, file or folder</key>
+	<string>앱, 파일 또는 폴더</string>
 	<key>Appearance</key>
 	<string>모양</string>
 	<key>Application windows</key>
@@ -200,8 +204,6 @@
 	<string>체스 동호회</string>
 	<key>Choose</key>
 	<string>선택</string>
-	<key>Choose App…</key>
-	<string>앱 선택…</string>
 	<key>Choose a picture in Hue › Desktop Widgets.</key>
 	<string>Hue › 데스크탑 위젯에서 사진을 선택하십시오.</string>
 	<key>Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).</key>
@@ -322,8 +324,8 @@
 	<string>완료</string>
 	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
 	<string>완료되었습니다. 아이콘이 변경되었습니다. 언제든지 ‘모두 복원’으로 원본을 되돌릴 수 있습니다.</string>
-	<key>Drag an app icon on the desktop to move it. Drop apps from Finder or the Dock on this window to add more.</key>
-	<string>데스크탑의 앱 아이콘을 드래그해 옮기세요. Finder나 Dock에서 이 윈도우로 앱을 끌어다 놓으면 더 추가됩니다.</string>
+	<key>Drag an icon on the desktop to move it. Drop apps, files or folders from Finder or the Dock on this window to add more.</key>
+	<string>데스크탑의 아이콘을 드래그해 옮기세요. Finder나 Dock에서 이 윈도우로 앱, 파일 또는 폴더를 끌어다 놓으면 더 추가됩니다.</string>
 	<key>Drag to reorder</key>
 	<string>드래그하여 순서 변경</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
@@ -664,8 +666,6 @@
 	<string>데스크탑에 있음</string>
 	<key>On: widgets sit below the desktop icons and ignore the mouse. Off: they sit above the icons and can be clicked.</key>
 	<string>켬: 위젯이 데스크탑 아이콘 아래에 놓이고 마우스를 무시합니다. 끔: 아이콘 위에 놓이며 클릭할 수 있습니다.</string>
-	<key>One app on its own: click to open, drag it anywhere on the desktop.</key>
-	<string>앱 하나만 따로: 클릭하면 열리고, 데스크탑 어디로든 드래그할 수 있습니다.</string>
 	<key>Only approve commands you understand.</key>
 	<string>이해하는 명령만 승인하십시오.</string>
 	<key>Only apps Hue can change</key>

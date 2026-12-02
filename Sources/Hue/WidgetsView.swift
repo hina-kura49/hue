@@ -105,20 +105,20 @@ struct WidgetsView: View {
     /// "Clock · Small", or the app's name for an app icon.
     private func listTitle(_ inst: WidgetInstance, _ module: AnyHueWidget?) -> String {
         if inst.kind == AppIconWidget.kind, case let o = AppIconOptions(inst.options), !o.app.isEmpty {
-            return (module?.name ?? inst.kind) + " · " + LauncherApps.name(o.app)
+            return (module?.name ?? inst.kind) + " · " + DesktopItem.name(o.app)
         }
         return (module?.name ?? inst.kind) + " · " + inst.size.label
     }
 
-    /// Apps dropped from Finder or the Dock on this window become app icons on the desktop.
+    /// Apps, files and folders dropped from Finder or the Dock on this window become icons on the desktop.
     private func dropApps(_ providers: [NSItemProvider]) -> Bool {
         Task { @MainActor in
-            let apps = await AppDrop.apps(from: providers)
-            let added = manager.addAppIcons(apps)
+            let items = await AppDrop.items(from: providers)
+            let added = manager.addAppIcons(items)
             guard let last = added.last else { return }
             selection = last.id
             pane = .widget
-            show(L("Added \(apps.map(LauncherApps.name).formatted(.list(type: .and))) to your desktop"))
+            show(L("Added \(items.map { DesktopItem.name($0) }.formatted(.list(type: .and))) to your desktop"))
         }
         return true
     }
@@ -328,7 +328,7 @@ struct WidgetDetailView: View {
     }
 }
 
-/// The app an app icon opens, and the icon size and names shared by all app icons.
+/// The app, file or folder an app icon opens, and the icon size and names shared by all app icons.
 struct AppIconSettings: View {
     @EnvironmentObject var manager: DesktopWidgetManager
     let instance: WidgetInstance
@@ -336,18 +336,18 @@ struct AppIconSettings: View {
     var body: some View {
         let o = AppIconOptions(instance.options)
         let style = manager.appIconStyle
-        Section(L("App")) {
+        Section(L("App, file or folder")) {
             HStack(spacing: 10) {
-                if !o.app.isEmpty {
+                if DesktopItem.isPlaceable(o.app) {
                     Image(nsImage: NSWorkspace.shared.icon(forFile: URL(fileURLWithPath: o.app).resolvingSymlinksInPath().path))
                         .resizable().frame(width: 26, height: 26)
                 }
-                Text(o.app.isEmpty ? L("No app") : LauncherApps.name(o.app))
-                if !o.app.isEmpty && !LauncherApps.isApp(o.app) {
+                Text(o.app.isEmpty ? L("No app") : DesktopItem.name(o.app))
+                if DesktopItem.kind(of: o.app) == .missing {
                     Text(L("Not found")).font(.caption).foregroundStyle(.orange)
                 }
                 Spacer()
-                Button(L("Choose App…")) { chooseApp() }
+                Button(L("Choose…")) { chooseItem() }
             }
         }
         Section {
@@ -360,18 +360,14 @@ struct AppIconSettings: View {
         } header: {
             Text(L("All app icons"))
         } footer: {
-            Text(L("Drag an app icon on the desktop to move it. Drop apps from Finder or the Dock on this window to add more."))
+            Text(L("Drag an icon on the desktop to move it. Drop apps, files or folders from Finder or the Dock on this window to add more."))
                 .font(.caption).foregroundStyle(.secondary)
         }
     }
 
-    private func chooseApp() {
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = [.application]
-        panel.directoryURL = URL(fileURLWithPath: "/Applications")
-        panel.prompt = L("Choose")
-        guard panel.runModal() == .OK, let url = panel.url else { return }
-        manager.setApp(url.path, for: instance.id)
+    private func chooseItem() {
+        guard let path = DesktopItem.placeable(manager.chooseItemURLs(multiple: false)?.map(\.path) ?? []).first else { return }
+        manager.setApp(path, for: instance.id)
     }
 }
 

@@ -370,14 +370,23 @@ struct AppPicker: View {
 }
 
 enum AppDrop {
-    /// .app bundles among dropped files.
+    /// .app bundles among dropped files (launcher sets hold apps only).
     static func apps(from providers: [NSItemProvider]) async -> [String] {
+        await paths(from: providers).filter(LauncherApps.isApp)
+    }
+
+    /// Apps, files and folders among dropped items (single desktop icons).
+    static func items(from providers: [NSItemProvider]) async -> [String] {
+        DesktopItem.placeable(await paths(from: providers))
+    }
+
+    private static func paths(from providers: [NSItemProvider]) async -> [String] {
         var out: [String] = []
         for p in providers {
             let url: URL? = await withCheckedContinuation { cont in
                 _ = p.loadObject(ofClass: URL.self) { url, _ in cont.resume(returning: url) }
             }
-            if let path = url?.standardizedFileURL.path, LauncherApps.isApp(path) { out.append(path) }
+            if let path = url?.standardizedFileURL.path { out.append(path) }
         }
         return out
     }

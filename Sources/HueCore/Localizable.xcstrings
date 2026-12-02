@@ -313,6 +313,58 @@
         }
       }
     },
+    "%@ was moved or deleted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ wurde verschoben oder gelöscht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ se ha movido o eliminado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a été déplacé ou supprimé"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ は移動されたか削除されました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 항목이 이동되었거나 삭제되었습니다"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ foi movido ou apagado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 已被移动或删除"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 已被移動或刪除"
+          }
+        }
+      }
+    },
     "%lld apps changed" : {
       "localizations" : {
         "de" : {
@@ -3141,6 +3193,58 @@
         }
       }
     },
+    "An app, file or folder on its own: click to open, drag it anywhere on the desktop." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eine einzelne App, Datei oder ein Ordner: Klicken zum Öffnen, frei auf dem Schreibtisch verschieben."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una sola app, archivo o carpeta: haz clic para abrirlo y arrástralo a cualquier lugar del escritorio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Une seule app, un fichier ou un dossier : cliquez pour l’ouvrir, faites-le glisser n’importe où sur le bureau."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリ・ファイル・フォルダを 1 つずつ置きます。クリックで開き、デスクトップの好きな場所へドラッグできます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "앱, 파일 또는 폴더 하나만 따로: 클릭하면 열리고, 데스크탑 어디로든 드래그할 수 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Um app, arquivo ou pasta sozinho: clique para abrir e arraste para qualquer lugar da mesa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "单独一个应用、文件或文件夹：点按即可打开，可拖到桌面任意位置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "單獨一個 App、檔案或檔案夾：按一下即可打開，可拖到桌面任何位置。"
+          }
+        }
+      }
+    },
     "Analog" : {
       "localizations" : {
         "de" : {
@@ -3241,58 +3345,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "其他 App 已在使用此快速鍵。"
-          }
-        }
-      }
-    },
-    "App" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アプリ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "앱"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "应用"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App"
           }
         }
       }
@@ -3657,6 +3709,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "App 名稱"
+          }
+        }
+      }
+    },
+    "App, file or folder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App, Datei oder Ordner"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App, archivo o carpeta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App, fichier ou dossier"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリ・ファイル・フォルダ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "앱, 파일 또는 폴더"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App, arquivo ou pasta"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "应用、文件或文件夹"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "App、檔案或檔案夾"
           }
         }
       }
@@ -6423,58 +6527,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "選擇"
-          }
-        }
-      }
-    },
-    "Choose App…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App auswählen …"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Elegir app…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choisir une app…"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アプリを選ぶ…"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "앱 선택…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Escolher app…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "选择应用…"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "選擇 App…"
           }
         }
       }
@@ -9599,54 +9651,54 @@
         }
       }
     },
-    "Drag an app icon on the desktop to move it. Drop apps from Finder or the Dock on this window to add more." : {
+    "Drag an icon on the desktop to move it. Drop apps, files or folders from Finder or the Dock on this window to add more." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ziehe ein App-Symbol auf dem Schreibtisch, um es zu verschieben. Ziehe Apps aus dem Finder oder Dock auf dieses Fenster, um weitere hinzuzufügen."
+            "value" : "Ziehe ein Symbol auf dem Schreibtisch, um es zu verschieben. Ziehe Apps, Dateien oder Ordner aus dem Finder oder Dock auf dieses Fenster, um weitere hinzuzufügen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arrastra un icono de app en el escritorio para moverlo. Suelta apps desde el Finder o el Dock en esta ventana para añadir más."
+            "value" : "Arrastra un icono en el escritorio para moverlo. Suelta apps, archivos o carpetas desde el Finder o el Dock en esta ventana para añadir más."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Faites glisser une icône d’app sur le bureau pour la déplacer. Déposez des apps depuis le Finder ou le Dock sur cette fenêtre pour en ajouter."
+            "value" : "Faites glisser une icône sur le bureau pour la déplacer. Déposez des apps, fichiers ou dossiers depuis le Finder ou le Dock sur cette fenêtre pour en ajouter."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "デスクトップのアイコンはドラッグで動かせます。Finder や Dock からこのウインドウへアプリをドロップすると、アイコンが増えます。"
+            "value" : "デスクトップのアイコンはドラッグで動かせます。Finder や Dock からこのウインドウへアプリ・ファイル・フォルダをドロップすると、アイコンが増えます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "데스크탑의 앱 아이콘을 드래그해 옮기세요. Finder나 Dock에서 이 윈도우로 앱을 끌어다 놓으면 더 추가됩니다."
+            "value" : "데스크탑의 아이콘을 드래그해 옮기세요. Finder나 Dock에서 이 윈도우로 앱, 파일 또는 폴더를 끌어다 놓으면 더 추가됩니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arraste um ícone de app na mesa para movê-lo. Solte apps do Finder ou do Dock nesta janela para adicionar mais."
+            "value" : "Arraste um ícone na mesa para movê-lo. Solte apps, arquivos ou pastas do Finder ou do Dock nesta janela para adicionar mais."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在桌面上拖动应用图标即可移动。将应用从 Finder 或程序坞拖到此窗口即可添加更多。"
+            "value" : "在桌面上拖动图标即可移动。将应用、文件或文件夹从 Finder 或程序坞拖到此窗口即可添加更多。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在桌面上拖移 App 圖像即可移動。將 App 從 Finder 或 Dock 拖到此視窗即可加入更多。"
+            "value" : "在桌面上拖移圖像即可移動。將 App、檔案或檔案夾從 Finder 或 Dock 拖到此視窗即可加入更多。"
           }
         }
       }
@@ -18771,58 +18823,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "開啟：小工具位於桌面圖像下方，不會回應滑鼠。關閉：小工具位於圖像上方，可以點按。"
-          }
-        }
-      }
-    },
-    "One app on its own: click to open, drag it anywhere on the desktop." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Eine einzelne App: Klicken zum Öffnen, frei auf dem Schreibtisch verschieben."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Una sola app: haz clic para abrirla y arrástrala a cualquier lugar del escritorio."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Une seule app : cliquez pour l’ouvrir, faites-la glisser n’importe où sur le bureau."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アプリを 1 つずつ置きます。クリックで開き、デスクトップの好きな場所へドラッグできます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "앱 하나만 따로: 클릭하면 열리고, 데스크탑 어디로든 드래그할 수 있습니다."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Um app sozinho: clique para abrir e arraste para qualquer lugar da mesa."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "单独一个应用：点按即可打开，可拖到桌面任意位置。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "單獨一個 App：按一下即可打開，可拖到桌面任何位置。"
           }
         }
       }

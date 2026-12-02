@@ -14,6 +14,8 @@
 	<string>已選取 %@</string>
 	<key>%@ total</key>
 	<string>總計 %@</string>
+	<key>%@ was moved or deleted</key>
+	<string>%@ 已被移動或刪除</string>
 	<key>%lld changed · %lld failed</key>
 	<string>已變更 %lld 個 · 失敗 %lld 個</string>
 	<key>%lld could not be restored</key>
@@ -90,12 +92,12 @@
 	<string>已允許，一切就緒。</string>
 	<key>An IANA name such as Asia/Tokyo or America/New_York.</key>
 	<string>IANA 名稱，例如 Asia/Tokyo 或 America/New_York。</string>
+	<key>An app, file or folder on its own: click to open, drag it anywhere on the desktop.</key>
+	<string>單獨一個 App、檔案或檔案夾：按一下即可打開，可拖到桌面任何位置。</string>
 	<key>Analog</key>
 	<string>指針</string>
 	<key>Another app already uses this shortcut.</key>
 	<string>其他 App 已在使用此快速鍵。</string>
-	<key>App</key>
-	<string>App</string>
 	<key>App Icon</key>
 	<string>App 圖像</string>
 	<key>App Launcher</key>
@@ -110,6 +112,8 @@
 	<string>桌面上的 App 啟動器，以及用快速鍵開啟的主畫面疊層</string>
 	<key>App names</key>
 	<string>App 名稱</string>
+	<key>App, file or folder</key>
+	<string>App、檔案或檔案夾</string>
 	<key>Appearance</key>
 	<string>外觀</string>
 	<key>Application windows</key>
@@ -200,8 +204,6 @@
 	<string>西洋棋社</string>
 	<key>Choose</key>
 	<string>選擇</string>
-	<key>Choose App…</key>
-	<string>選擇 App…</string>
 	<key>Choose a picture in Hue › Desktop Widgets.</key>
 	<string>請在 Hue ›「桌面小工具」中選擇圖片。</string>
 	<key>Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).</key>
@@ -322,8 +324,8 @@
 	<string>完成</string>
 	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
 	<string>完成，圖像已更改。隨時可用「全部復原」恢復原始圖像。</string>
-	<key>Drag an app icon on the desktop to move it. Drop apps from Finder or the Dock on this window to add more.</key>
-	<string>在桌面上拖移 App 圖像即可移動。將 App 從 Finder 或 Dock 拖到此視窗即可加入更多。</string>
+	<key>Drag an icon on the desktop to move it. Drop apps, files or folders from Finder or the Dock on this window to add more.</key>
+	<string>在桌面上拖移圖像即可移動。將 App、檔案或檔案夾從 Finder 或 Dock 拖到此視窗即可加入更多。</string>
 	<key>Drag to reorder</key>
 	<string>拖移以重新排列</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
@@ -664,8 +666,6 @@
 	<string>在你的桌面上</string>
 	<key>On: widgets sit below the desktop icons and ignore the mouse. Off: they sit above the icons and can be clicked.</key>
 	<string>開啟：小工具位於桌面圖像下方，不會回應滑鼠。關閉：小工具位於圖像上方，可以點按。</string>
-	<key>One app on its own: click to open, drag it anywhere on the desktop.</key>
-	<string>單獨一個 App：按一下即可打開，可拖到桌面任何位置。</string>
 	<key>Only approve commands you understand.</key>
 	<string>請只核准你了解的指令。</string>
 	<key>Only apps Hue can change</key>

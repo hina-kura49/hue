@@ -124,4 +124,61 @@ final class AppIconTests: XCTestCase {
         XCTAssertEqual(back.widgets, [inst])
         XCTAssertEqual(AppIconOptions(back.widgets[0].options), o)
     }
+
+    // MARK: Files and folders
+
+    /// A temporary folder with an app bundle, a file and a folder in it.
+    private func makeItems() throws -> (root: URL, app: String, file: String, folder: String) {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("HueDesktopItems-\(UUID().uuidString)")
+        let app = root.appendingPathComponent("Demo.app"), folder = root.appendingPathComponent("Projects")
+        let file = root.appendingPathComponent("Notes.txt")
+        try FileManager.default.createDirectory(at: app, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try Data("hi".utf8).write(to: file)
+        addTeardownBlock { try? FileManager.default.removeItem(at: root) }
+        return (root, app.path, file.path, folder.path)
+    }
+
+    func testOptionsKeepAnyPathInTheAppKey() {
+        let o = AppIconOptions(["app": "/Users/me/Desktop/Notes.txt", "iconSize": "64"])
+        XCTAssertEqual(o.app, "/Users/me/Desktop/Notes.txt")
+        XCTAssertEqual(o.dictionary["app"], "/Users/me/Desktop/Notes.txt")
+        XCTAssertEqual(AppIconOptions(AppIconOptions(app: "/Users/me/Projects").dictionary).app, "/Users/me/Projects")
+    }
+
+    func testItemKinds() throws {
+        let items = try makeItems()
+        XCTAssertEqual(DesktopItem.kind(of: ""), .none)
+        XCTAssertEqual(DesktopItem.kind(of: items.app), .app)
+        XCTAssertEqual(DesktopItem.kind(of: items.folder), .folder)
+        XCTAssertEqual(DesktopItem.kind(of: items.file), .file)
+        XCTAssertEqual(DesktopItem.kind(of: items.root.appendingPathComponent("Gone.pdf").path), .missing)
+        XCTAssertEqual(DesktopItem.kind(of: "relative/Notes.txt"), .missing)
+    }
+
+    func testFilesAndFoldersArePlaceableButLaunchersStayAppsOnly() throws {
+        let items = try makeItems()
+        for path in [items.app, items.file, items.folder] { XCTAssertTrue(DesktopItem.isPlaceable(path), path) }
+        XCTAssertFalse(DesktopItem.isPlaceable(""))
+        XCTAssertFalse(DesktopItem.isPlaceable(items.root.appendingPathComponent("Gone").path))
+        XCTAssertTrue(LauncherApps.isApp(items.app))
+        XCTAssertFalse(LauncherApps.isApp(items.file))
+        XCTAssertFalse(LauncherApps.isApp(items.folder))
+    }
+
+    func testPlaceableFiltersStandardizesAndDeduplicates() throws {
+        let items = try makeItems()
+        let gone = items.root.appendingPathComponent("Gone.txt").path
+        let messy = items.root.path + "/Projects/../Notes.txt"
+        XCTAssertEqual(DesktopItem.placeable([items.file, gone, messy, items.folder, items.app]),
+                       [items.file, items.folder, items.app])
+    }
+
+    func testNamesOfMissingItemsComeFromThePath() throws {
+        let items = try makeItems()
+        XCTAssertEqual(DesktopItem.name(items.app), "Demo")
+        XCTAssertEqual(DesktopItem.name(items.folder), "Projects")
+        XCTAssertEqual(DesktopItem.name(items.root.appendingPathComponent("Report.pdf").path), "Report.pdf")
+        XCTAssertEqual(DesktopItem.name(items.root.appendingPathComponent("Old.app").path), "Old")
+    }
 }

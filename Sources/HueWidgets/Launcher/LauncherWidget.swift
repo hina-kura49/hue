@@ -20,10 +20,16 @@ public struct LauncherActions: @unchecked Sendable {
     /// True when the launcher can be edited (on the desktop, not in a picture).
     public var isLive: Bool { insert != nil }
 
+    /// Opens an app, or any other file or folder with its default app (folders open in Finder).
     @MainActor public static func launch(_ path: String) {
+        let url = URL(fileURLWithPath: path)
         let config = NSWorkspace.OpenConfiguration()
         config.activates = true
-        NSWorkspace.shared.openApplication(at: URL(fileURLWithPath: path), configuration: config)
+        switch DesktopItem.kind(of: path) {
+        case .app: NSWorkspace.shared.openApplication(at: url, configuration: config)
+        case .folder, .file: NSWorkspace.shared.open(url, configuration: config)
+        case .none, .missing: NSSound.beep()
+        }
     }
 
     @MainActor public static func reveal(_ path: String) {

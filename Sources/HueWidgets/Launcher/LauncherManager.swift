@@ -85,7 +85,7 @@ public extension DesktopWidgetManager {
         return (o.iconSize, o.label)
     }
 
-    /// Puts one app icon per app on the desktop, in free spots, in the same style as the other app icons.
+    /// Puts one icon per app, file or folder on the desktop, in free spots, in the same style as the other icons.
     @discardableResult
     func addAppIcons(_ paths: [String]) -> [WidgetInstance] {
         let style = appIconStyle
@@ -97,11 +97,11 @@ public extension DesktopWidgetManager {
         }
     }
 
-    /// Asks for apps with an open panel and puts each on the desktop as its own icon.
+    /// Asks for apps, files or folders with an open panel and puts each on the desktop as its own icon.
     @discardableResult
     func chooseAppIcons() -> [WidgetInstance] {
-        guard let urls = chooseAppURLs() else { return [] }
-        return addAppIcons(urls.map(\.path))
+        guard let urls = chooseItemURLs() else { return [] }
+        return addAppIcons(DesktopItem.placeable(urls.map(\.path)))
     }
 
     /// Changes the icon size and names of every app icon, so they stay alike.
@@ -180,6 +180,19 @@ public extension DesktopWidgetManager {
     func chooseApps(for id: UUID, at index: Int? = nil) {
         guard let urls = chooseAppURLs() else { return }
         insertApps(urls.map(\.path), into: id, at: index)
+    }
+
+    /// An open panel for any app, file or folder (app icon widgets). App bundles are picked as items, not opened.
+    func chooseItemURLs(multiple: Bool = true) -> [URL]? {
+        NSApp.activate(ignoringOtherApps: true)
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = true
+        panel.canChooseDirectories = true
+        panel.treatsFilePackagesAsDirectories = false
+        panel.allowsMultipleSelection = multiple
+        panel.prompt = multiple ? L("Add") : L("Choose")
+        guard panel.runModal() == .OK, !panel.urls.isEmpty else { return nil }
+        return panel.urls
     }
 
     private func chooseAppURLs() -> [URL]? {

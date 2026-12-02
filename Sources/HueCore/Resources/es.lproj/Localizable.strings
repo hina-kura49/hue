@@ -14,6 +14,8 @@
 	<string>%@ seleccionado</string>
 	<key>%@ total</key>
 	<string>%@ en total</string>
+	<key>%@ was moved or deleted</key>
+	<string>%@ se ha movido o eliminado</string>
 	<key>%lld changed · %lld failed</key>
 	<string>%lld cambiadas · %lld con error</string>
 	<key>%lld could not be restored</key>
@@ -90,12 +92,12 @@
 	<string>Permitido. Ya está todo listo.</string>
 	<key>An IANA name such as Asia/Tokyo or America/New_York.</key>
 	<string>Un nombre IANA como Asia/Tokyo o America/New_York.</string>
+	<key>An app, file or folder on its own: click to open, drag it anywhere on the desktop.</key>
+	<string>Una sola app, archivo o carpeta: haz clic para abrirlo y arrástralo a cualquier lugar del escritorio.</string>
 	<key>Analog</key>
 	<string>Analógico</string>
 	<key>Another app already uses this shortcut.</key>
 	<string>Otra app ya usa este atajo.</string>
-	<key>App</key>
-	<string>App</string>
 	<key>App Icon</key>
 	<string>Icono de app</string>
 	<key>App Launcher</key>
@@ -110,6 +112,8 @@
 	<string>Lanzadores de apps en el escritorio y una vista de inicio con un atajo</string>
 	<key>App names</key>
 	<string>Nombres de las apps</string>
+	<key>App, file or folder</key>
+	<string>App, archivo o carpeta</string>
 	<key>Appearance</key>
 	<string>Apariencia</string>
 	<key>Application windows</key>
@@ -200,8 +204,6 @@
 	<string>Club de ajedrez</string>
 	<key>Choose</key>
 	<string>Elegir</string>
-	<key>Choose App…</key>
-	<string>Elegir app…</string>
 	<key>Choose a picture in Hue › Desktop Widgets.</key>
 	<string>Elige una imagen en Hue › Widgets de escritorio.</string>
 	<key>Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).</key>
@@ -322,8 +324,8 @@
 	<string>Hecho</string>
 	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
 	<string>Listo. Tus iconos han cambiado. “Restaurar todo” devuelve los originales cuando quieras.</string>
-	<key>Drag an app icon on the desktop to move it. Drop apps from Finder or the Dock on this window to add more.</key>
-	<string>Arrastra un icono de app en el escritorio para moverlo. Suelta apps desde el Finder o el Dock en esta ventana para añadir más.</string>
+	<key>Drag an icon on the desktop to move it. Drop apps, files or folders from Finder or the Dock on this window to add more.</key>
+	<string>Arrastra un icono en el escritorio para moverlo. Suelta apps, archivos o carpetas desde el Finder o el Dock en esta ventana para añadir más.</string>
 	<key>Drag to reorder</key>
 	<string>Arrastra para reordenar</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
@@ -664,8 +666,6 @@
 	<string>En tu escritorio</string>
 	<key>On: widgets sit below the desktop icons and ignore the mouse. Off: they sit above the icons and can be clicked.</key>
 	<string>Activado: los widgets quedan bajo los iconos del escritorio e ignoran el ratón. Desactivado: quedan sobre los iconos y se puede hacer clic en ellos.</string>
-	<key>One app on its own: click to open, drag it anywhere on the desktop.</key>
-	<string>Una sola app: haz clic para abrirla y arrástrala a cualquier lugar del escritorio.</string>
 	<key>Only approve commands you understand.</key>
 	<string>Aprueba solo comandos que entiendas.</string>
 	<key>Only apps Hue can change</key>
