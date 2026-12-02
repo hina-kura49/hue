@@ -284,23 +284,24 @@ struct WidgetDetailView: View {
                     }
                 }
             }
-            if instance.kind == AppIconWidget.kind { AppIconSettings(instance: instance) }
-            if instance.kind != AppIconWidget.kind {
-            Section("Look") {
-                if module.sizes.count > 1 {
-                    Picker("Size", selection: binding(\.size)) {
-                        ForEach(module.sizes) { Text($0.label).tag($0) }
+            if instance.kind == AppIconWidget.kind {
+                AppIconSettings(instance: instance)
+            } else {
+                Section("Look") {
+                    if module.sizes.count > 1 {
+                        Picker("Size", selection: binding(\.size)) {
+                            ForEach(module.sizes) { Text($0.label).tag($0) }
+                        }
+                        .pickerStyle(.segmented)
                     }
-                    .pickerStyle(.segmented)
+                    Picker("Theme", selection: binding(\.themeOverride)) {
+                        Text("Follow Hue theme (\(WidgetTheme.named(WidgetTheme.activeID).name))").tag(String?.none)
+                        ForEach(WidgetTheme.choices, id: \.id) { Text($0.name).tag(Optional($0.id)) }
+                    }
+                    ImageField(label: L("Background picture"), value: instance.background) { name in
+                        var n = instance; n.background = name; manager.update(n)
+                    }
                 }
-                Picker("Theme", selection: binding(\.themeOverride)) {
-                    Text("Follow Hue theme (\(WidgetTheme.named(WidgetTheme.activeID).name))").tag(String?.none)
-                    ForEach(WidgetTheme.choices, id: \.id) { Text($0.name).tag(Optional($0.id)) }
-                }
-                ImageField(label: L("Background picture"), value: instance.background) { name in
-                    var n = instance; n.background = name; manager.update(n)
-                }
-            }
             }
             if !module.fields.isEmpty {
                 Section("Options") {
