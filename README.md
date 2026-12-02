@@ -95,8 +95,9 @@ renderer unless you pass `--engine apple`.
 
 Open **Widgets** in the toolbar. **+ Add Widget** opens a gallery with live previews; click a widget (or a Quick
 start set) and it appears on your desktop: below your windows, on every Space, in the glass style of the Hue theme
-you picked last (or a theme you choose per widget). Turn on **Move widgets** to drag widgets around; they snap to
-the grid and Hue remembers positions for each display. **Clicks pass through** keeps them below the desktop icons
+you picked last (or a theme you choose per widget). Drag a widget you can click (such as an App Launcher) to put it
+anywhere, like a macOS desktop widget; a plain click still opens the app. **Move widgets** also moves widgets that
+let clicks pass through, snapping them to the grid. Hue remembers positions for each display. **Clicks pass through** keeps them below the desktop icons
 and out of the mouse's way; turn it off to put them above the icons. Each widget has Small/Medium/Large sizes, its own options and an optional background picture.
 
 | Widget | Shows | Data |
