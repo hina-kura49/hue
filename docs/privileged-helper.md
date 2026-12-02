@@ -1,9 +1,10 @@
 # Privileged helper (optional, signed builds only)
 
-Today Hue changes icons of system-owned apps through the standard administrator prompt, once per batch.
-Signed builds can instead install a small root helper once ("Allow changing all apps"), after which those
-apps change without a password. **This is off by default** and stays off until the build is Developer ID
-signed and the flag below is set.
+Without the helper, Hue changes icons of system-owned apps through the standard administrator prompt, once per
+batch. Signed builds can instead install a small root helper once ("Allow changing all apps"), after which those
+apps change without a password, and the background agent re-applies them after updates too. It is only bundled
+in Developer ID signed, notarized builds with the flag below set (the official releases since 1.1.0), and each
+user still has to turn it on in Settings › Permissions.
 
 ## How it works
 
@@ -39,6 +40,4 @@ signed and the flag below is set.
 
 ## Not done yet
 
-- The background agent still lists system-owned apps instead of re-applying them silently, even with the
-  helper installed. That can change after the helper has been tested on signed builds.
 - Upgrades: `version(withReply:)` exists so a later Hue can detect an outdated daemon and re-register it.
