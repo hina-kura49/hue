@@ -24,8 +24,8 @@ public enum PrivilegedHelper {
         case connection(String)
         public var errorDescription: String? {
             switch self {
-            case .unavailable: "The Hue helper is not available in this build."
-            case .connection(let why): "Could not reach the Hue helper: \(why)"
+            case .unavailable: L("The Hue helper is not available in this build.")
+            case .connection(let why): L("Could not reach the Hue helper: \(why)")
             }
         }
     }
@@ -91,7 +91,7 @@ public enum PrivilegedHelper {
                 let ok = DispatchQueue.main.sync_ifNeeded {
                     NSWorkspace.shared.setIcon(IconApplier.iconImage(image), forFile: folder.path, options: [])
                 }
-                guard ok else { throw AdminIconWriter.AdminError.failed("Could not prepare the icon for \(path).") }
+                guard ok else { throw AdminIconWriter.AdminError.failed(L("Could not prepare the icon for \(path).")) }
                 commands.append(.setIcon(app: path, source: folder.path))
             case .remove(let path, let date):
                 commands.append(.removeIcon(app: path, modificationDate: date?.timeIntervalSince1970 ?? 0))

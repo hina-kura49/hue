@@ -10,8 +10,6 @@
 	<string>%@ / %@ GB</string>
 	<key>%@ GB used</key>
 	<string>已用 %@ GB</string>
-	<key>%@ glass</key>
-	<string>%@玻璃</string>
 	<key>%@ is selected</key>
 	<string>已选择%@</string>
 	<key>%@ total</key>
@@ -98,6 +96,8 @@
 	<string>允许 Hue 更改 App…</string>
 	<key>Allow Hue to change your apps</key>
 	<string>允许 Hue 更改你的 App</string>
+	<key>Allow changing all apps…</key>
+	<string>允许更改所有 App…</string>
 	<key>Allow in System Settings…</key>
 	<string>在系统设置中允许…</string>
 	<key>Allowed</key>
@@ -200,6 +200,8 @@
 	<string>目录：%@</string>
 	<key>Centered</key>
 	<string>居中</string>
+	<key>Change all apps without a password</key>
+	<string>无需密码即可更改所有 App</string>
 	<key>Change it in Hue › Settings › Recipes</key>
 	<string>可在“Hue › 设置 › 配方”中更改</string>
 	<key>Change photo…</key>
@@ -282,6 +284,8 @@
 	<string>拷贝最新版本和你当前的小组件</string>
 	<key>Could not prepare the icon for %@.</key>
 	<string>无法为 %@ 准备图标。</string>
+	<key>Could not reach the Hue helper: %@</key>
+	<string>无法连接 Hue 辅助程序：%@</string>
 	<key>Could not start: %@</key>
 	<string>无法启动：%@</string>
 	<key>Could not turn on auto re-apply: %@</key>
@@ -322,6 +326,8 @@
 	<string>桌面小组件和锁屏，采用你的 Hue 主题风格</string>
 	<key>Dew</key>
 	<string>露珠</string>
+	<key>Dew glass</key>
+	<string>露珠玻璃</string>
 	<key>Digital</key>
 	<string>数字</string>
 	<key>Dock order</key>
@@ -396,6 +402,8 @@
 	<string>过滤</string>
 	<key>Fluted</key>
 	<string>长虹</string>
+	<key>Fluted glass</key>
+	<string>长虹玻璃</string>
 	<key>Fog</key>
 	<string>雾</string>
 	<key>Follow Hue theme (%@)</key>
@@ -412,6 +420,8 @@
 	<string>新的一周</string>
 	<key>Frosted</key>
 	<string>磨砂</string>
+	<key>Frosted glass</key>
+	<string>磨砂玻璃</string>
 	<key>Get Icon Composer</key>
 	<string>获取 Icon Composer</string>
 	<key>Getting started</key>
@@ -554,6 +564,8 @@
 	<string>已安装配方：%@。</string>
 	<key>Installed the recipe for %@.</key>
 	<string>已安装 %@ 的配方。</string>
+	<key>Installs a small helper once (macOS asks for your administrator password). It can only set or remove custom icons of apps in /Applications and ~/Applications.</key>
+	<string>一次性安装一个小型辅助程序（macOS 会要求输入管理员密码）。它只能设置或移除 /Applications 和 ~/Applications 中 App 的自定图标。</string>
 	<key>Invert (use the background as the glyph)</key>
 	<string>反转（将背景用作图形）</string>
 	<key>Its settings are deleted. You can add it again from the gallery.</key>
@@ -686,6 +698,8 @@
 	<string>好</string>
 	<key>OK:</key>
 	<string>正常：</string>
+	<key>Off</key>
+	<string>关</string>
 	<key>Off by default: Hue draws every style itself. If you turn this on and Icon Composer is on your Mac (it comes with Xcode, or as a free app from Apple), Hue asks Apple's own tool to draw Clear, Clear Dark, Tinted and Dark. Hue doesn't include or download any Apple tools.</key>
 	<string>默认关闭：Hue 会自行绘制所有风格。如果打开此选项且你的 Mac 上有 Icon Composer（随 Xcode 提供，或作为 Apple 的免费 App），Hue 会请 Apple 自己的工具绘制透明、深色透明、色调和深色风格。Hue 不包含也不下载任何 Apple 工具。</string>
 	<key>Off: the theme file holds only the palette. On: the photo is embedded too.</key>
@@ -694,6 +708,8 @@
 	<string>离线：显示 %@ 的目录。</string>
 	<key>Older styles (Metal)</key>
 	<string>旧版风格（金属）</string>
+	<key>On</key>
+	<string>开</string>
 	<key>On battery</key>
 	<string>使用电池</string>
 	<key>On power</key>
@@ -720,6 +736,8 @@
 	<string>打开“App管理”设置…</string>
 	<key>Open Hue</key>
 	<string>打开 Hue</string>
+	<key>Open Login Items settings</key>
+	<string>打开登录项设置</string>
 	<key>Open Screen Saver Settings</key>
 	<string>打开“屏幕保护程序”设置</string>
 	<key>Open System Settings</key>
@@ -818,6 +836,8 @@
 	<string>在勾选的 App 上预览“%@”主题</string>
 	<key>Prism</key>
 	<string>棱镜</string>
+	<key>Prism glass</key>
+	<string>棱镜玻璃</string>
 	<key>Public repositories. Hue asks GitHub at most every 30 minutes and caches the counts.</key>
 	<string>公共仓库。Hue 最多每 30 分钟向 GitHub 查询一次，并缓存数量。</string>
 	<key>Put %@ on your desktop</key>
@@ -982,6 +1002,8 @@
 	<string>风格</string>
 	<key>Suggested: %@%@</key>
 	<string>建议：%@%@</string>
+	<key>Switch Hue on under System Settings › General › Login Items › Allow in the Background</key>
+	<string>请在“系统设置”›“通用”›“登录项”›“允许在后台”中打开 Hue</string>
 	<key>Switch this app to the recipe's suggested style</key>
 	<string>将此 App 切换为配方建议的样式</string>
 	<key>System</key>
@@ -994,6 +1016,8 @@
 	<string>测试</string>
 	<key>The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only.</key>
 	<string>ccbar 菜单栏 App 记录的 7 天用量。需要 ccbar；仅读取其本地文件。</string>
+	<key>The Hue helper is not available in this build.</key>
+	<string>此版本不提供 Hue 辅助程序。</string>
 	<key>The administrator prompt failed.</key>
 	<string>管理员提示失败。</string>
 	<key>The download is larger than Hue allows for recipes.</key>
@@ -1002,6 +1026,8 @@
 	<string>文件只包含颜色，不含照片。</string>
 	<key>The file includes your photo. Share it only if you may share the picture.</key>
 	<string>文件包含你的照片。仅在你有权分享这张照片时才分享。</string>
+	<key>The helper runs as root, accepts requests only from this copy of Hue (checked by its code signature), and can do nothing but set or remove custom app icons in /Applications and ~/Applications. Uninstall it here at any time.</key>
+	<string>辅助程序以 root 身份运行，只接受这份 Hue 的请求（通过代码签名检查），除了设置或移除 /Applications 和 ~/Applications 中 App 的自定图标外什么也做不了。你可以随时在这里卸载它。</string>
 	<key>The hue-helper tool is missing from Hue.app. Reinstall Hue.</key>
 	<string>Hue.app 中缺少 hue-helper 工具。请重新安装 Hue。</string>
 	<key>The output is not JSON.</key>
@@ -1092,6 +1118,8 @@
 	<string>撤销</string>
 	<key>Undone. Original icons are back.</key>
 	<string>已撤销。原始图标已恢复。</string>
+	<key>Uninstall the Hue helper</key>
+	<string>卸载 Hue 辅助程序</string>
 	<key>Uninstall this recipe; Hue goes back to automatic separation</key>
 	<string>卸载此配方；Hue 恢复自动分离</string>
 	<key>Units</key>
@@ -1128,6 +1156,8 @@
 	<string>将“%@”用于%@。按下“应用”以写入。</string>
 	<key>Vertical reeded glass: ribs bend the glyph into stripes.</key>
 	<string>竖纹长虹玻璃：纹路把图形折成条纹。</string>
+	<key>Waiting for approval</key>
+	<string>等待批准</string>
 	<key>Waiting for ccbar…</key>
 	<string>正在等待 ccbar…</string>
 	<key>Wallpaper</key>

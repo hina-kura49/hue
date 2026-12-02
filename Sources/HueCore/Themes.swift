@@ -63,7 +63,7 @@ public struct Theme: Identifiable, Sendable {
 
     /// "Make everything glass": Clear with the chosen material.
     public static func glass(_ material: GlassMaterial, photo: String? = nil) -> Theme {
-        Theme(id: "glass-\(material.rawValue)", name: L("\(material.label) glass")) { _ in
+        Theme(id: "glass-\(material.rawValue)", name: material.glassName) { _ in
             IconSettings(style: .clear, primary: .white, material: material, materialPhoto: material == .photo ? photo : nil)
         }
     }

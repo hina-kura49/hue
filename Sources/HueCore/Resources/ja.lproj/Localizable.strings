@@ -10,8 +10,6 @@
 	<string>%@ / %@ GB</string>
 	<key>%@ GB used</key>
 	<string>%@ GB 使用中</string>
-	<key>%@ glass</key>
-	<string>%@ガラス</string>
 	<key>%@ is selected</key>
 	<string>%@ を選択中</string>
 	<key>%@ total</key>
@@ -98,6 +96,8 @@
 	<string>Hue にアプリの変更を許可…</string>
 	<key>Allow Hue to change your apps</key>
 	<string>Hue にアプリの変更を許可してください</string>
+	<key>Allow changing all apps…</key>
+	<string>すべてのアプリの変更を許可…</string>
 	<key>Allow in System Settings…</key>
 	<string>システム設定で許可…</string>
 	<key>Allowed</key>
@@ -200,6 +200,8 @@
 	<string>カタログ：%@</string>
 	<key>Centered</key>
 	<string>中央</string>
+	<key>Change all apps without a password</key>
+	<string>パスワードなしですべてのアプリを変更</string>
 	<key>Change it in Hue › Settings › Recipes</key>
 	<string>Hue › 設定 › レシピ で変更できます</string>
 	<key>Change photo…</key>
@@ -282,6 +284,8 @@
 	<string>最新版と現在のウィジェットをコピー</string>
 	<key>Could not prepare the icon for %@.</key>
 	<string>%@ のアイコンを準備できませんでした。</string>
+	<key>Could not reach the Hue helper: %@</key>
+	<string>Hue のヘルパーに接続できませんでした：%@</string>
 	<key>Could not start: %@</key>
 	<string>開始できませんでした：%@</string>
 	<key>Could not turn on auto re-apply: %@</key>
@@ -322,6 +326,8 @@
 	<string>Hue のテーマに合わせたデスクトップウィジェットとロック画面</string>
 	<key>Dew</key>
 	<string>水滴</string>
+	<key>Dew glass</key>
+	<string>水滴ガラス</string>
 	<key>Digital</key>
 	<string>デジタル</string>
 	<key>Dock order</key>
@@ -396,6 +402,8 @@
 	<string>フィルタ</string>
 	<key>Fluted</key>
 	<string>リブ</string>
+	<key>Fluted glass</key>
+	<string>リブガラス</string>
 	<key>Fog</key>
 	<string>霧</string>
 	<key>Follow Hue theme (%@)</key>
@@ -411,6 +419,8 @@
 	<key>Fresh week</key>
 	<string>新しい週</string>
 	<key>Frosted</key>
+	<string>すりガラス</string>
+	<key>Frosted glass</key>
 	<string>すりガラス</string>
 	<key>Get Icon Composer</key>
 	<string>Icon Composer を入手</string>
@@ -554,6 +564,8 @@
 	<string>レシピをインストールしました：%@。</string>
 	<key>Installed the recipe for %@.</key>
 	<string>%@ のレシピをインストールしました。</string>
+	<key>Installs a small helper once (macOS asks for your administrator password). It can only set or remove custom icons of apps in /Applications and ~/Applications.</key>
+	<string>小さなヘルパーを一度だけインストールします（macOS が管理者パスワードを求めます）。ヘルパーにできるのは、/Applications と ~/Applications にあるアプリのカスタムアイコンを設定・削除することだけです。</string>
 	<key>Invert (use the background as the glyph)</key>
 	<string>反転（背景をグリフとして使う）</string>
 	<key>Its settings are deleted. You can add it again from the gallery.</key>
@@ -686,6 +698,8 @@
 	<string>OK</string>
 	<key>OK:</key>
 	<string>OK：</string>
+	<key>Off</key>
+	<string>オフ</string>
 	<key>Off by default: Hue draws every style itself. If you turn this on and Icon Composer is on your Mac (it comes with Xcode, or as a free app from Apple), Hue asks Apple's own tool to draw Clear, Clear Dark, Tinted and Dark. Hue doesn't include or download any Apple tools.</key>
 	<string>デフォルトではオフです。Hue はすべてのスタイルを自分で描画します。これをオンにして、Mac に Icon Composer がある場合（Xcode に付属しているほか、Apple から無料のアプリとしても入手できます）、クリア、クリアダーク、色合い調整、ダークの描画を Apple 純正のツールに任せます。Hue に Apple のツールは含まれておらず、ダウンロードもしません。</string>
 	<key>Off: the theme file holds only the palette. On: the photo is embedded too.</key>
@@ -694,6 +708,8 @@
 	<string>オフライン：%@ 時点のカタログを表示しています。</string>
 	<key>Older styles (Metal)</key>
 	<string>以前のスタイル（メタル）</string>
+	<key>On</key>
+	<string>オン</string>
 	<key>On battery</key>
 	<string>バッテリー駆動</string>
 	<key>On power</key>
@@ -720,6 +736,8 @@
 	<string>アプリ管理の設定を開く…</string>
 	<key>Open Hue</key>
 	<string>Hue を開く</string>
+	<key>Open Login Items settings</key>
+	<string>ログイン項目の設定を開く</string>
 	<key>Open Screen Saver Settings</key>
 	<string>スクリーンセーバの設定を開く</string>
 	<key>Open System Settings</key>
@@ -818,6 +836,8 @@
 	<string>チェックしたアプリで %@ テーマをプレビューします</string>
 	<key>Prism</key>
 	<string>プリズム</string>
+	<key>Prism glass</key>
+	<string>プリズムガラス</string>
 	<key>Public repositories. Hue asks GitHub at most every 30 minutes and caches the counts.</key>
 	<string>公開リポジトリ。Hue が GitHub に問い合わせるのは最大で30分に1回で、数はキャッシュされます。</string>
 	<key>Put %@ on your desktop</key>
@@ -982,6 +1002,8 @@
 	<string>スタイル</string>
 	<key>Suggested: %@%@</key>
 	<string>おすすめ：%@%@</string>
+	<key>Switch Hue on under System Settings › General › Login Items › Allow in the Background</key>
+	<string>システム設定 › 一般 › ログイン項目 › バックグラウンドでの実行を許可 で Hue をオンにしてください</string>
 	<key>Switch this app to the recipe's suggested style</key>
 	<string>このアプリをレシピのおすすめのスタイルにする</string>
 	<key>System</key>
@@ -994,6 +1016,8 @@
 	<string>テスト</string>
 	<key>The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only.</key>
 	<string>ccbar（メニューバーのアプリ）が記録する7日間の使用量。ccbar が必要です。読み込むのはそのローカルファイルだけです。</string>
+	<key>The Hue helper is not available in this build.</key>
+	<string>このビルドでは Hue のヘルパーを使えません。</string>
 	<key>The administrator prompt failed.</key>
 	<string>管理者確認に失敗しました。</string>
 	<key>The download is larger than Hue allows for recipes.</key>
@@ -1002,6 +1026,8 @@
 	<string>ファイルに入るのは色だけで、写真は入りません。</string>
 	<key>The file includes your photo. Share it only if you may share the picture.</key>
 	<string>ファイルに写真が入ります。写真を共有してよい場合だけ共有してください。</string>
+	<key>The helper runs as root, accepts requests only from this copy of Hue (checked by its code signature), and can do nothing but set or remove custom app icons in /Applications and ~/Applications. Uninstall it here at any time.</key>
+	<string>ヘルパーは root 権限で動きます。この Hue からの依頼だけを受け付け（コード署名で確かめます）、/Applications と ~/Applications にあるアプリのカスタムアイコンを設定・削除することしかできません。ここでいつでもアンインストールできます。</string>
 	<key>The hue-helper tool is missing from Hue.app. Reinstall Hue.</key>
 	<string>Hue.app に hue-helper ツールがありません。Hue を再インストールしてください。</string>
 	<key>The output is not JSON.</key>
@@ -1092,6 +1118,8 @@
 	<string>取り消す</string>
 	<key>Undone. Original icons are back.</key>
 	<string>取り消しました。オリジナルのアイコンに戻りました。</string>
+	<key>Uninstall the Hue helper</key>
+	<string>Hue のヘルパーをアンインストール</string>
 	<key>Uninstall this recipe; Hue goes back to automatic separation</key>
 	<string>このレシピをアンインストールし、自動の切り出しに戻す</string>
 	<key>Units</key>
@@ -1128,6 +1156,8 @@
 	<string>%2$@ に「%1$@」を使います。「適用」を押すと書き込まれます。</string>
 	<key>Vertical reeded glass: ribs bend the glyph into stripes.</key>
 	<string>縦のリブガラス：すじがグリフをしま模様に曲げます。</string>
+	<key>Waiting for approval</key>
+	<string>許可待ち</string>
 	<key>Waiting for ccbar…</key>
 	<string>ccbar を待っています…</string>
 	<key>Wallpaper</key>

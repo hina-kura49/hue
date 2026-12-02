@@ -106,6 +106,17 @@ public enum GlassMaterial: String, Codable, CaseIterable, Sendable, Identifiable
         case .photo: L("A photo of yours behind frosted glass.")
         }
     }
+    /// The name of the "Make everything glass" theme. Spelled out per material because the labels already read
+    /// as glass in some languages ("Photo glass", "すりガラス"), so "\(label) glass" would say glass twice.
+    public var glassName: String {
+        switch self {
+        case .frosted: L("Frosted glass")
+        case .fluted: L("Fluted glass")
+        case .prism: L("Prism glass")
+        case .dew: L("Dew glass")
+        case .photo: L("Photo glass")
+        }
+    }
     /// Styles that can use a material.
     public static func supports(_ style: IconStyle) -> Bool { [.clear, .clearDark, .tinted].contains(style) }
 }

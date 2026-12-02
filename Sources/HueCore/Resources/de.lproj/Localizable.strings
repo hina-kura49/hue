@@ -10,8 +10,6 @@
 	<string>%@ / %@ GB</string>
 	<key>%@ GB used</key>
 	<string>%@ GB belegt</string>
-	<key>%@ glass</key>
-	<string>Glas (%@)</string>
 	<key>%@ is selected</key>
 	<string>%@ ist ausgewählt</string>
 	<key>%@ total</key>
@@ -98,6 +96,8 @@
 	<string>Hue Änderungen an Apps erlauben …</string>
 	<key>Allow Hue to change your apps</key>
 	<string>Erlaube Hue, deine Apps zu ändern</string>
+	<key>Allow changing all apps…</key>
+	<string>Ändern aller Apps erlauben …</string>
 	<key>Allow in System Settings…</key>
 	<string>In Systemeinstellungen erlauben …</string>
 	<key>Allowed</key>
@@ -200,6 +200,8 @@
 	<string>Katalog: %@</string>
 	<key>Centered</key>
 	<string>Zentriert</string>
+	<key>Change all apps without a password</key>
+	<string>Alle Apps ohne Passwort ändern</string>
 	<key>Change it in Hue › Settings › Recipes</key>
 	<string>Änderbar unter Hue › Einstellungen › Rezepte</string>
 	<key>Change photo…</key>
@@ -282,6 +284,8 @@
 	<string>Neueste Version und aktuelle Widgets kopieren</string>
 	<key>Could not prepare the icon for %@.</key>
 	<string>Das Symbol für %@ konnte nicht vorbereitet werden.</string>
+	<key>Could not reach the Hue helper: %@</key>
+	<string>Das Hue-Hilfsprogramm ist nicht erreichbar: %@</string>
 	<key>Could not start: %@</key>
 	<string>Start fehlgeschlagen: %@</string>
 	<key>Could not turn on auto re-apply: %@</key>
@@ -322,6 +326,8 @@
 	<string>Schreibtisch-Widgets und Sperrbildschirm im Stil deines Hue-Designs</string>
 	<key>Dew</key>
 	<string>Tau</string>
+	<key>Dew glass</key>
+	<string>Tauglas</string>
 	<key>Digital</key>
 	<string>Digital</string>
 	<key>Dock order</key>
@@ -396,6 +402,8 @@
 	<string>Filter</string>
 	<key>Fluted</key>
 	<string>Geriffelt</string>
+	<key>Fluted glass</key>
+	<string>Riffelglas</string>
 	<key>Fog</key>
 	<string>Nebel</string>
 	<key>Follow Hue theme (%@)</key>
@@ -411,6 +419,8 @@
 	<key>Fresh week</key>
 	<string>Neue Woche</string>
 	<key>Frosted</key>
+	<string>Milchglas</string>
+	<key>Frosted glass</key>
 	<string>Milchglas</string>
 	<key>Get Icon Composer</key>
 	<string>Icon Composer laden</string>
@@ -554,6 +564,8 @@
 	<string>Installierte Rezepte: %@. </string>
 	<key>Installed the recipe for %@.</key>
 	<string>Rezept für %@ installiert.</string>
+	<key>Installs a small helper once (macOS asks for your administrator password). It can only set or remove custom icons of apps in /Applications and ~/Applications.</key>
+	<string>Installiert einmalig ein kleines Hilfsprogramm (macOS fragt nach deinem Administratorpasswort). Es kann nur eigene Symbole von Apps in /Applications und ~/Applications setzen oder entfernen.</string>
 	<key>Invert (use the background as the glyph)</key>
 	<string>Umkehren (Hintergrund als Glyphe)</string>
 	<key>Its settings are deleted. You can add it again from the gallery.</key>
@@ -686,6 +698,8 @@
 	<string>OK</string>
 	<key>OK:</key>
 	<string>OK:</string>
+	<key>Off</key>
+	<string>Aus</string>
 	<key>Off by default: Hue draws every style itself. If you turn this on and Icon Composer is on your Mac (it comes with Xcode, or as a free app from Apple), Hue asks Apple's own tool to draw Clear, Clear Dark, Tinted and Dark. Hue doesn't include or download any Apple tools.</key>
 	<string>Standardmäßig aus: Hue zeichnet jeden Stil selbst. Wenn du dies einschaltest und Icon Composer auf deinem Mac ist (mit Xcode oder als kostenlose App von Apple), lässt Hue Apples eigenes Tool Transparent, Transparent dunkel, Eingefärbt und Dunkel zeichnen. Hue enthält oder lädt keine Apple-Tools.</string>
 	<key>Off: the theme file holds only the palette. On: the photo is embedded too.</key>
@@ -694,6 +708,8 @@
 	<string>Offline: Katalog vom %@ wird angezeigt.</string>
 	<key>Older styles (Metal)</key>
 	<string>Ältere Stile (Metall)</string>
+	<key>On</key>
+	<string>Ein</string>
 	<key>On battery</key>
 	<string>Batteriebetrieb</string>
 	<key>On power</key>
@@ -720,6 +736,8 @@
 	<string>Einstellungen für App-Verwaltung öffnen …</string>
 	<key>Open Hue</key>
 	<string>Hue öffnen</string>
+	<key>Open Login Items settings</key>
+	<string>Anmeldeobjekte öffnen</string>
 	<key>Open Screen Saver Settings</key>
 	<string>Bildschirmschoner-Einstellungen öffnen</string>
 	<key>Open System Settings</key>
@@ -818,6 +836,8 @@
 	<string>Zeigt das Design „%@“ als Vorschau auf den markierten Apps</string>
 	<key>Prism</key>
 	<string>Prisma</string>
+	<key>Prism glass</key>
+	<string>Prismenglas</string>
 	<key>Public repositories. Hue asks GitHub at most every 30 minutes and caches the counts.</key>
 	<string>Öffentliche Repositorys. Hue fragt GitHub höchstens alle 30 Minuten und speichert die Zahlen zwischen.</string>
 	<key>Put %@ on your desktop</key>
@@ -982,6 +1002,8 @@
 	<string>Stil</string>
 	<key>Suggested: %@%@</key>
 	<string>Empfohlen: %@%@</string>
+	<key>Switch Hue on under System Settings › General › Login Items › Allow in the Background</key>
+	<string>Schalte Hue unter Systemeinstellungen › Allgemein › Anmeldeobjekte › Im Hintergrund erlauben ein</string>
 	<key>Switch this app to the recipe's suggested style</key>
 	<string>Diese App auf den vom Rezept empfohlenen Stil umstellen</string>
 	<key>System</key>
@@ -994,6 +1016,8 @@
 	<string>Testen</string>
 	<key>The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only.</key>
 	<string>Die 7-Tage-Nutzung, die die Menüleisten-App ccbar aufzeichnet. Benötigt ccbar; liest nur deren lokale Datei.</string>
+	<key>The Hue helper is not available in this build.</key>
+	<string>Das Hue-Hilfsprogramm ist in diesem Build nicht verfügbar.</string>
 	<key>The administrator prompt failed.</key>
 	<string>Die Administratorabfrage ist fehlgeschlagen.</string>
 	<key>The download is larger than Hue allows for recipes.</key>
@@ -1002,6 +1026,8 @@
 	<string>Die Datei enthält nur die Farben, nicht das Foto.</string>
 	<key>The file includes your photo. Share it only if you may share the picture.</key>
 	<string>Die Datei enthält dein Foto. Teile sie nur, wenn du das Bild teilen darfst.</string>
+	<key>The helper runs as root, accepts requests only from this copy of Hue (checked by its code signature), and can do nothing but set or remove custom app icons in /Applications and ~/Applications. Uninstall it here at any time.</key>
+	<string>Das Hilfsprogramm läuft als root, nimmt nur Anfragen von dieser Kopie von Hue an (geprüft anhand der Codesignatur) und kann nichts anderes, als eigene App-Symbole in /Applications und ~/Applications zu setzen oder zu entfernen. Du kannst es hier jederzeit deinstallieren.</string>
 	<key>The hue-helper tool is missing from Hue.app. Reinstall Hue.</key>
 	<string>Das Tool hue-helper fehlt in Hue.app. Installiere Hue neu.</string>
 	<key>The output is not JSON.</key>
@@ -1092,6 +1118,8 @@
 	<string>Widerrufen</string>
 	<key>Undone. Original icons are back.</key>
 	<string>Widerrufen. Die Originalsymbole sind zurück.</string>
+	<key>Uninstall the Hue helper</key>
+	<string>Hue-Hilfsprogramm deinstallieren</string>
 	<key>Uninstall this recipe; Hue goes back to automatic separation</key>
 	<string>Dieses Rezept deinstallieren; Hue trennt wieder automatisch</string>
 	<key>Units</key>
@@ -1128,6 +1156,8 @@
 	<string>„%@“ wird für %@ verwendet. Klicke auf „Anwenden“, um es zu schreiben.</string>
 	<key>Vertical reeded glass: ribs bend the glyph into stripes.</key>
 	<string>Vertikales Riffelglas: Rippen brechen die Glyphe in Streifen.</string>
+	<key>Waiting for approval</key>
+	<string>Wartet auf Freigabe</string>
 	<key>Waiting for ccbar…</key>
 	<string>Warte auf ccbar …</string>
 	<key>Wallpaper</key>

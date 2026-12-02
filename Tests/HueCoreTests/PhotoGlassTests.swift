@@ -150,4 +150,15 @@ final class PhotoGlassTests: XCTestCase {
         XCTAssertNil(s.tuning); XCTAssertNil(s.material); XCTAssertNil(s.mosaic)
         XCTAssertEqual(Theme.named("glass-fluted")?.make(SampleIcons.render(SampleIcons.all[0], size: 64)).material, .fluted)
     }
+
+    /// "Make everything glass" theme names say glass once ("Photo glass", not "Photo glass glass").
+    func testGlassThemeNamesDoNotRepeatGlass() {
+        TestLanguage.useEnglish()
+        XCTAssertEqual(GlassMaterial.allCases.map { Theme.glass($0).name },
+                       ["Frosted glass", "Fluted glass", "Prism glass", "Dew glass", "Photo glass"])
+        HueL10n.bundle = TestLanguage.bundle(only: "ja")
+        defer { TestLanguage.useEnglish() }
+        XCTAssertEqual(Theme.glass(.photo).name, "写真ガラス")
+        XCTAssertEqual(Theme.glass(.frosted).name, "すりガラス")
+    }
 }

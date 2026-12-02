@@ -182,7 +182,7 @@ struct ContentView: View {
                         .help(m.summary)
                 }
             }
-        } label: { Text(current.map { L("\($0.label) glass") } ?? L("Glass")) }
+        } label: { Text(current.map(\.glassName) ?? L("Glass")) }
         .menuStyle(.button)
         .buttonStyle(.glassPill(selected: selected))
         .fixedSize()
