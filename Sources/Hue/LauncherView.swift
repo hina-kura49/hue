@@ -122,6 +122,17 @@ struct LauncherSetEditor: View {
                         Label(L("Show Home Overlay"), systemImage: "command")
                     }
                 }
+                HStack {
+                    HueButton(unavailable: set.apps.isEmpty ? L("Add apps to this launcher first.") : nil,
+                              help: L("Take this launcher off the desktop and put each of its apps there as its own icon, to drag anywhere. The Home overlay still shows them.")) {
+                        manager.placeAppsSeparately(setID)
+                    } label: { Label(L("Place Apps Separately"), systemImage: "square.grid.3x3.middle.filled") }
+                    if !manager.appIconWidgets(from: setID).isEmpty {
+                        HueButton(help: L("Put this launcher's separate app icons back together in one launcher widget")) {
+                            manager.groupIntoLauncher(setID, look: look)
+                        } label: { Label(L("Group into a Launcher"), systemImage: "square.grid.3x3.fill") }
+                    }
+                }
             }
             Section(L("Name")) {
                 TextField(L("Name"), text: $name, prompt: Text(L("e.g. Dev or Media")))

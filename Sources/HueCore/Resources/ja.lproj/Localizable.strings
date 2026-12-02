@@ -56,6 +56,8 @@
 	<string>ウィジェットを追加</string>
 	<key>Add and approve sources under “Custom data”.</key>
 	<string>「カスタムデータ」でソースを追加して承認してください。</string>
+	<key>Add apps to this launcher first.</key>
+	<string>先にこのランチャーへアプリを入れてください。</string>
 	<key>Add repositories (owner/name) in the widget's settings.</key>
 	<string>ウィジェットの設定でリポジトリ（owner/name）を追加してください。</string>
 	<key>Add to Desktop</key>
@@ -68,6 +70,8 @@
 	<string>変更後</string>
 	<key>After app updates</key>
 	<string>アプリのアップデート後</string>
+	<key>All app icons</key>
+	<string>すべてのアプリのアイコン</string>
 	<key>All day</key>
 	<string>終日</string>
 	<key>All green</key>
@@ -90,6 +94,10 @@
 	<string>アナログ</string>
 	<key>Another app already uses this shortcut.</key>
 	<string>ほかのアプリがこのショートカットを使っています。</string>
+	<key>App</key>
+	<string>アプリ</string>
+	<key>App Icon</key>
+	<string>アプリのアイコン</string>
 	<key>App Launcher</key>
 	<string>アプリランチャー</string>
 	<key>App Management</key>
@@ -190,6 +198,10 @@
 	<string>プレビューを確認</string>
 	<key>Chess club</key>
 	<string>チェスクラブ</string>
+	<key>Choose</key>
+	<string>選ぶ</string>
+	<key>Choose App…</key>
+	<string>アプリを選ぶ…</string>
 	<key>Choose a picture in Hue › Desktop Widgets.</key>
 	<string>Hue › デスクトップウィジェット で写真を選んでください。</string>
 	<key>Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).</key>
@@ -310,6 +322,8 @@
 	<string>完了</string>
 	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
 	<string>完了しました。アイコンが変わりました。「すべて元に戻す」でいつでもオリジナルに戻せます。</string>
+	<key>Drag an app icon on the desktop to move it. Drop apps from Finder or the Dock on this window to add more.</key>
+	<string>デスクトップのアイコンはドラッグで動かせます。Finder や Dock からこのウインドウへアプリをドロップすると、アイコンが増えます。</string>
 	<key>Drag to reorder</key>
 	<string>ドラッグで並べ替え</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
@@ -416,6 +430,8 @@
 	<string>グラデーション</string>
 	<key>Grid</key>
 	<string>グリッド</string>
+	<key>Group into a Launcher</key>
+	<string>ランチャーにまとめる</string>
 	<key>H:%lld°  L:%lld°</key>
 	<string>最高%lld°  最低%lld°</string>
 	<key>Hidden while locked</key>
@@ -584,6 +600,8 @@
 	<string>再適用が必要</string>
 	<key>New Launcher</key>
 	<string>新規ランチャー</string>
+	<key>No app</key>
+	<string>アプリがありません</string>
 	<key>No app selected</key>
 	<string>アプリが選択されていません</string>
 	<key>No apps match “%@”</key>
@@ -646,6 +664,8 @@
 	<string>デスクトップ上</string>
 	<key>On: widgets sit below the desktop icons and ignore the mouse. Off: they sit above the icons and can be clicked.</key>
 	<string>オン：ウィジェットはデスクトップのアイコンの下に置かれ、マウス操作を受け付けません。オフ：アイコンの上に置かれ、クリックできます。</string>
+	<key>One app on its own: click to open, drag it anywhere on the desktop.</key>
+	<string>アプリを 1 つずつ置きます。クリックで開き、デスクトップの好きな場所へドラッグできます。</string>
 	<key>Only approve commands you understand.</key>
 	<string>内容を理解しているコマンドだけを承認してください。</string>
 	<key>Only apps Hue can change</key>
@@ -714,6 +734,8 @@
 	<string>画像ファイルを選択</string>
 	<key>Picture</key>
 	<string>画像</string>
+	<key>Place Apps Separately</key>
+	<string>アプリをばらばらに置く</string>
 	<key>Plate tint</key>
 	<string>プレートの色合い</string>
 	<key>Position</key>
@@ -754,6 +776,8 @@
 	<string>このアプリのアイコンをオリジナルに戻す</string>
 	<key>Put this launcher on your desktop with the look above</key>
 	<string>上で選んだ見た目で、このランチャーをデスクトップに置く</string>
+	<key>Put this launcher's separate app icons back together in one launcher widget</key>
+	<string>ばらばらに置いたこのランチャーのアイコンを、1 つのランチャーのウィジェットにまとめ直します</string>
 	<key>Quick start</key>
 	<string>クイックスタート</string>
 	<key>Quit</key>
@@ -778,6 +802,8 @@
 	<string>スクリーンセーバを削除</string>
 	<key>Remove Widget</key>
 	<string>ウィジェットを削除</string>
+	<key>Remove from Desktop</key>
+	<string>デスクトップから外す</string>
 	<key>Remove from Launcher</key>
 	<string>ランチャーから外す</string>
 	<key>Remove image</key>
@@ -916,6 +942,8 @@
 	<string>システム設定 › スクリーンセーバ</string>
 	<key>System: macOS doesn't let any app change its icon</key>
 	<string>システム：macOS では、どのアプリもこのアイコンを変更できません</string>
+	<key>Take this launcher off the desktop and put each of its apps there as its own icon, to drag anywhere. The Home overlay still shows them.</key>
+	<string>このランチャーをデスクトップから外し、中のアプリを 1 つずつ別のアイコンとして置きます。どれも好きな場所へドラッグできます。ホーム画面には今までどおり出ます。</string>
 	<key>Test</key>
 	<string>テスト</string>
 	<key>The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only.</key>

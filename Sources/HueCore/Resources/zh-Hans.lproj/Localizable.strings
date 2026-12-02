@@ -56,6 +56,8 @@
 	<string>添加小组件</string>
 	<key>Add and approve sources under “Custom data”.</key>
 	<string>在“自定数据”中添加并批准来源。</string>
+	<key>Add apps to this launcher first.</key>
+	<string>请先向此启动器添加应用。</string>
 	<key>Add repositories (owner/name) in the widget's settings.</key>
 	<string>在小组件设置中添加仓库（owner/name）。</string>
 	<key>Add to Desktop</key>
@@ -68,6 +70,8 @@
 	<string>之后</string>
 	<key>After app updates</key>
 	<string>App 更新后</string>
+	<key>All app icons</key>
+	<string>所有应用图标</string>
 	<key>All day</key>
 	<string>全天</string>
 	<key>All green</key>
@@ -90,6 +94,10 @@
 	<string>指针</string>
 	<key>Another app already uses this shortcut.</key>
 	<string>其他应用已在使用此快捷键。</string>
+	<key>App</key>
+	<string>应用</string>
+	<key>App Icon</key>
+	<string>应用图标</string>
 	<key>App Launcher</key>
 	<string>应用启动器</string>
 	<key>App Management</key>
@@ -190,6 +198,10 @@
 	<string>检查预览</string>
 	<key>Chess club</key>
 	<string>国际象棋俱乐部</string>
+	<key>Choose</key>
+	<string>选择</string>
+	<key>Choose App…</key>
+	<string>选择应用…</string>
 	<key>Choose a picture in Hue › Desktop Widgets.</key>
 	<string>请在 Hue ›“桌面小组件”中选取图片。</string>
 	<key>Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).</key>
@@ -310,6 +322,8 @@
 	<string>完成</string>
 	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
 	<string>完成。你的图标已更改。随时可用“全部恢复”换回原始图标。</string>
+	<key>Drag an app icon on the desktop to move it. Drop apps from Finder or the Dock on this window to add more.</key>
+	<string>在桌面上拖动应用图标即可移动。将应用从 Finder 或程序坞拖到此窗口即可添加更多。</string>
 	<key>Drag to reorder</key>
 	<string>拖移以重新排序</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
@@ -416,6 +430,8 @@
 	<string>渐变</string>
 	<key>Grid</key>
 	<string>网格</string>
+	<key>Group into a Launcher</key>
+	<string>合并为启动器</string>
 	<key>H:%lld°  L:%lld°</key>
 	<string>最高 %lld°  最低 %lld°</string>
 	<key>Hidden while locked</key>
@@ -584,6 +600,8 @@
 	<string>需重新应用</string>
 	<key>New Launcher</key>
 	<string>新建启动器</string>
+	<key>No app</key>
+	<string>无应用</string>
 	<key>No app selected</key>
 	<string>未选择 App</string>
 	<key>No apps match “%@”</key>
@@ -646,6 +664,8 @@
 	<string>在你的桌面上</string>
 	<key>On: widgets sit below the desktop icons and ignore the mouse. Off: they sit above the icons and can be clicked.</key>
 	<string>打开：小组件位于桌面图标下方，不响应鼠标。关闭：小组件位于图标上方，可以点按。</string>
+	<key>One app on its own: click to open, drag it anywhere on the desktop.</key>
+	<string>单独一个应用：点按即可打开，可拖到桌面任意位置。</string>
 	<key>Only approve commands you understand.</key>
 	<string>请只批准你理解的命令。</string>
 	<key>Only apps Hue can change</key>
@@ -714,6 +734,8 @@
 	<string>选取图像文件</string>
 	<key>Picture</key>
 	<string>图片</string>
+	<key>Place Apps Separately</key>
+	<string>分开放置应用</string>
 	<key>Plate tint</key>
 	<string>底板色调</string>
 	<key>Position</key>
@@ -754,6 +776,8 @@
 	<string>恢复此 App 的原始图标</string>
 	<key>Put this launcher on your desktop with the look above</key>
 	<string>以上方选择的外观将此启动器放到桌面</string>
+	<key>Put this launcher's separate app icons back together in one launcher widget</key>
+	<string>把此启动器分开的应用图标重新合并到一个启动器小组件中</string>
 	<key>Quick start</key>
 	<string>快速开始</string>
 	<key>Quit</key>
@@ -778,6 +802,8 @@
 	<string>移除屏幕保护程序</string>
 	<key>Remove Widget</key>
 	<string>移除小组件</string>
+	<key>Remove from Desktop</key>
+	<string>从桌面移除</string>
 	<key>Remove from Launcher</key>
 	<string>从启动器中移除</string>
 	<key>Remove image</key>
@@ -916,6 +942,8 @@
 	<string>“系统设置”›“屏幕保护程序”</string>
 	<key>System: macOS doesn't let any app change its icon</key>
 	<string>系统：macOS 不允许任何 App 更改其图标</string>
+	<key>Take this launcher off the desktop and put each of its apps there as its own icon, to drag anywhere. The Home overlay still shows them.</key>
+	<string>将此启动器从桌面移除，并把其中每个应用作为单独的图标放到桌面上，可随意拖动。主屏幕叠层仍会显示它们。</string>
 	<key>Test</key>
 	<string>测试</string>
 	<key>The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only.</key>

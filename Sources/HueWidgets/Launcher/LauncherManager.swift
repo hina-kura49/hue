@@ -72,6 +72,98 @@ public extension DesktopWidgetManager {
         return place(inst)
     }
 
+    // MARK: Single app icons
+
+    /// App icon widgets that were split from a set.
+    func appIconWidgets(from setID: UUID) -> [WidgetInstance] {
+        board.widgets.filter { $0.kind == AppIconWidget.kind && AppIconOptions($0.options).set == setID }
+    }
+
+    /// The icon size and names every app icon uses (those of the first one, else the defaults).
+    var appIconStyle: (iconSize: Double, label: Bool) {
+        let o = board.widgets.first { $0.kind == AppIconWidget.kind }.map { AppIconOptions($0.options) } ?? AppIconOptions(app: "")
+        return (o.iconSize, o.label)
+    }
+
+    /// Puts one app icon per app on the desktop, in free spots, in the same style as the other app icons.
+    @discardableResult
+    func addAppIcons(_ paths: [String]) -> [WidgetInstance] {
+        let style = appIconStyle
+        return paths.filter { !$0.isEmpty }.map { path in
+            let o = AppIconOptions(app: path, iconSize: style.iconSize, label: style.label)
+            var inst = WidgetInstance(kind: AppIconWidget.kind, size: .small, options: o.dictionary)
+            inst.customSize = AppIconGeometry(o).size
+            return place(inst)
+        }
+    }
+
+    /// Asks for apps with an open panel and puts each on the desktop as its own icon.
+    @discardableResult
+    func chooseAppIcons() -> [WidgetInstance] {
+        guard let urls = chooseAppURLs() else { return [] }
+        return addAppIcons(urls.map(\.path))
+    }
+
+    /// Changes the icon size and names of every app icon, so they stay alike.
+    func setAppIconStyle(iconSize: Double, label: Bool) {
+        for i in board.widgets.indices where board.widgets[i].kind == AppIconWidget.kind {
+            var o = AppIconOptions(board.widgets[i].options)
+            o = AppIconOptions(app: o.app, iconSize: iconSize, label: label, set: o.set)
+            board.widgets[i].options.merge(o.dictionary) { _, new in new }
+        }
+        launchersChanged()
+    }
+
+    /// Changes which app an app icon opens.
+    func setApp(_ path: String, for widget: UUID) {
+        guard let i = board.widgets.firstIndex(where: { $0.id == widget }) else { return }
+        board.widgets[i].options[AppIconOptions.appKey] = path
+        launchersChanged()
+    }
+
+    /// "Place Apps Separately": the set's launcher widgets leave the desktop and each app becomes its own icon,
+    /// laid out like the launcher's grid from where the (first) launcher widget was. The set itself stays, so
+    /// the Home overlay still shows its apps and the icons can be grouped again.
+    @discardableResult
+    func placeAppsSeparately(_ setID: UUID) -> [WidgetInstance] {
+        guard let set = launcherSet(setID) else { return [] }
+        let launcher = launcherWidgets(for: setID).first
+        let key = launcher?.display ?? NSScreen.main?.displayKey ?? "main"
+        let screen = NSScreen.screens.first { $0.displayKey == key } ?? NSScreen.main
+        let origin = launcher?.placements[key] ?? WidgetPlacement(x: 24, y: 24)
+        let placements = AppIconLayout.placements(for: set, origin: origin, visible: screen?.visibleFrame.size)
+        board.widgets.removeAll { $0.kind == LauncherWidget.kind && $0.options[LauncherWidget.setKey] == setID.uuidString }
+        board.widgets.removeAll { $0.kind == AppIconWidget.kind && AppIconOptions($0.options).set == setID }
+        let added = zip(AppIconLayout.options(for: set), placements).map { o, p in
+            var inst = WidgetInstance(kind: AppIconWidget.kind, size: .small, options: o.dictionary, placements: [key: p], display: key)
+            inst.customSize = AppIconGeometry(o).size
+            return inst
+        }
+        board.widgets.append(contentsOf: added)
+        launchersChanged()
+        return added
+    }
+
+    /// "Group into a Launcher": the icons split from the set leave the desktop and one launcher widget takes
+    /// their place (at the first icon's position).
+    @discardableResult
+    func groupIntoLauncher(_ setID: UUID, look: LauncherLook = .default) -> WidgetInstance? {
+        guard let set = launcherSet(setID) else { return nil }
+        let icons = appIconWidgets(from: setID)
+        board.widgets.removeAll { icons.map(\.id).contains($0.id) }
+        var inst = WidgetInstance(kind: LauncherWidget.kind, size: .medium,
+                                  options: [LauncherWidget.setKey: set.id.uuidString, LauncherLook.optionKey: look.rawValue])
+        inst.customSize = LauncherGeometry(set: set, look: look).size
+        if let first = icons.first, let key = first.display, let p = first.placements[key] {
+            inst.display = key
+            inst.placements[key] = p
+            board.widgets.append(inst)
+            launchersChanged()
+            return inst
+        }
+        return place(inst)
+    }
+
     func setLauncherHotkey(_ setting: HotkeySetting) {
         board.launcherHotkey = setting
         save()
@@ -86,14 +178,19 @@ public extension DesktopWidgetManager {
 
     /// Asks for apps with an open panel (from a widget's menu).
     func chooseApps(for id: UUID, at index: Int? = nil) {
+        guard let urls = chooseAppURLs() else { return }
+        insertApps(urls.map(\.path), into: id, at: index)
+    }
+
+    private func chooseAppURLs() -> [URL]? {
         NSApp.activate(ignoringOtherApps: true)
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.application]
         panel.allowsMultipleSelection = true
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
         panel.prompt = L("Add")
-        guard panel.runModal() == .OK else { return }
-        insertApps(panel.urls.map(\.path), into: id, at: index)
+        guard panel.runModal() == .OK, !panel.urls.isEmpty else { return nil }
+        return panel.urls
     }
 
     // MARK: Internals
@@ -103,17 +200,25 @@ public extension DesktopWidgetManager {
         refreshWindows()
     }
 
-    /// Launcher widgets are exactly as big as their grid.
+    /// Launcher widgets are exactly as big as their grid, app icons as their icon and name.
     internal func syncLauncherSizes() {
         for i in board.widgets.indices where board.widgets[i].kind == LauncherWidget.kind {
             let set = launcherSet(for: board.widgets[i]) ?? LauncherSet(name: "")
             let look = LauncherLook(option: board.widgets[i].options[LauncherLook.optionKey])
             board.widgets[i].customSize = LauncherGeometry(set: set, look: look).size
         }
+        for i in board.widgets.indices where board.widgets[i].kind == AppIconWidget.kind {
+            board.widgets[i].customSize = AppIconGeometry(AppIconOptions(board.widgets[i].options)).size
+        }
     }
 
     internal func launcherActions(for inst: WidgetInstance) -> LauncherActions {
         var a = LauncherActions()
+        if inst.kind == AppIconWidget.kind {
+            let widget = inst.id
+            a.removeWidget = { [weak self] in self?.remove(widget) }
+            return a
+        }
         guard inst.kind == LauncherWidget.kind, let set = launcherSet(for: inst) else { return a }
         let id = set.id, widget = inst.id
         a.insert = { [weak self] paths, index in self?.insertApps(paths, into: id, at: index) }

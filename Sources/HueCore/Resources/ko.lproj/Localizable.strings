@@ -56,6 +56,8 @@
 	<string>위젯 추가</string>
 	<key>Add and approve sources under “Custom data”.</key>
 	<string>‘사용자 설정 데이터’에서 소스를 추가하고 승인하십시오.</string>
+	<key>Add apps to this launcher first.</key>
+	<string>먼저 이 런처에 앱을 추가하세요.</string>
 	<key>Add repositories (owner/name) in the widget's settings.</key>
 	<string>위젯 설정에서 저장소(owner/name)를 추가하십시오.</string>
 	<key>Add to Desktop</key>
@@ -68,6 +70,8 @@
 	<string>이후</string>
 	<key>After app updates</key>
 	<string>앱 업데이트 후</string>
+	<key>All app icons</key>
+	<string>모든 앱 아이콘</string>
 	<key>All day</key>
 	<string>하루 종일</string>
 	<key>All green</key>
@@ -90,6 +94,10 @@
 	<string>아날로그</string>
 	<key>Another app already uses this shortcut.</key>
 	<string>다른 앱이 이미 이 단축키를 사용 중입니다.</string>
+	<key>App</key>
+	<string>앱</string>
+	<key>App Icon</key>
+	<string>앱 아이콘</string>
 	<key>App Launcher</key>
 	<string>앱 런처</string>
 	<key>App Management</key>
@@ -190,6 +198,10 @@
 	<string>미리보기 확인</string>
 	<key>Chess club</key>
 	<string>체스 동호회</string>
+	<key>Choose</key>
+	<string>선택</string>
+	<key>Choose App…</key>
+	<string>앱 선택…</string>
 	<key>Choose a picture in Hue › Desktop Widgets.</key>
 	<string>Hue › 데스크탑 위젯에서 사진을 선택하십시오.</string>
 	<key>Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).</key>
@@ -310,6 +322,8 @@
 	<string>완료</string>
 	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
 	<string>완료되었습니다. 아이콘이 변경되었습니다. 언제든지 ‘모두 복원’으로 원본을 되돌릴 수 있습니다.</string>
+	<key>Drag an app icon on the desktop to move it. Drop apps from Finder or the Dock on this window to add more.</key>
+	<string>데스크탑의 앱 아이콘을 드래그해 옮기세요. Finder나 Dock에서 이 윈도우로 앱을 끌어다 놓으면 더 추가됩니다.</string>
 	<key>Drag to reorder</key>
 	<string>드래그하여 순서 변경</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
@@ -416,6 +430,8 @@
 	<string>그라디언트</string>
 	<key>Grid</key>
 	<string>격자</string>
+	<key>Group into a Launcher</key>
+	<string>런처로 묶기</string>
 	<key>H:%lld°  L:%lld°</key>
 	<string>최고 %lld°  최저 %lld°</string>
 	<key>Hidden while locked</key>
@@ -584,6 +600,8 @@
 	<string>재적용 필요</string>
 	<key>New Launcher</key>
 	<string>새 런처</string>
+	<key>No app</key>
+	<string>앱 없음</string>
 	<key>No app selected</key>
 	<string>선택된 앱 없음</string>
 	<key>No apps match “%@”</key>
@@ -646,6 +664,8 @@
 	<string>데스크탑에 있음</string>
 	<key>On: widgets sit below the desktop icons and ignore the mouse. Off: they sit above the icons and can be clicked.</key>
 	<string>켬: 위젯이 데스크탑 아이콘 아래에 놓이고 마우스를 무시합니다. 끔: 아이콘 위에 놓이며 클릭할 수 있습니다.</string>
+	<key>One app on its own: click to open, drag it anywhere on the desktop.</key>
+	<string>앱 하나만 따로: 클릭하면 열리고, 데스크탑 어디로든 드래그할 수 있습니다.</string>
 	<key>Only approve commands you understand.</key>
 	<string>이해하는 명령만 승인하십시오.</string>
 	<key>Only apps Hue can change</key>
@@ -714,6 +734,8 @@
 	<string>이미지 파일 선택</string>
 	<key>Picture</key>
 	<string>사진</string>
+	<key>Place Apps Separately</key>
+	<string>앱을 따로따로 놓기</string>
 	<key>Plate tint</key>
 	<string>판 색조</string>
 	<key>Position</key>
@@ -754,6 +776,8 @@
 	<string>이 앱의 원본 아이콘 되돌리기</string>
 	<key>Put this launcher on your desktop with the look above</key>
 	<string>위에서 고른 모양으로 이 런처를 데스크탑에 놓기</string>
+	<key>Put this launcher's separate app icons back together in one launcher widget</key>
+	<string>따로 놓은 이 런처의 아이콘을 하나의 런처 위젯으로 다시 모읍니다</string>
 	<key>Quick start</key>
 	<string>빠른 시작</string>
 	<key>Quit</key>
@@ -778,6 +802,8 @@
 	<string>화면 보호기 제거</string>
 	<key>Remove Widget</key>
 	<string>위젯 제거</string>
+	<key>Remove from Desktop</key>
+	<string>데스크탑에서 제거</string>
 	<key>Remove from Launcher</key>
 	<string>런처에서 제거</string>
 	<key>Remove image</key>
@@ -916,6 +942,8 @@
 	<string>시스템 설정 › 화면 보호기</string>
 	<key>System: macOS doesn't let any app change its icon</key>
 	<string>시스템: macOS는 어떤 앱도 이 앱의 아이콘을 변경할 수 없게 합니다</string>
+	<key>Take this launcher off the desktop and put each of its apps there as its own icon, to drag anywhere. The Home overlay still shows them.</key>
+	<string>이 런처를 데스크탑에서 빼고, 안의 앱을 각각 따로 아이콘으로 놓습니다. 원하는 곳으로 드래그할 수 있습니다. 홈 오버레이에는 계속 표시됩니다.</string>
 	<key>Test</key>
 	<string>테스트</string>
 	<key>The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only.</key>

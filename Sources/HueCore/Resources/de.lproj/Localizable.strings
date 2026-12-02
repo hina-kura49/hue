@@ -56,6 +56,8 @@
 	<string>Widget hinzufügen</string>
 	<key>Add and approve sources under “Custom data”.</key>
 	<string>Füge Quellen unter „Eigene Daten“ hinzu und gib sie frei.</string>
+	<key>Add apps to this launcher first.</key>
+	<string>Füge diesem Launcher zuerst Apps hinzu.</string>
 	<key>Add repositories (owner/name) in the widget's settings.</key>
 	<string>Füge Repositorys (owner/name) in den Widget-Einstellungen hinzu.</string>
 	<key>Add to Desktop</key>
@@ -68,6 +70,8 @@
 	<string>Nachher</string>
 	<key>After app updates</key>
 	<string>Nach App-Updates</string>
+	<key>All app icons</key>
+	<string>Alle App-Symbole</string>
 	<key>All day</key>
 	<string>Ganztägig</string>
 	<key>All green</key>
@@ -90,6 +94,10 @@
 	<string>Analog</string>
 	<key>Another app already uses this shortcut.</key>
 	<string>Eine andere App verwendet diesen Kurzbefehl bereits.</string>
+	<key>App</key>
+	<string>App</string>
+	<key>App Icon</key>
+	<string>App-Symbol</string>
 	<key>App Launcher</key>
 	<string>App-Launcher</string>
 	<key>App Management</key>
@@ -190,6 +198,10 @@
 	<string>Vorschau prüfen</string>
 	<key>Chess club</key>
 	<string>Schachklub</string>
+	<key>Choose</key>
+	<string>Auswählen</string>
+	<key>Choose App…</key>
+	<string>App auswählen …</string>
 	<key>Choose a picture in Hue › Desktop Widgets.</key>
 	<string>Wähle ein Bild unter Hue › Schreibtisch-Widgets.</string>
 	<key>Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).</key>
@@ -310,6 +322,8 @@
 	<string>Fertig</string>
 	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
 	<string>Fertig. Deine Symbole sind geändert. „Alle wiederherstellen“ holt die Originale jederzeit zurück.</string>
+	<key>Drag an app icon on the desktop to move it. Drop apps from Finder or the Dock on this window to add more.</key>
+	<string>Ziehe ein App-Symbol auf dem Schreibtisch, um es zu verschieben. Ziehe Apps aus dem Finder oder Dock auf dieses Fenster, um weitere hinzuzufügen.</string>
 	<key>Drag to reorder</key>
 	<string>Zum Sortieren ziehen</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
@@ -416,6 +430,8 @@
 	<string>Verlauf</string>
 	<key>Grid</key>
 	<string>Raster</string>
+	<key>Group into a Launcher</key>
+	<string>Zu einem Launcher zusammenfassen</string>
 	<key>H:%lld°  L:%lld°</key>
 	<string>H:%lld°  T:%lld°</string>
 	<key>Hidden while locked</key>
@@ -584,6 +600,8 @@
 	<string>Neu anwenden nötig</string>
 	<key>New Launcher</key>
 	<string>Neuer Launcher</string>
+	<key>No app</key>
+	<string>Keine App</string>
 	<key>No app selected</key>
 	<string>Keine App ausgewählt</string>
 	<key>No apps match “%@”</key>
@@ -646,6 +664,8 @@
 	<string>Auf dem Schreibtisch</string>
 	<key>On: widgets sit below the desktop icons and ignore the mouse. Off: they sit above the icons and can be clicked.</key>
 	<string>Ein: Widgets liegen unter den Schreibtischsymbolen und ignorieren die Maus. Aus: Sie liegen über den Symbolen und sind anklickbar.</string>
+	<key>One app on its own: click to open, drag it anywhere on the desktop.</key>
+	<string>Eine einzelne App: Klicken zum Öffnen, frei auf dem Schreibtisch verschieben.</string>
 	<key>Only approve commands you understand.</key>
 	<string>Gib nur Befehle frei, die du verstehst.</string>
 	<key>Only apps Hue can change</key>
@@ -714,6 +734,8 @@
 	<string>Bilddatei wählen</string>
 	<key>Picture</key>
 	<string>Bild</string>
+	<key>Place Apps Separately</key>
+	<string>Apps einzeln ablegen</string>
 	<key>Plate tint</key>
 	<string>Plattentönung</string>
 	<key>Position</key>
@@ -754,6 +776,8 @@
 	<string>Originalsymbol dieser App zurückholen</string>
 	<key>Put this launcher on your desktop with the look above</key>
 	<string>Diesen Launcher mit dem oben gewählten Aussehen auf den Schreibtisch legen</string>
+	<key>Put this launcher's separate app icons back together in one launcher widget</key>
+	<string>Fasst die einzelnen App-Symbole dieses Launchers wieder in einem Launcher-Widget zusammen</string>
 	<key>Quick start</key>
 	<string>Schnellstart</string>
 	<key>Quit</key>
@@ -778,6 +802,8 @@
 	<string>Bildschirmschoner entfernen</string>
 	<key>Remove Widget</key>
 	<string>Widget entfernen</string>
+	<key>Remove from Desktop</key>
+	<string>Vom Schreibtisch entfernen</string>
 	<key>Remove from Launcher</key>
 	<string>Aus dem Launcher entfernen</string>
 	<key>Remove image</key>
@@ -916,6 +942,8 @@
 	<string>Systemeinstellungen › Bildschirmschoner</string>
 	<key>System: macOS doesn't let any app change its icon</key>
 	<string>System: macOS erlaubt keiner App, ihr Symbol zu ändern</string>
+	<key>Take this launcher off the desktop and put each of its apps there as its own icon, to drag anywhere. The Home overlay still shows them.</key>
+	<string>Entfernt diesen Launcher vom Schreibtisch und legt jede seiner Apps als eigenes Symbol dort ab, das du frei verschieben kannst. Die Home-Ansicht zeigt sie weiterhin.</string>
 	<key>Test</key>
 	<string>Testen</string>
 	<key>The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only.</key>

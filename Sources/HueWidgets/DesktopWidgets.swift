@@ -308,6 +308,7 @@ public final class DesktopWidgetManager: ObservableObject {
     @discardableResult
     public func add(_ kind: String) async -> WidgetInstance? {
         if kind == LauncherWidget.kind { return addLauncherWidget() }
+        if kind == AppIconWidget.kind { return chooseAppIcons().last }
         guard let inst = registry.makeInstance(kind), let module = registry.widget(kind) else { return nil }
         let placed = place(inst)
         if !demoMode, let problem = await module.prepare(context(for: placed)) { lastMessage = problem }

@@ -111,6 +111,11 @@ and out of the mouse's way; turn it off to put them above the icons. Each widget
 | ccbar usage | The 7-day usage [ccbar](https://github.com/hina-kura49/ccbar) records | Reads `~/Library/Caches/ccbar/state.json`; no credentials |
 | Custom (JSON) | A number, gauge, label or bar chart | A command or https URL you add and approve |
 
+Want each app on its own instead of in one grid? **Place Apps Separately** in a launcher's settings swaps its widget
+for one **App Icon** per app, laid out like the grid, and each icon can then be dragged anywhere on its own, like the
+icons macOS puts on the desktop. The Home overlay still shows the launcher's apps, and **Group into a Launcher** puts
+them back together. Dropping apps from Finder or the Dock on the Widgets window adds single app icons too.
+
 Widgets are drawn by Hue itself (not WidgetKit), with SwiftUI's Liquid Glass on macOS 26 and a behind-window blur on
 earlier versions. They run while Hue is open; Hue keeps running when you close its window as long as widgets are on
 the desktop. Want another widget? See [docs/widgets.md](docs/widgets.md) — a widget is one small Swift file, or a

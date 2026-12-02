@@ -213,6 +213,7 @@ public struct WidgetRegistry: Sendable {
             AnyHueWidget(CCBarWidget()),
             AnyHueWidget(CommandWidget()),
             AnyHueWidget(LauncherWidget()),
+            AnyHueWidget(AppIconWidget()),
         ])
     }()
 }
