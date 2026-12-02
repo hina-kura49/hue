@@ -10,7 +10,7 @@ struct PrivilegedHelperSettings: View {
     var body: some View {
         if state != .unavailable {
             LabeledContent("Change all apps without a password") {
-                Text(state == .installed ? "On" : state == .needsApproval ? "Waiting for approval" : "Off")
+                Text(state == .installed ? L("On") : state == .needsApproval ? L("Waiting for approval") : L("Off"))
                     .foregroundStyle(state == .installed ? .green : .secondary)
             }
             switch state {

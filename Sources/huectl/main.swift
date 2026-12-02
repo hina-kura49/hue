@@ -13,18 +13,30 @@ func usage() -> Never {
       backdrop --out FILE [--bg wallpaper|light|dark] [--styles S,S] [--engines apple,hue] [--title T] [--reference IMG] APP...
                                              Styles composited on a backdrop, to judge transparency
       theme   --theme ID --out FILE APP...   Before/after grid for a theme (\(Theme.all.map(\.id).joined(separator: ", ")))
-      render  --style S [--color HEX] [--color2 HEX] --out FILE APP
+      render  --style S [--color HEX] [--color2 HEX] [--material M] --out FILE APP
       apply   --style S [--color HEX] [--color2 HEX] APP...
       apply-theme --theme ID APP...
       restore APP...  |  restore-all  |  reapply-all  |  status  |  restart-dock
       version                                Print the version
-      samples --out DIR                      Write the fictional sample app icons used in Hue's screenshots
+      samples --out DIR [--hard]             Write the fictional sample app icons used in Hue's screenshots
+                                             (--hard: icons that need a recipe)
       quality APP...                         Glass quality score per app (how well Clear styles will work)
       import-image [--mode fit|glyph] [--padding 0.12] --style S --out FILE IMAGE
                                              Preview an imported image as an app's icon
+      recipe-check FILE...                   Validate recipe JSON files against the recipe schema
+      recipe-sheet --out FILE --recipes DIR [--styles S,S] APP...
+                                             Auto vs. recipe-tuned glass, with quality scores
+      materials --out FILE [--style S] [--photo IMG|sample:KIND] [--bg B] APP...
+                                             Every glass material on a backdrop
+      photo-theme --out FILE --photo IMG|sample:KIND [--count 5] [--name N] APP...
+                                             Palette from a photo and the theme variants it makes
+      mosaic --out FILE --photo IMG|sample:KIND APP...
+                                             One photo sliced across the apps' plates, as a Dock strip
+      dock-order                             Print the apps in the Dock, in order (read-only)
       app-management                         Check whether macOS lets this process modify apps
       helper-script APP                      Print the admin script Hue would run (no changes)
       watcher enable EXE | disable | status  Manage the auto re-apply login item (EXE = Hue.app/Contents/MacOS/Hue)
+    --recipe FILE        Use a recipe's glyph tuning (quality, glyph, render)
     --engine apple|hue   Liquid Glass styles: Hue's own renderer (default), or Apple's Icon Composer if you installed it
     Root-owned apps are changed through the macOS administrator prompt (you type your password there).
     APP is a bundle path, a name found in /Applications or ~/Applications, or an icon image file (.png/.svg/.icns…).
@@ -44,6 +56,13 @@ func option(_ name: String) -> String? {
 let store = IconStore()
 // --engine apple opts in to Apple's Icon Composer when it is installed (default: Hue's own renderer).
 if let e = option("--engine") { IconRenderer.engine = IconRenderer.Engine(rawValue: e) ?? .hue }
+// --recipe FILE: use a recipe's glyph tuning (quality, glyph, render).
+let recipeArg: Recipe? = {
+    guard let f = option("--recipe") else { return nil }
+    do { return try Recipe.decode(Data(contentsOf: URL(fileURLWithPath: f))) } catch {
+        fputs("\(error.localizedDescription)\n", stderr); exit(1)
+    }
+}()
 let light = args.contains("--light")
 args.removeAll { $0 == "--light" }
 
@@ -63,9 +82,20 @@ func resolveApp(_ s: String) -> AppEntry {
 func settingsFromOptions() -> IconSettings {
     guard let st = option("--style"), let style = IconStyle(rawValue: st) else { usage() }
     var s = IconSettings(style: style)
+    s.tuning = recipeArg?.tuning(for: style)
+    if let m = option("--material") { s.material = GlassMaterial(rawValue: m) }
     if let c = option("--color") { s.primary = RGBA(hex: c) }
     if let c = option("--color2") { s.secondary = RGBA(hex: c) }
     return s
+}
+
+/// Stores a photo (a file, or "sample:dusk|lagoon|bloom") in Hue's image folder and returns its name.
+/// Set HUE_SUPPORT_DIR to keep demo photos away from your real Hue data.
+func storePhoto(_ arg: String) throws -> String {
+    if arg.hasPrefix("sample:"), let kind = SamplePhotos.Kind(rawValue: String(arg.dropFirst(7))) {
+        return try CustomImageStore.shared.store(SamplePhotos.render(kind), maxPixels: Mosaic.maxPhotoPixels)
+    }
+    return try CustomImageStore.shared.importImage(at: URL(fileURLWithPath: arg), maxPixels: Mosaic.maxPhotoPixels)
 }
 
 func report(_ failures: [String: Error]) {
@@ -200,16 +230,25 @@ case "version", "--version":
 
 case "glyph":
     guard let out = option("--out"), let name = args.first else { usage() }
-    let (img, kind) = IconRenderer.glyphPreview(IconApplier.sourceIcon(for: resolveApp(name).path, store: store))
+    let (img, kind) = IconRenderer.glyphPreview(IconApplier.sourceIcon(for: resolveApp(name).path, store: store),
+                                                tuning: recipeArg?.tuning(for: .clear))
     try writePNG(img, to: URL(fileURLWithPath: out)); print("\(out) (\(kind))")
 
 case "samples":
     guard let out = option("--out") else { usage() }
-    for url in try SampleIcons.write(to: URL(fileURLWithPath: out)) { print(url.path) }
+    if args.contains("--hard") {
+        try FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
+        for n in SampleIcons.hardNames {
+            let url = URL(fileURLWithPath: out).appendingPathComponent("\(n).png")
+            try writePNG(SampleIcons.renderHard(n), to: url); print(url.path)
+        }
+    } else {
+        for url in try SampleIcons.write(to: URL(fileURLWithPath: out)) { print(url.path) }
+    }
 
 case "quality":
     for app in args.map(resolveApp) {
-        let q = GlassQuality.assess(IconApplier.sourceIcon(for: app.path, store: store))
+        let q = GlassQuality.assess(IconApplier.sourceIcon(for: app.path, store: store), tuning: recipeArg?.tuning(for: .clear))
         if ProcessInfo.processInfo.environment["HUE_VERBOSE"] != nil { print(String(format: "   cov %.3f frag %d edge %.2f var %.3f", q.coverage, q.fragments, q.edgeRatio, q.colorVariance)) }
         print(String(format: "%.2f %@ %-10@ %@%@", q.score, q.isLow ? "LOW" : "ok ", q.method, app.name,
                      q.reasons.isEmpty ? "" : "  (" + q.reasons.joined(separator: "; ") + ")"))
@@ -238,6 +277,104 @@ case "watcher":
     default:
         print(LoginItem.isEnabled ? "enabled -> \(LoginItem.installedExecutable ?? "?")" : "disabled")
     }
+
+case "recipe-check":
+    var bad = 0
+    for f in args {
+        do {
+            let r = try Recipe.decode(Data(contentsOf: URL(fileURLWithPath: f)))
+            if !HueVersion.supports(r.minHueVersion) { print("WARN \(f): needs Hue \(r.minHueVersion ?? "")") }
+            print("ok   \(f) (\(r.bundleID))")
+        } catch { print("FAIL \(f): \(error.localizedDescription)"); bad += 1 }
+    }
+    exit(bad == 0 ? 0 : 1)
+
+case "recipe-sheet":
+    guard let out = option("--out"), let dir = option("--recipes") else { usage() }
+    let styles = (option("--styles") ?? "clear,tinted").split(separator: ",").compactMap { IconStyle(rawValue: String($0)) }
+    let files = (try? FileManager.default.contentsOfDirectory(atPath: dir)) ?? []
+    var recipes: [String: Recipe] = [:]
+    for f in files where f.hasSuffix(".json") {
+        if let r = try? Recipe.decode(Data(contentsOf: URL(fileURLWithPath: dir).appendingPathComponent(f))) { recipes[r.bundleID] = r }
+    }
+    let apps = args.map(resolveApp)
+    let sources = apps.map { IconApplier.sourceIcon(for: $0.path, store: store) }
+    // Image files stand in for apps: "<bundle id>.png" picks the recipe of that bundle ID.
+    func recipe(_ app: AppEntry) -> Recipe? {
+        recipes[app.bundleID ?? ""] ?? recipes[((app.path as NSString).lastPathComponent as NSString).deletingPathExtension]
+            ?? recipes.values.first { $0.name == app.name }
+    }
+    var rows: [[CGImage]] = [], labels: [String] = []
+    for style in styles {
+        for tuned in [false, true] {
+            rows.append(zip(apps, sources).map { app, src in
+                var s = IconSettings(style: style, primary: style == .tinted ? Theme.tintedColor : .white)
+                if tuned, let r = recipe(app) {
+                    s.tuning = r.tuning(for: style)
+                    if let c = r.tweak(for: style)?.color { s.primary = RGBA(hex: c) }
+                }
+                return IconRenderer.render(src, settings: s, size: 280)
+            })
+            labels.append(tuned ? "\(style.label)\nwith recipe" : "\(style.label)\nautomatic")
+        }
+    }
+    let names = zip(apps, sources).map { app, src -> String in
+        let a = GlassQuality.assess(src), r = recipe(app).map { GlassQuality.assess(src, tuning: $0.tuning(for: .clear)) }
+        return "\(app.name)  \(Int(a.score * 100))→\(Int((r ?? a).score * 100))"
+    }
+    let img = PreviewSheet.backdropSheet(rows: rows, rowLabels: labels, columnLabels: names, backdrop: .wallpaper,
+                                         title: option("--title") ?? "Hue recipes — automatic vs. tuned (glass quality before→after)")
+    try writePNG(img, to: URL(fileURLWithPath: out)); print(out)
+
+case "materials":
+    guard let out = option("--out") else { usage() }
+    let style = IconStyle(rawValue: option("--style") ?? "clear") ?? .clear
+    let bg = PreviewSheet.Backdrop(rawValue: option("--bg") ?? "wallpaper") ?? .wallpaper
+    let photoName = try option("--photo").map { try storePhoto($0) }
+    let apps = args.map(resolveApp)
+    let sources = apps.map { IconApplier.sourceIcon(for: $0.path, store: store) }
+    let rows = GlassMaterial.allCases.map { m in
+        sources.map { src in
+            IconRenderer.render(src, settings: IconSettings(style: style, primary: style == .tinted ? Theme.tintedColor : .white,
+                                                            material: m, materialPhoto: photoName), size: 280)
+        }
+    }
+    let img = PreviewSheet.backdropSheet(rows: rows, rowLabels: GlassMaterial.allCases.map(\.label), columnLabels: apps.map(\.name),
+                                         backdrop: bg, title: option("--title") ?? "Hue glass materials — \(style.label)")
+    try writePNG(img, to: URL(fileURLWithPath: out)); print(out)
+
+case "photo-theme":
+    guard let out = option("--out"), let photoArg = option("--photo") else { usage() }
+    let count = Int(option("--count") ?? "5") ?? 5
+    let file = try storePhoto(photoArg)
+    guard let photo = CustomImageStore.shared.image(named: file) else { usage() }
+    let theme = PhotoTheme.make(name: option("--name") ?? "Photo", palette: Palette.extract(photo, count: count), photoFile: file)
+    let apps = args.map(resolveApp)
+    let sources = apps.map { IconApplier.sourceIcon(for: $0.path, store: store) }
+    let variants = PhotoTheme.Variant.allCases
+    let rows = variants.map { v in sources.map { IconRenderer.render($0, settings: theme.settings(v), size: 280) } }
+    let banner = PreviewSheet.paletteBanner(photo: photo, theme: theme)
+    let img = PreviewSheet.backdropSheet(rows: rows, rowLabels: variants.map(\.label), columnLabels: apps.map(\.name),
+                                         backdrop: .wallpaper, title: option("--title") ?? "Theme from photo — \(theme.name)",
+                                         reference: banner)
+    try writePNG(img, to: URL(fileURLWithPath: out)); print(out)
+    print("palette: " + theme.palette.joined(separator: " ") + "  accent \(theme.accent)")
+
+case "mosaic":
+    guard let out = option("--out"), let photoArg = option("--photo") else { usage() }
+    let file = try storePhoto(photoArg)
+    guard let photo = CustomImageStore.shared.image(named: file) else { usage() }
+    let apps = args.map(resolveApp)
+    let settings = Mosaic.settings(photo: file, count: apps.count)
+    let icons = zip(apps, settings).map { app, s in IconRenderer.render(IconApplier.sourceIcon(for: app.path, store: store), settings: s, size: 256) }
+    let strip = Mosaic.strip(icons, iconSize: 160, gap: 4)
+    try writePNG(PreviewSheet.mosaicSheet(photo: photo, count: apps.count, strip: strip,
+                                          title: option("--title") ?? "Photo mosaic — one picture across \(apps.count) icons"),
+                 to: URL(fileURLWithPath: out))
+    print(out)
+
+case "dock-order":
+    for t in DockOrder.read() { print("\(t.bundleID ?? "-")  \(t.path ?? "")") }
 
 case "app-management":
     let s = AppManagement.status(of: AppScanner.scan())

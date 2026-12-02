@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hina-kura49/hue/main/docs/recipes.schema.json",
+  "title": "Hue recipe",
+  "description": "Per-app tuning for Hue's glass styles. Data only: no images, no code, no URLs that Hue would open.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "bundleID"],
+  "properties": {
+    "$schema": { "type": "string", "maxLength": 200 },
+    "schema": { "const": 1, "description": "Recipe format version." },
+    "bundleID": {
+      "type": "string",
+      "maxLength": 155,
+      "pattern": "^[A-Za-z0-9-]+(\\.[A-Za-z0-9_-]+)+$",
+      "description": "The app's CFBundleIdentifier, for example com.example.Notes."
+    },
+    "name": { "type": "string", "maxLength": 80, "description": "The app's name, for people browsing the catalog." },
+    "author": { "type": "string", "maxLength": 80, "description": "Who made the recipe (a name or GitHub handle)." },
+    "notes": { "type": "string", "maxLength": 1000, "description": "Short notes, shown in Hue. Plain text." },
+    "minHueVersion": {
+      "type": "string",
+      "pattern": "^[0-9]{1,3}\\.[0-9]{1,3}(\\.[0-9]{1,3})?$",
+      "description": "The oldest Hue that understands this recipe."
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "description": "Raise it with every change, so Hue offers the update."
+    },
+    "glyph": { "$ref": "#/$defs/glyph" },
+    "recommended": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style": { "$ref": "#/$defs/style" },
+        "theme": { "type": "string", "pattern": "^[a-z0-9:-]{1,64}$" },
+        "material": { "$ref": "#/$defs/material" }
+      }
+    },
+    "styles": {
+      "type": "object",
+      "description": "Tweaks for single styles, keyed by style id.",
+      "propertyNames": { "$ref": "#/$defs/style" },
+      "additionalProperties": { "$ref": "#/$defs/styleTweak" }
+    }
+  },
+  "$defs": {
+    "style": {
+      "enum": ["original", "tint", "monochrome", "duotone", "clear", "clear-dark", "tinted", "dark", "glass"]
+    },
+    "material": { "enum": ["frosted", "fluted", "prism", "dew", "photo"] },
+    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "unit": { "type": "number", "minimum": 0, "maximum": 1 },
+    "glyph": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "enum": ["auto", "color", "luminance", "alpha"],
+          "description": "auto: Hue's separation. color: pixels near `color`. luminance: brightest parts. alpha: the icon's own shape."
+        },
+        "threshold": { "type": "number", "minimum": 0.05, "maximum": 0.9, "description": "Distance from the background that counts as glyph (auto). Default 0.28." },
+        "inset": { "type": "number", "minimum": 0, "maximum": 0.3, "description": "Border of the icon body to ignore, as a fraction of the body. Default 0.022." },
+        "padding": { "type": "number", "minimum": 0, "maximum": 0.5, "description": "Extra room around the glyph on the new plate. Default 0." },
+        "color": { "$ref": "#/$defs/color", "description": "The glyph color for source: color." },
+        "tolerance": { "type": "number", "minimum": 0.02, "maximum": 0.8, "description": "How far from `color` still counts. Default 0.18." },
+        "region": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "width", "height"],
+          "description": "Only this part of the 1024 icon canvas can be glyph (unit coordinates, top-left origin).",
+          "properties": {
+            "x": { "$ref": "#/$defs/unit" },
+            "y": { "$ref": "#/$defs/unit" },
+            "width": { "type": "number", "minimum": 0.05, "maximum": 1 },
+            "height": { "type": "number", "minimum": 0.05, "maximum": 1 }
+          }
+        },
+        "invert": { "type": "boolean", "description": "Swap glyph and background." }
+      }
+    },
+    "styleTweak": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "glyph": { "$ref": "#/$defs/glyph" },
+        "color": { "$ref": "#/$defs/color" },
+        "material": { "$ref": "#/$defs/material" }
+      }
+    }
+  }
+}

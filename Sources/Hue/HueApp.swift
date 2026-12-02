@@ -14,6 +14,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if env["HUE_DARK"] != nil { NSApp.appearance = NSAppearance(named: .darkAqua) }
         if env["HUE_WIDGET_DEMO"] != nil { MainActor.assumeIsolated { Self.widgets.demoMode = true } }
         if env["HUE_NO_WIDGETS"] == nil { MainActor.assumeIsolated { Self.widgets.refreshWindows() } }
+        // HUE_SHOT_SIZE=<w>x<h>: resize the main window before a snapshot (to check narrow layouts).
+        if let size = env["HUE_SHOT_SIZE"]?.split(separator: "x").compactMap({ Double($0) }), size.count == 2 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+                for w in NSApp.windows where w.isVisible && !w.isSheet && w.frame.width > 300 {
+                    w.setFrame(NSRect(x: w.frame.minX, y: w.frame.maxY - size[1], width: size[0], height: size[1]), display: true)
+                }
+            }
+        }
         if let dir = env["HUE_SNAPSHOT"] {
             DispatchQueue.main.asyncAfter(deadline: .now() + 6) { Snapshot.window(to: dir) }
         }

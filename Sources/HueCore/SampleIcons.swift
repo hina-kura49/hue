@@ -127,6 +127,61 @@ public enum SampleIcons {
         return out.makeCGImage()
     }
 
+    /// Fictional icons that automatic separation gets wrong, for showing what recipes fix:
+    /// "Confetti" (a white star on four loud colors) and "Arcade" (a bright glyph in the corner of a framed,
+    /// scanlined screen).
+    public static let hardNames = ["Confetti", "Arcade"]
+
+    public static func renderHard(_ name: String, size: Int = 1024) -> CGImage {
+        let k = CGFloat(size) / 1024
+        var bmp = Bitmap(width: size, height: size)
+        bmp.withContext { ctx in
+            let body = IconRenderer.bodyRect(size: size)
+            let path = IconRenderer.squirclePath(in: body)
+            ctx.saveGState()
+            ctx.setShadow(offset: CGSize(width: 0, height: -10 * k), blur: 24 * k, color: RGBA(0, 0, 0, 0.3).cgColor)
+            ctx.addPath(path); ctx.setFillColor(RGBA(hex: "#333333").cgColor); ctx.fillPath()
+            ctx.restoreGState()
+            ctx.addPath(path); ctx.clip()
+            let c = CGPoint(x: body.midX, y: body.midY)
+            if name == "Confetti" {
+                for (i, hex) in ["#ff5a5f", "#2ec4b6", "#3a86ff", "#ffbe0b"].enumerated() {
+                    ctx.setFillColor(RGBA(hex: hex).cgColor)
+                    ctx.fill(CGRect(x: body.minX + CGFloat(i % 2) * body.width / 2, y: body.minY + CGFloat(i / 2) * body.height / 2,
+                                    width: body.width / 2, height: body.height / 2))
+                }
+                let star = CGMutablePath()
+                for i in 0..<10 {
+                    let a = Double(i) * .pi / 5 + .pi / 2, r = (i % 2 == 0 ? 250.0 : 105.0) * k
+                    let pt = CGPoint(x: c.x + cos(a) * r, y: c.y + sin(a) * r)
+                    if i == 0 { star.move(to: pt) } else { star.addLine(to: pt) }
+                }
+                star.closeSubpath()
+                ctx.addPath(star); ctx.setFillColor(RGBA.white.cgColor); ctx.fillPath()
+            } else {
+                // Metal frame, dark screen with scanlines, a bright glyph in the top-left corner.
+                ctx.drawLinearGradient(IconRenderer.gradient([(0, RGBA(hex: "#d9dde3")), (1, RGBA(hex: "#7d838c"))]),
+                                       start: CGPoint(x: 0, y: body.maxY), end: CGPoint(x: 0, y: body.minY), options: [])
+                let screen = body.insetBy(dx: 70 * k, dy: 70 * k)
+                ctx.addPath(CGPath(roundedRect: screen, cornerWidth: 90 * k, cornerHeight: 90 * k, transform: nil))
+                ctx.setFillColor(RGBA(hex: "#101a4a").cgColor); ctx.fillPath()
+                ctx.setFillColor(RGBA(hex: "#1f2d78").cgColor)
+                for y in stride(from: screen.minY, to: screen.maxY, by: 14 * k) { ctx.fill(CGRect(x: screen.minX, y: y, width: screen.width, height: 5 * k)) }
+                let g = CGPoint(x: screen.minX + 190 * k, y: screen.maxY - 200 * k)
+                ctx.setFillColor(RGBA(hex: "#9ff3ff").cgColor)
+                ctx.addPath(CGPath(roundedRect: CGRect(x: g.x - 110 * k, y: g.y - 120 * k, width: 220 * k, height: 230 * k),
+                                   cornerWidth: 100 * k, cornerHeight: 100 * k, transform: nil))
+                ctx.fillPath()
+                ctx.setFillColor(RGBA(hex: "#101a4a").cgColor)
+                ctx.fillEllipse(in: CGRect(x: g.x - 60 * k, y: g.y + 10 * k, width: 36 * k, height: 44 * k))
+                ctx.fillEllipse(in: CGRect(x: g.x + 24 * k, y: g.y + 10 * k, width: 36 * k, height: 44 * k))
+                ctx.setFillColor(RGBA(hex: "#4d61c9").cgColor)
+                for i in 0..<3 { ctx.fill(CGRect(x: screen.minX + 80 * k, y: screen.minY + (80 + CGFloat(i) * 60) * k, width: (380 - CGFloat(i) * 90) * k, height: 26 * k)) }
+            }
+        }
+        return bmp.makeCGImage()
+    }
+
     /// Writes every sample as `<Name>.png` into `dir`.
     public static func write(to dir: URL, size: Int = 1024) throws -> [URL] {
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)

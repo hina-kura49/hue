@@ -55,7 +55,16 @@ public struct Theme: Identifiable, Sendable {
     static let renamed = ["glass": "metal", "tinted-glass": "tinted"]
 
     public static func named(_ id: String) -> Theme? {
+        if let (pid, variant) = PhotoTheme.parseThemeID(id) { return PhotoThemeStore.shared.theme(id: pid)?.theme(variant) }
+        if let m = id.hasPrefix("glass-") ? GlassMaterial(rawValue: String(id.dropFirst(6))) : nil { return glass(m) }
         let id = renamed[id] ?? id
         return all.first { $0.id == id }
+    }
+
+    /// "Make everything glass": Clear with the chosen material.
+    public static func glass(_ material: GlassMaterial, photo: String? = nil) -> Theme {
+        Theme(id: "glass-\(material.rawValue)", name: material.glassName) { _ in
+            IconSettings(style: .clear, primary: .white, material: material, materialPhoto: material == .photo ? photo : nil)
+        }
     }
 }
