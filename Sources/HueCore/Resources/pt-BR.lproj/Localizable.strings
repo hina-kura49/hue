@@ -764,6 +764,8 @@
 	<string>Outra foto…</string>
 	<key>Output is larger than 256 KB.</key>
 	<string>A saída é maior que 256 KB.</string>
+	<key>Owned by the system. The Hue helper changes it without a password.</key>
+	<string>Do sistema. O auxiliar do Hue altera sem senha.</string>
 	<key>Owned by the system. macOS will ask for your Mac password when you apply (Hue never sees it).</key>
 	<string>Do sistema. O macOS pedirá a senha do seu Mac quando você aplicar (o Hue nunca a vê).</string>
 	<key>Owned by the system. macOS will ask for your password when you apply.</key>
@@ -1188,6 +1190,8 @@
 	<string>Widgets que mostram números do seu próprio comando ou URL</string>
 	<key>Width</key>
 	<string>Largura</string>
+	<key>With the Hue helper on, apps owned by the system are re-applied too, without a password.</key>
+	<string>Com o auxiliar do Hue ativado, apps do sistema também são reaplicados, sem senha.</string>
 	<key>Working… please wait a moment.</key>
 	<string>Processando… aguarde um momento.</string>
 	<key>Write this icon now. You can restore the original any time.</key>

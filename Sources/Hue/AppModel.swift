@@ -42,7 +42,8 @@ final class AppModel: ObservableObject {
     @Published var feedback: Feedback?
 
     var applyAvailability: ApplyAvailability {
-        ApplyAvailability.evaluate(apps: apps, checked: included, appManagementAllowed: appManagement == .allowed)
+        ApplyAvailability.evaluate(apps: apps, checked: included, appManagementAllowed: appManagement == .allowed,
+                                   helperInstalled: helperInstalled)
     }
 
     /// Where the first-run guide is: 1 pick a theme, 2 check the previews, 3 apply.
@@ -53,6 +54,17 @@ final class AppModel: ObservableObject {
     }
     /// The Hue theme last picked (tints the window and styles the desktop widgets).
     @Published var activeThemeID = UserDefaults.standard.string(forKey: WidgetTheme.activeKey) ?? "clear"
+
+    /// The optional privileged helper (Settings › Permissions). Refreshed when Hue becomes active, because the
+    /// user approves it in System Settings. When it is on, system-owned apps change without a password.
+    @Published var helperState = PrivilegedHelper.state
+    var helperInstalled: Bool { helperState == .installed }
+
+    /// Reads the helper's state again (SMAppService status is cheap to query).
+    func refreshPrivilegedHelper() {
+        let s = PrivilegedHelper.state
+        if s != helperState { helperState = s }
+    }
 
     // Auto re-apply (login item). Off until the user turns it on.
     @Published var autoReapply = LoginItem.isEnabled
@@ -202,6 +214,7 @@ final class AppModel: ObservableObject {
     func didBecomeActive() {
         refreshRecords()
         autoReapply = LoginItem.isEnabled
+        refreshPrivilegedHelper()
         if !apps.isEmpty { checkAppManagement() }
     }
 
