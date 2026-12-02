@@ -16,8 +16,16 @@
 	<string>총 %@</string>
 	<key>%@ was moved or deleted</key>
 	<string>%@ 항목이 이동되었거나 삭제되었습니다</string>
+	<key>%@ · rev %lld%@</key>
+	<string>%@ · 개정 %lld%@</string>
+	<key>%lld apps</key>
+	<string>앱 %lld개</string>
+	<key>%lld apps from your Dock, left to right (Hue only reads the Dock's settings).</key>
+	<string>Dock의 앱 %lld개를 왼쪽부터 순서대로 놓습니다(Hue는 Dock 설정을 읽기만 합니다).</string>
 	<key>%lld changed · %lld failed</key>
 	<string>%lld개 변경됨 · %lld개 실패</string>
+	<key>%lld checked apps</key>
+	<string>선택한 앱 %lld개</string>
 	<key>%lld could not be restored</key>
 	<string>%lld개를 복원하지 못함</string>
 	<key>%lld failed (check App Management).</key>
@@ -26,8 +34,14 @@
 	<string>%lld개 선택됨</string>
 	<key>%lld%% left this week</key>
 	<string>이번 주 %lld%% 남음</string>
+	<key>%lld%% of the photo</key>
+	<string>사진의 %lld%%</string>
 	<key>+%lldh</key>
 	<string>+%lld시간</string>
+	<key>1 app</key>
+	<string>앱 1개</string>
+	<key>1 checked app</key>
+	<string>선택한 앱 1개</string>
 	<key>24-hour time</key>
 	<string>24시간제</string>
 	<key>7 days</key>
@@ -38,8 +52,18 @@
 	<string>데스크탑 사진 바로 위에 놓이는 레이어로, 사진을 어둡게·색조·흐림·반투명 유리로 만들어 런처 아이콘이 잘 보이게 합니다. 데스크탑 사진과 설정은 절대 바꾸지 않으며, Hue를 종료하면 레이어도 사라집니다.</string>
 	<key>A macOS system app. macOS doesn't let any app change its icon.</key>
 	<string>macOS 시스템 앱입니다. macOS는 어떤 앱도 이 앱의 아이콘을 변경할 수 없게 합니다.</string>
+	<key>A newer revision is in the catalog</key>
+	<string>카탈로그에 새 개정판이 있습니다</string>
+	<key>A photo of yours behind frosted glass.</key>
+	<string>내 사진을 반투명 유리 뒤에 둡니다.</string>
 	<key>A picture of yours in a glass frame.</key>
 	<string>유리 액자에 담긴 나만의 사진.</string>
+	<key>A recipe holds only numbers, colors and text — no icons or images. Share it in the Hue recipes catalog.</key>
+	<string>레시피에는 숫자, 색상, 텍스트만 들어 있고 아이콘이나 이미지는 없습니다. Hue 레시피 카탈로그에서 공유하세요.</string>
+	<key>A recipe tunes this app's glass glyph</key>
+	<string>레시피가 이 앱의 유리 글리프를 조정합니다</string>
+	<key>Accent %@ · glass %@</key>
+	<string>강조 %@ · 유리 %@</string>
 	<key>Add</key>
 	<string>추가</string>
 	<key>Add App</key>
@@ -52,12 +76,16 @@
 	<string>위젯 추가</string>
 	<key>Add a command or an https:// URL.</key>
 	<string>명령 또는 https:// URL을 추가하십시오.</string>
+	<key>Add a photo theme file someone shared</key>
+	<string>공유받은 사진 테마 파일 추가</string>
 	<key>Add a source (JSON)</key>
 	<string>소스 추가(JSON)</string>
 	<key>Add a widget</key>
 	<string>위젯 추가</string>
 	<key>Add and approve sources under “Custom data”.</key>
 	<string>‘사용자 설정 데이터’에서 소스를 추가하고 승인하십시오.</string>
+	<key>Add app</key>
+	<string>앱 추가</string>
 	<key>Add apps to this launcher first.</key>
 	<string>먼저 이 런처에 앱을 추가하세요.</string>
 	<key>Add repositories (owner/name) in the widget's settings.</key>
@@ -74,6 +102,8 @@
 	<string>앱 업데이트 후</string>
 	<key>All app icons</key>
 	<string>모든 앱 아이콘</string>
+	<key>All apps Hue can change</key>
+	<string>Hue가 바꿀 수 있는 모든 앱</string>
 	<key>All day</key>
 	<string>하루 종일</string>
 	<key>All green</key>
@@ -84,6 +114,8 @@
 	<string>Hue가 앱을 변경하도록 허용…</string>
 	<key>Allow Hue to change your apps</key>
 	<string>Hue가 앱을 변경하도록 허용</string>
+	<key>Allow changing all apps…</key>
+	<string>모든 앱 변경 허용…</string>
 	<key>Allow in System Settings…</key>
 	<string>시스템 설정에서 허용…</string>
 	<key>Allowed</key>
@@ -146,6 +178,14 @@
 	<string>배치는 ‘나의 데스크탑 위젯’에만 적용됩니다. 프리셋은 항상 가운데에 배치됩니다.</string>
 	<key>Auto re-apply is off.</key>
 	<string>자동 재적용이 꺼져 있습니다.</string>
+	<key>Automatic</key>
+	<string>자동</string>
+	<key>A–Z</key>
+	<string>A–Z</string>
+	<key>Back to the plain style</key>
+	<string>기본 스타일로 되돌리기</string>
+	<key>Back to the recipe, or to automatic separation</key>
+	<string>레시피 또는 자동 분리로 되돌리기</string>
 	<key>Backdrop</key>
 	<string>배경</string>
 	<key>Background</key>
@@ -168,8 +208,20 @@
 	<string>독서: 4장</string>
 	<key>Bottom</key>
 	<string>아래</string>
+	<key>Brightest parts</key>
+	<string>가장 밝은 부분</string>
+	<key>Browse community recipes that tune how app glyphs are separated</key>
+	<string>앱 글리프 분리 방식을 조정하는 커뮤니티 레시피 둘러보기</string>
+	<key>Browse recipes</key>
+	<string>레시피 둘러보기</string>
+	<key>Browse recipes downloads this index.json (https only) and keeps a copy for offline use. Recipes are checked against the recipe schema and their checksums; they contain only numbers, colors and text, and Hue never runs anything from them.</key>
+	<string>레시피 둘러보기는 이 index.json을 내려받고(https만) 오프라인용 사본을 보관합니다. 레시피는 스키마와 체크섬으로 확인하며, 숫자·색상·텍스트만 들어 있고 Hue는 레시피에서 아무것도 실행하지 않습니다.</string>
+	<key>Browse recipes…</key>
+	<string>레시피 둘러보기…</string>
 	<key>Builds</key>
 	<string>빌드</string>
+	<key>By color</key>
+	<string>색상으로</string>
 	<key>By default only the clock, weather, system and photo widgets are shown. Calendar is redacted to a count (“3 events today”, no titles). Coding plan usage, GitHub and custom JSON widgets are hidden until you turn them on.</key>
 	<string>기본적으로 시계, 날씨, 시스템, 사진 위젯만 표시됩니다. 캘린더는 개수로만 요약됩니다(‘오늘 이벤트 3개’, 제목 없음). 코딩 플랜 사용량, GitHub, 사용자 설정 JSON 위젯은 켜기 전까지 숨겨집니다.</string>
 	<key>CPU</key>
@@ -188,10 +240,20 @@
 	<string>취소되었습니다. 변경된 아이콘이 없습니다.</string>
 	<key>Caption</key>
 	<string>설명</string>
+	<key>Catalog URL</key>
+	<string>카탈로그 URL</string>
+	<key>Catalog: %@</key>
+	<string>카탈로그: %@</string>
 	<key>Center</key>
 	<string>가운데</string>
 	<key>Centered</key>
 	<string>가운데</string>
+	<key>Change all apps without a password</key>
+	<string>암호 없이 모든 앱 변경</string>
+	<key>Change it in Hue › Settings › Recipes</key>
+	<string>Hue › 설정 › 레시피에서 변경</string>
+	<key>Change photo…</key>
+	<string>사진 변경…</string>
 	<key>Charging</key>
 	<string>충전 중</string>
 	<key>Check again</key>
@@ -200,10 +262,16 @@
 	<string>앱을 체크하면 해당 앱에서만 테마를 미리 볼 수 있습니다</string>
 	<key>Check the previews</key>
 	<string>미리보기 확인</string>
+	<key>Checked apps (or the first 10 apps Hue can change), A–Z.</key>
+	<string>선택한 앱(없으면 Hue가 바꿀 수 있는 처음 10개 앱)을 A–Z 순으로.</string>
 	<key>Chess club</key>
 	<string>체스 동호회</string>
 	<key>Choose</key>
 	<string>선택</string>
+	<key>Choose a photo first.</key>
+	<string>먼저 사진을 선택하세요.</string>
+	<key>Choose a photo you own or may use.</key>
+	<string>본인 소유이거나 사용해도 되는 사진을 선택하세요.</string>
 	<key>Choose a picture in Hue › Desktop Widgets.</key>
 	<string>Hue › 데스크탑 위젯에서 사진을 선택하십시오.</string>
 	<key>Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).</key>
@@ -212,6 +280,8 @@
 	<string>다른 이미지 선택</string>
 	<key>Choose from Hue's App List…</key>
 	<string>Hue 앱 목록에서 선택…</string>
+	<key>Choose photo…</key>
+	<string>사진 선택…</string>
 	<key>Choose which apps are listed</key>
 	<string>목록에 표시할 앱 선택</string>
 	<key>Choose…</key>
@@ -222,6 +292,8 @@
 	<string>투명</string>
 	<key>Clear Dark</key>
 	<string>투명 다크</string>
+	<key>Clear Tinted</key>
+	<string>투명 색조</string>
 	<key>Clear glass</key>
 	<string>투명 유리</string>
 	<key>Clear styles may not look good for this app — try Tint or Mono, or import your own image.</key>
@@ -248,28 +320,40 @@
 	<string>시계 + 날씨</string>
 	<key>Clock, Weather + System</key>
 	<string>시계, 날씨 + 시스템</string>
+	<key>Close</key>
+	<string>닫기</string>
 	<key>Close window</key>
 	<string>윈도우 닫기</string>
+	<key>Close without changes</key>
+	<string>변경하지 않고 닫기</string>
 	<key>Cloudy</key>
 	<string>흐림</string>
 	<key>Coding plan usage (ccbar)</key>
 	<string>코딩 플랜 사용량(ccbar)</string>
 	<key>Color</key>
 	<string>색상</string>
+	<key>Colors: %lld</key>
+	<string>색상: %lld</string>
 	<key>Columns</key>
 	<string>열</string>
 	<key>Come back to Hue. It checks again automatically.</key>
 	<string>Hue로 돌아오십시오. 자동으로 다시 확인합니다.</string>
+	<key>Community tuning for apps whose glass glyph needs help. Recipes are data only — no images, no code.</key>
+	<string>유리 글리프가 잘 나오지 않는 앱을 위한 커뮤니티 조정입니다. 레시피는 데이터일 뿐이며 이미지나 코드는 없습니다.</string>
 	<key>Copy the newest version and your current widgets</key>
 	<string>최신 버전과 현재 위젯 복사</string>
 	<key>Could not prepare the icon for %@.</key>
 	<string>%@의 아이콘을 준비하지 못했습니다.</string>
+	<key>Could not reach the Hue helper: %@</key>
+	<string>Hue 도우미에 연결할 수 없습니다: %@</string>
 	<key>Could not start: %@</key>
 	<string>시작할 수 없음: %@</string>
 	<key>Could not turn on auto re-apply: %@</key>
 	<string>자동 재적용을 켤 수 없음: %@</string>
 	<key>Couldn't find “%@”.</key>
 	<string>‘%@’을(를) 찾을 수 없습니다.</string>
+	<key>Couldn't load the catalog: %@</key>
+	<string>카탈로그를 불러올 수 없습니다: %@</string>
 	<key>Couldn't save widgets: %@</key>
 	<string>위젯을 저장할 수 없음: %@</string>
 	<key>Current step</key>
@@ -312,20 +396,34 @@
 	<string>Hue 테마 스타일의 데스크탑 위젯과 잠금 화면</string>
 	<key>Desktop widgets are turned off in Hue › Widgets, so the filter is hidden too.</key>
 	<string>Hue › 위젯에서 데스크탑 위젯이 꺼져 있어 필터도 숨겨집니다.</string>
+	<key>Dew</key>
+	<string>이슬</string>
+	<key>Dew glass</key>
+	<string>이슬 유리</string>
 	<key>Digital</key>
 	<string>디지털</string>
 	<key>Dim</key>
 	<string>어둡게</string>
 	<key>Dock</key>
 	<string>Dock</string>
+	<key>Dock order</key>
+	<string>Dock 순서</string>
 	<key>Dock restarted.</key>
 	<string>Dock을 재시작했습니다.</string>
 	<key>Done</key>
 	<string>완료</string>
 	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
 	<string>완료되었습니다. 아이콘이 변경되었습니다. 언제든지 ‘모두 복원’으로 원본을 되돌릴 수 있습니다.</string>
+	<key>Download one recipe file (up to 32 KB) and install it after checking it</key>
+	<string>레시피 파일 하나(최대 32KB)를 내려받아 확인한 뒤 설치</string>
+	<key>Download the catalog again</key>
+	<string>카탈로그 다시 내려받기</string>
+	<key>Download, check and install this recipe</key>
+	<string>이 레시피를 내려받아 확인하고 설치</string>
 	<key>Drag an icon on the desktop to move it. Drop apps, files or folders from Finder or the Dock on this window to add more.</key>
 	<string>데스크탑의 아이콘을 드래그해 옮기세요. Finder나 Dock에서 이 윈도우로 앱, 파일 또는 폴더를 끌어다 놓으면 더 추가됩니다.</string>
+	<key>Drag rows to reorder, or add and remove apps.</key>
+	<string>행을 드래그해 순서를 바꾸거나 앱을 추가·제거하세요.</string>
 	<key>Drag to reorder</key>
 	<string>드래그하여 순서 변경</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
@@ -336,18 +434,24 @@
 	<string>이슬비</string>
 	<key>Drop a PNG, JPEG, HEIC, SVG or ICNS here</key>
 	<string>PNG, JPEG, HEIC, SVG 또는 ICNS를 여기에 놓으십시오</string>
+	<key>Drop a photo here</key>
+	<string>여기에 사진을 놓으세요</string>
 	<key>Drop apps here</key>
 	<string>여기에 앱을 놓으세요</string>
 	<key>Drop apps here from Finder or the Dock, or use the buttons below.</key>
 	<string>Finder나 Dock에서 앱을 여기에 놓거나 아래 버튼을 사용하세요.</string>
 	<key>Duotone</key>
 	<string>듀오톤</string>
+	<key>Each icon's plate shows one slice of your photo, so the apps side by side form the whole picture. The glyph stays on top in white glass.</key>
+	<string>각 아이콘 판에 사진의 한 조각이 들어가, 앱을 나란히 놓으면 사진 한 장이 됩니다. 글리프는 흰 유리로 위에 놓입니다.</string>
 	<key>Edit Launcher…</key>
 	<string>런처 편집…</string>
 	<key>Effect</key>
 	<string>효과</string>
 	<key>Emoji &amp; Symbols</key>
 	<string>이모티콘 및 기호</string>
+	<key>Enter an https:// address first.</key>
+	<string>먼저 https:// 주소를 입력하세요.</string>
 	<key>Error:</key>
 	<string>오류:</string>
 	<key>Event</key>
@@ -366,10 +470,22 @@
 	<string>테마 내보내기…</string>
 	<key>Export failed: %@</key>
 	<string>내보내기 실패: %@</string>
+	<key>Export palette only…</key>
+	<string>팔레트만 내보내기…</string>
+	<key>Export recipe…</key>
+	<string>레시피 내보내기…</string>
 	<key>Export theme…</key>
 	<string>테마 내보내기…</string>
+	<key>Exported the recipe to %@.</key>
+	<string>레시피를 %@(으)로 내보냈습니다.</string>
 	<key>Exported “%@” (apps: %lld).</key>
 	<string>‘%@’ 내보냄(앱: %lld개).</string>
+	<key>Exported “%@” to %@.</key>
+	<string>‘%@’을(를) %@(으)로 내보냈습니다.</string>
+	<key>Export…</key>
+	<string>내보내기…</string>
+	<key>Extra room around the glyph on the new glass plate.</key>
+	<string>새 유리 판에서 글리프 주위에 두는 여백.</string>
 	<key>Face</key>
 	<string>표시 방식</string>
 	<key>Failed %lld: %@</key>
@@ -384,6 +500,10 @@
 	<string>Finder 검색 윈도우</string>
 	<key>Fit all apps</key>
 	<string>모든 앱 맞추기</string>
+	<key>Fluted</key>
+	<string>플루티드</string>
+	<key>Fluted glass</key>
+	<string>플루티드 유리</string>
 	<key>Fog</key>
 	<string>안개</string>
 	<key>Follow Hue theme (%@)</key>
@@ -400,6 +520,10 @@
 	<string>Apple에서 무료로 제공합니다. Xcode에도 포함되어 있습니다.</string>
 	<key>Fresh week</key>
 	<string>새로운 한 주</string>
+	<key>Frosted</key>
+	<string>프로스트</string>
+	<key>Frosted glass</key>
+	<string>프로스트 유리</string>
 	<key>Get Icon Composer</key>
 	<string>Icon Composer 받기</string>
 	<key>Getting started</key>
@@ -412,18 +536,24 @@
 	<string>GitHub가 응답하지 않았습니다. Hue가 나중에 다시 시도합니다.</string>
 	<key>GitHub stars</key>
 	<string>GitHub 별</string>
+	<key>Glass</key>
+	<string>유리</string>
 	<key>Glass frame</key>
 	<string>유리 액자</string>
 	<key>Glass panel</key>
 	<string>유리 패널</string>
 	<key>Glass quality %lld/100</key>
 	<string>유리 품질 %lld/100</string>
+	<key>Glass quality %lld/100 · low</key>
+	<string>유리 품질 %lld/100 · 낮음</string>
 	<key>Glass quality %lld/100: %@</key>
 	<string>유리 품질 %lld/100: %@</string>
 	<key>Glyph</key>
 	<string>글리프</string>
 	<key>Glyph color</key>
 	<string>글리프 색상</string>
+	<key>Glyph from</key>
+	<string>글리프 기준</string>
 	<key>Go back to the app's own icon shape</key>
 	<string>앱 고유의 아이콘 모양으로 되돌리기</string>
 	<key>Got it</key>
@@ -436,6 +566,8 @@
 	<string>런처로 묶기</string>
 	<key>H:%lld°  L:%lld°</key>
 	<string>최고 %lld°  최저 %lld°</string>
+	<key>Height</key>
+	<string>높이</string>
 	<key>Hidden while locked</key>
 	<string>잠겨 있는 동안 숨겨짐</string>
 	<key>Hide</key>
@@ -450,6 +582,10 @@
 	<string>하이라이트</string>
 	<key>Home overlay</key>
 	<string>홈 오버레이</string>
+	<key>How different from the background a pixel must be to count as glyph. Lower keeps more.</key>
+	<string>픽셀이 글리프로 인정되려면 배경과 얼마나 달라야 하는지. 낮을수록 더 많이 남습니다.</string>
+	<key>How far from the glyph color a pixel may be and still count.</key>
+	<string>글리프 색상과 얼마나 달라도 포함할지.</string>
 	<key>Hue</key>
 	<string>Hue</string>
 	<key>Hue adds a screen saver with your widgets in Liquid Glass. Set up copies it to your Mac and opens Screen Saver settings, where you choose “Hue” yourself. Hue never changes your screen saver or lock settings.</key>
@@ -460,12 +596,16 @@
 	<string>Hue가 이 아이콘을 변경할 수 있습니다.</string>
 	<key>Hue can't read “%@” as an image. Use PNG, JPEG, HEIC, SVG or ICNS.</key>
 	<string>Hue가 ‘%@’을(를) 이미지로 읽을 수 없습니다. PNG, JPEG, HEIC, SVG 또는 ICNS를 사용하십시오.</string>
+	<key>Hue couldn't read your Dock's apps; using A–Z instead.</key>
+	<string>Hue가 Dock의 앱을 읽지 못해 A–Z 순으로 대신합니다.</string>
 	<key>Hue has no record of changing %@.</key>
 	<string>Hue가 %@을(를) 변경한 기록이 없습니다.</string>
 	<key>Hue looks the city up with Open-Meteo. It never uses your Mac's location.</key>
 	<string>Hue는 Open-Meteo로 도시를 찾습니다. Mac의 위치는 절대 사용하지 않습니다.</string>
 	<key>Hue only writes each app's Finder icon. It never changes the app's code, and **Restore all** puts every icon back.</key>
 	<string>Hue는 각 앱의 Finder 아이콘만 기록합니다. 앱의 코드는 절대 변경하지 않으며, **모두 복원**으로 모든 아이콘을 되돌릴 수 있습니다.</string>
+	<key>Hue picks %lld colors from your photo and makes a theme for icons and widgets. The theme file holds only the colors.</key>
+	<string>Hue가 사진에서 %lld가지 색을 골라 아이콘과 위젯용 테마를 만듭니다. 테마 파일에는 색상만 들어갑니다.</string>
 	<key>Hue will re-apply your icons after app updates. Look for the palette in the menu bar.</key>
 	<string>앱이 업데이트되면 Hue가 아이콘을 다시 적용합니다. 메뉴 막대에서 팔레트를 찾으십시오.</string>
 	<key>Hue will run this every %lld s as you, with a time limit of %@ s:</key>
@@ -480,6 +620,8 @@
 	<string>아이콘</string>
 	<key>Icon Composer</key>
 	<string>Icon Composer</string>
+	<key>Icon shape</key>
+	<string>아이콘 모양</string>
 	<key>Icon size</key>
 	<string>아이콘 크기</string>
 	<key>Icon: the picture itself, fitted into the squircle. Glyph: the shape that Clear, Clear Dark, Tinted, Dark and Metal put on their glass plate.</key>
@@ -490,6 +632,8 @@
 	<string>아이콘만</string>
 	<key>If the Dock still shows old icons, use Restart Dock.</key>
 	<string>Dock에 여전히 이전 아이콘이 보이면 Dock 재시작을 사용하십시오.</string>
+	<key>Ignore border</key>
+	<string>테두리 무시</string>
 	<key>Image</key>
 	<string>이미지</string>
 	<key>Images are copied into Hue's folder. Exported themes include them, so only use images you own or may share.</key>
@@ -498,16 +642,46 @@
 	<string>가져온 이미지는 테마 파일에 포함되지만 앱 아이콘 자체는 포함되지 않습니다. 소유한 이미지만 공유하십시오.</string>
 	<key>Import Theme…</key>
 	<string>테마 가져오기…</string>
+	<key>Import file…</key>
+	<string>파일 가져오기…</string>
+	<key>Import from URL</key>
+	<string>URL에서 가져오기</string>
+	<key>Import photo theme…</key>
+	<string>사진 테마 가져오기…</string>
+	<key>Import recipe…</key>
+	<string>레시피 가져오기…</string>
 	<key>Import theme…</key>
 	<string>테마 가져오기…</string>
+	<key>Imported the photo theme “%@”. Pick it under Theme › Photo.</key>
+	<string>사진 테마 ‘%@’을(를) 가져왔습니다. 테마 › 사진에서 선택하세요.</string>
 	<key>Imported “%@”. Apps previewed: %lld.</key>
 	<string>‘%@’ 가져옴. 미리 본 앱: %lld개.</string>
+	<key>Import…</key>
+	<string>가져오기…</string>
 	<key>In **Privacy &amp; Security › App Management**, turn on **Hue**. (Use **+** to add it if it is not listed.)</key>
 	<string>**개인정보 보호 및 보안 › 앱 관리**에서 **Hue**를 켜십시오. (목록에 없으면 **+**를 사용하여 추가하십시오.)</string>
 	<key>Include %lld anyway</key>
 	<string>%lld개 그래도 포함</string>
+	<key>Include the photo in exported files</key>
+	<string>내보내는 파일에 사진 포함</string>
+	<key>Install</key>
+	<string>설치</string>
 	<key>Install Hue's screen saver and open Screen Saver settings</key>
 	<string>Hue의 화면 보호기를 설치하고 화면 보호기 설정 열기</string>
+	<key>Install a recipe file</key>
+	<string>레시피 파일 설치</string>
+	<key>Install recipe files from disk</key>
+	<string>디스크에서 레시피 파일 설치</string>
+	<key>Installed</key>
+	<string>설치됨</string>
+	<key>Installed recipes: %@. </key>
+	<string>설치한 레시피: %@. </string>
+	<key>Installed the recipe for %@.</key>
+	<string>%@ 레시피를 설치했습니다.</string>
+	<key>Installs a small helper once (macOS asks for your administrator password). It can only set or remove custom icons of apps in /Applications and ~/Applications.</key>
+	<string>작은 도우미를 한 번 설치합니다(macOS가 관리자 암호를 요청합니다). 도우미는 /Applications 및 ~/Applications에 있는 앱의 사용자 지정 아이콘을 설정하거나 제거하는 일만 할 수 있습니다.</string>
+	<key>Invert (use the background as the glyph)</key>
+	<string>반전(배경을 글리프로 사용)</string>
 	<key>Its settings are deleted. You can add it again from the gallery.</key>
 	<string>설정이 삭제됩니다. 갤러리에서 다시 추가할 수 있습니다.</string>
 	<key>Its widgets are removed from the desktop. The apps themselves are not touched.</key>
@@ -524,6 +698,10 @@
 	<string>런처</string>
 	<key>Layout</key>
 	<string>레이아웃</string>
+	<key>Leave this app out</key>
+	<string>이 앱 빼기</string>
+	<key>Leaves out the icon's edge: frames, rims and glows.</key>
+	<string>아이콘 가장자리(테두리·림·광채)를 뺍니다.</string>
 	<key>Left</key>
 	<string>왼쪽</string>
 	<key>Left out %lld that may not look good.</key>
@@ -554,6 +732,14 @@
 	<string>Aki와 점심</string>
 	<key>Make a new launcher set</key>
 	<string>새 런처 만들기</string>
+	<key>Make a theme or a mosaic from one of your photos</key>
+	<string>내 사진으로 테마나 모자이크 만들기</string>
+	<key>Make everything glass</key>
+	<string>모두 유리로</string>
+	<key>Make everything glass: one material on every app Hue can change (apps whose glass would look poor are left out)</key>
+	<string>모두 유리로: Hue가 바꿀 수 있는 모든 앱에 같은 재질을 씁니다(유리가 잘 안 나오는 앱은 제외)</string>
+	<key>Manual</key>
+	<string>수동</string>
 	<key>Medium</key>
 	<string>중간</string>
 	<key>Memory</key>
@@ -588,6 +774,8 @@
 	<string>나의 Hue 테마</string>
 	<key>My desktop widgets</key>
 	<string>나의 데스크탑 위젯</string>
+	<key>My photo</key>
+	<string>내 사진</string>
 	<key>Name</key>
 	<string>이름</string>
 	<key>Needs password</key>
@@ -618,6 +806,12 @@
 	<string>아직 런처가 없습니다. Hue › 런처에서 추가하세요.</string>
 	<key>No more events</key>
 	<string>더 이상 이벤트 없음</string>
+	<key>No recipe for this app. Tune the glyph below, or find one in Browse recipes.</key>
+	<string>이 앱의 레시피가 없습니다. 아래에서 글리프를 조정하거나 레시피 둘러보기에서 찾아보세요.</string>
+	<key>No recipes</key>
+	<string>레시피 없음</string>
+	<key>No recipes for your apps yet</key>
+	<string>내 앱용 레시피가 아직 없습니다</string>
 	<key>No result from the helper.</key>
 	<string>도우미에서 결과가 없습니다.</string>
 	<key>No value at “%@”.</key>
@@ -638,12 +832,16 @@
 	<string>설치되지 않음: %lld개.</string>
 	<key>Not now</key>
 	<string>나중에</string>
+	<key>Not on this Mac</key>
+	<string>이 Mac에 없음</string>
 	<key>Not set</key>
 	<string>설정 안 됨</string>
 	<key>Nothing scheduled</key>
 	<string>일정 없음</string>
 	<key>Nothing to restore: Hue hasn't changed any icons yet.</key>
 	<string>복원할 항목 없음: Hue가 아직 아이콘을 변경하지 않았습니다.</string>
+	<key>Nothing tuned yet.</key>
+	<string>아직 조정한 것이 없습니다.</string>
 	<key>Nothing yet</key>
 	<string>아직 없음</string>
 	<key>Now</key>
@@ -652,8 +850,14 @@
 	<string>확인</string>
 	<key>OK:</key>
 	<string>정상:</string>
+	<key>Off</key>
+	<string>끔</string>
 	<key>Off by default: Hue draws every style itself. If you turn this on and Icon Composer is on your Mac (it comes with Xcode, or as a free app from Apple), Hue asks Apple's own tool to draw Clear, Clear Dark, Tinted and Dark. Hue doesn't include or download any Apple tools.</key>
 	<string>기본적으로 꺼져 있음: Hue가 모든 스타일을 직접 그립니다. 이 옵션을 켜고 Mac에 Icon Composer가 있으면(Xcode에 포함되어 있거나 Apple의 무료 앱으로 제공됨), Hue는 투명, 투명 다크, 틴트, 다크를 Apple의 도구로 그리도록 요청합니다. Hue는 Apple 도구를 포함하거나 다운로드하지 않습니다.</string>
+	<key>Off: the theme file holds only the palette. On: the photo is embedded too.</key>
+	<string>끔: 테마 파일에 팔레트만 들어갑니다. 켬: 사진도 함께 들어갑니다.</string>
+	<key>Offline: showing the catalog from %@.</key>
+	<string>오프라인: %@ 기준 카탈로그를 표시합니다.</string>
 	<key>Older styles (Metal)</key>
 	<string>이전 스타일(메탈)</string>
 	<key>On</key>
@@ -670,10 +874,14 @@
 	<string>이해하는 명령만 승인하십시오.</string>
 	<key>Only apps Hue can change</key>
 	<string>Hue가 변경할 수 있는 앱만</string>
+	<key>Only apps on this Mac</key>
+	<string>이 Mac의 앱만</string>
 	<key>Only https:// URLs are allowed (%@).</key>
 	<string>https:// URL만 허용됩니다(%@).</string>
 	<key>Only needed above 60 requests an hour. Stored in your Keychain; a read-only token without scopes is enough.</key>
 	<string>시간당 60회를 넘는 요청에만 필요합니다. 키체인에 저장되며, 범위가 없는 읽기 전용 토큰이면 충분합니다.</string>
+	<key>Only part of the icon</key>
+	<string>아이콘의 일부만</string>
 	<key>Open</key>
 	<string>열기</string>
 	<key>Open App Management settings</key>
@@ -682,6 +890,8 @@
 	<string>앱 관리 설정 열기…</string>
 	<key>Open Hue</key>
 	<string>Hue 열기</string>
+	<key>Open Login Items settings</key>
+	<string>로그인 항목 설정 열기</string>
 	<key>Open Screen Saver Settings</key>
 	<string>화면 보호기 설정 열기</string>
 	<key>Open System Settings</key>
@@ -702,10 +912,16 @@
 	<string>선택 사항</string>
 	<key>Options</key>
 	<string>옵션</string>
+	<key>Order</key>
+	<string>순서</string>
 	<key>Original</key>
 	<string>오리지널</string>
+	<key>Other photo…</key>
+	<string>다른 사진…</string>
 	<key>Output is larger than 256 KB.</key>
 	<string>출력이 256KB보다 큽니다.</string>
+	<key>Owned by the system. The Hue helper changes it without a password.</key>
+	<string>시스템이 소유한 앱입니다. Hue 도우미가 암호 없이 변경합니다.</string>
 	<key>Owned by the system. macOS will ask for your Mac password when you apply (Hue never sees it).</key>
 	<string>시스템이 소유한 앱입니다. 적용할 때 macOS가 Mac 암호를 요청합니다(Hue는 암호를 볼 수 없음).</string>
 	<key>Owned by the system. macOS will ask for your password when you apply.</key>
@@ -714,6 +930,8 @@
 	<string>PNG, JPEG, HEIC, SVG… Hue가 자체 폴더에 사본을 보관합니다.</string>
 	<key>Padding</key>
 	<string>여백</string>
+	<key>Part of a photo mosaic</key>
+	<string>사진 모자이크의 일부</string>
 	<key>Partly cloudy</key>
 	<string>대체로 흐림</string>
 	<key>Pastel</key>
@@ -722,8 +940,16 @@
 	<string>권한</string>
 	<key>Photo</key>
 	<string>사진</string>
+	<key>Photo glass</key>
+	<string>사진 유리</string>
+	<key>Photo mosaic</key>
+	<string>사진 모자이크</string>
+	<key>Photo mosaic…</key>
+	<string>사진 모자이크…</string>
 	<key>Pick a data source in the widget's settings.</key>
 	<string>위젯 설정에서 데이터 소스를 선택하십시오.</string>
+	<key>Pick a photo you own or may use</key>
+	<string>본인 소유이거나 사용해도 되는 사진 선택</string>
 	<key>Pick a theme</key>
 	<string>테마 선택</string>
 	<key>Pick a theme or check some apps first.</key>
@@ -732,6 +958,14 @@
 	<string>테마를 선택하여 앱에서 미리 보십시오.</string>
 	<key>Pick an image file</key>
 	<string>이미지 파일 선택</string>
+	<key>Pick another photo</key>
+	<string>다른 사진 선택</string>
+	<key>Pick at least two apps.</key>
+	<string>앱을 두 개 이상 선택하세요.</string>
+	<key>Pick the part of the icon that holds the mark; Hue centers it on the glass.</key>
+	<string>마크가 있는 부분을 고르면 Hue가 유리 가운데에 놓습니다.</string>
+	<key>Pick the photo behind the glass</key>
+	<string>유리 뒤에 둘 사진 선택</string>
 	<key>Picture</key>
 	<string>사진</string>
 	<key>Place Apps Separately</key>
@@ -758,10 +992,18 @@
 	<string>%@ 미리보기 중. 적용을 누르기 전까지는 아무것도 변경되지 않습니다.</string>
 	<key>Preview on</key>
 	<string>미리보기 배경</string>
+	<key>Preview on apps</key>
+	<string>앱에서 미리보기</string>
 	<key>Previewing %@.</key>
 	<string>%@ 미리보기 중.</string>
+	<key>Previewing a photo mosaic on %lld apps. Nothing is changed until you press Apply.</key>
+	<string>앱 %lld개에서 사진 모자이크를 미리보는 중입니다. 적용을 누르기 전에는 아무것도 바뀌지 않습니다.</string>
 	<key>Previews the %@ theme on the checked apps</key>
 	<string>체크한 앱에서 %@ 테마를 미리 봅니다</string>
+	<key>Prism</key>
+	<string>프리즘</string>
+	<key>Prism glass</key>
+	<string>프리즘 유리</string>
 	<key>Public repositories. Hue asks GitHub at most every 30 minutes and caches the counts.</key>
 	<string>공개 저장소. Hue는 GitHub에 최대 30분마다 한 번 요청하고 개수를 캐시합니다.</string>
 	<key>Put %@ on your desktop</key>
@@ -774,6 +1016,8 @@
 	<string>원본 아이콘을 되돌리겠습니까?</string>
 	<key>Put back this app's original icon</key>
 	<string>이 앱의 원본 아이콘 되돌리기</string>
+	<key>Put the mosaic on these apps' previews. Nothing changes until you press Apply.</key>
+	<string>이 앱들의 미리보기에 모자이크를 올립니다. 적용을 누르기 전에는 아무것도 바뀌지 않습니다.</string>
 	<key>Put this launcher on your desktop with the look above</key>
 	<string>위에서 고른 모양으로 이 런처를 데스크탑에 놓기</string>
 	<key>Put this launcher's separate app icons back together in one launcher widget</key>
@@ -784,6 +1028,8 @@
 	<string>종료</string>
 	<key>Rain</key>
 	<string>비</string>
+	<key>Rainbow dispersion along the edges.</key>
+	<string>가장자리를 따라 무지갯빛이 퍼집니다.</string>
 	<key>Re-applied %@ at %@.</key>
 	<string>%2$@에 %1$@ 재적용함.</string>
 	<key>Re-apply all</key>
@@ -792,8 +1038,22 @@
 	<string>아이콘 자동으로 재적용</string>
 	<key>Re-apply now</key>
 	<string>지금 재적용</string>
+	<key>Recipe</key>
+	<string>레시피</string>
+	<key>Recipe by %@</key>
+	<string>%@의 레시피</string>
+	<key>Recipe installed</key>
+	<string>레시피 설치됨</string>
+	<key>Recipe turned off for %@. Hue separates the glyph automatically.</key>
+	<string>%@의 레시피를 껐습니다. Hue가 글리프를 자동으로 분리합니다.</string>
+	<key>Recipes</key>
+	<string>레시피</string>
 	<key>Redacted</key>
 	<string>요약</string>
+	<key>Refresh</key>
+	<string>새로 고침</string>
+	<key>Remember this tuning for this app on this Mac. Hue uses it every time you style the app.</key>
+	<string>이 Mac에서 이 앱의 조정을 기억합니다. 앱에 스타일을 입힐 때마다 Hue가 사용합니다.</string>
 	<key>Remove</key>
 	<string>제거</string>
 	<key>Remove Hue's screen saver?</key>
@@ -826,6 +1086,8 @@
 	<string>대치…</string>
 	<key>Repositories</key>
 	<string>저장소</string>
+	<key>Reset</key>
+	<string>재설정</string>
 	<key>Reset template</key>
 	<string>템플릿 재설정</string>
 	<key>Reset to %@</key>
@@ -856,16 +1118,32 @@
 	<string>데스크탑과 동일</string>
 	<key>Save</key>
 	<string>저장</string>
+	<key>Save and preview</key>
+	<string>저장하고 미리보기</string>
+	<key>Save as recipe</key>
+	<string>레시피로 저장</string>
 	<key>Save it in your Keychain</key>
 	<string>키체인에 저장</string>
+	<key>Save the theme and preview it on your apps. Nothing changes until you press Apply.</key>
+	<string>테마를 저장하고 앱에서 미리봅니다. 적용을 누르기 전에는 아무것도 바뀌지 않습니다.</string>
+	<key>Save the theme as a file to share</key>
+	<string>공유할 수 있게 테마를 파일로 저장</string>
+	<key>Save the tuning as a small JSON file (no images) to share or contribute to the catalog</key>
+	<string>조정을 작은 JSON 파일(이미지 없음)로 저장해 공유하거나 카탈로그에 기여</string>
 	<key>Save your changes</key>
 	<string>변경 사항 저장</string>
+	<key>Saved a recipe for %@. Hue uses it whenever you style this app.</key>
+	<string>%@ 레시피를 저장했습니다. 이 앱에 스타일을 입힐 때마다 Hue가 사용합니다.</string>
 	<key>Saved in Keychain</key>
 	<string>키체인에 저장됨</string>
+	<key>Saved photo themes</key>
+	<string>저장한 사진 테마</string>
 	<key>Screen saver installed</key>
 	<string>화면 보호기 설치됨</string>
 	<key>Screenshot</key>
 	<string>스크린샷</string>
+	<key>Search</key>
+	<string>검색</string>
 	<key>Search apps</key>
 	<string>앱 검색</string>
 	<key>Select a launcher in the list first.</key>
@@ -914,6 +1192,8 @@
 	<string>크기</string>
 	<key>Small</key>
 	<string>작게</string>
+	<key>Smooth frosted glass (the classic Clear look).</key>
+	<string>매끄러운 반투명 유리(기본 투명 스타일).</string>
 	<key>Snow</key>
 	<string>눈</string>
 	<key>Solid window (no transparency)</key>
@@ -932,8 +1212,14 @@
 	<string>강도</string>
 	<key>Style</key>
 	<string>스타일</string>
+	<key>Suggested: %@%@</key>
+	<string>추천: %@%@</string>
+	<key>Switch Hue on under System Settings › General › Login Items › Allow in the Background</key>
+	<string>시스템 설정 › 일반 › 로그인 항목 › 백그라운드에서 허용에서 Hue를 켜십시오</string>
 	<key>Switch apps</key>
 	<string>앱 전환</string>
+	<key>Switch this app to the recipe's suggested style</key>
+	<string>이 앱을 레시피 추천 스타일로 바꾸기</string>
 	<key>Switch windows</key>
 	<string>윈도우 전환</string>
 	<key>System</key>
@@ -948,28 +1234,66 @@
 	<string>테스트</string>
 	<key>The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only.</key>
 	<string>ccbar 메뉴 막대 앱이 기록하는 7일간 사용량. ccbar가 필요하며 로컬 파일만 읽습니다.</string>
+	<key>The Hue helper is not available in this build.</key>
+	<string>이 빌드에서는 Hue 도우미를 사용할 수 없습니다.</string>
 	<key>The administrator prompt failed.</key>
 	<string>관리자 확인 창이 실패했습니다.</string>
+	<key>The download is larger than Hue allows for recipes.</key>
+	<string>내려받은 파일이 Hue가 레시피에 허용하는 크기보다 큽니다.</string>
+	<key>The file includes only the colors, not the photo.</key>
+	<string>파일에는 색상만 들어가고 사진은 들어가지 않습니다.</string>
+	<key>The file includes your photo. Share it only if you may share the picture.</key>
+	<string>파일에 사진이 들어갑니다. 사진을 공유해도 될 때만 공유하세요.</string>
+	<key>The helper runs as root, accepts requests only from this copy of Hue (checked by its code signature), and can do nothing but set or remove custom app icons in /Applications and ~/Applications. Uninstall it here at any time.</key>
+	<string>도우미는 root로 실행되며, 이 Hue 사본의 요청만 받고(코드 서명으로 확인), /Applications 및 ~/Applications에 있는 앱의 사용자 지정 아이콘을 설정하거나 제거하는 일 외에는 아무것도 할 수 없습니다. 언제든지 여기에서 제거할 수 있습니다.</string>
 	<key>The hue-helper tool is missing from Hue.app. Reinstall Hue.</key>
 	<string>Hue.app에 hue-helper 도구가 없습니다. Hue를 다시 설치하십시오.</string>
 	<key>The output is not JSON.</key>
 	<string>출력이 JSON이 아닙니다.</string>
+	<key>The photo in this theme file is too large.</key>
+	<string>이 테마 파일의 사진이 너무 큽니다.</string>
+	<key>The recipe catalog isn't valid: %@</key>
+	<string>레시피 카탈로그가 올바르지 않습니다: %@</string>
+	<key>The recipe doesn't match the catalog's checksum.</key>
+	<string>레시피가 카탈로그의 체크섬과 일치하지 않습니다.</string>
 	<key>The screen saver runs in Apple's sandboxed screen saver host. It has no network access or passwords of its own: Hue copies the layout, the last weather and GitHub values it fetched, and the pictures it needs into ~/Library/Application Support/Hue/LockScreen, and refreshes them while Hue runs.</key>
 	<string>화면 보호기는 Apple의 샌드박스된 화면 보호기 호스트에서 실행됩니다. 자체 네트워크 접근이나 암호가 없으므로, Hue가 레이아웃, 마지막으로 가져온 날씨와 GitHub 값, 필요한 사진을 ~/Library/Application Support/Hue/LockScreen에 복사하고 Hue가 실행되는 동안 새로 고칩니다.</string>
+	<key>The server answered with error %lld.</key>
+	<string>서버가 오류 %lld을(를) 반환했습니다.</string>
 	<key>The shortcut works while Hue is running and needs no Accessibility permission.</key>
 	<string>단축키는 Hue가 실행 중일 때 작동하며 손쉬운 사용 권한이 필요 없습니다.</string>
 	<key>Theme</key>
 	<string>테마</string>
+	<key>Theme from photo</key>
+	<string>사진으로 테마 만들기</string>
+	<key>Theme from photo…</key>
+	<string>사진으로 테마 만들기…</string>
+	<key>Theme name</key>
+	<string>테마 이름</string>
+	<key>Themes made from your photos</key>
+	<string>내 사진으로 만든 테마</string>
 	<key>These apps' shapes can't be cut out cleanly, so Clear styles may look noisy or faint.</key>
 	<string>이 앱들은 모양을 깔끔하게 오려낼 수 없어서 투명 스타일이 지저분하거나 흐릿하게 보일 수 있습니다.</string>
+	<key>This app has no bundle ID, so it can't have a recipe.</key>
+	<string>이 앱에는 번들 ID가 없어 레시피를 쓸 수 없습니다.</string>
+	<key>This app has no bundle ID.</key>
+	<string>이 앱에는 번들 ID가 없습니다.</string>
 	<key>This app is owned by %@. macOS will ask for an administrator password when you apply; you type it into the system dialog, Hue never sees it.</key>
 	<string>이 앱은 %@의 소유입니다. 적용할 때 macOS가 관리자 암호를 요청합니다. 암호는 시스템 대화상자에 입력하며, Hue는 암호를 볼 수 없습니다.</string>
+	<key>This file is not a Hue photo theme.</key>
+	<string>이 파일은 Hue 사진 테마가 아닙니다.</string>
 	<key>This file is not a Hue theme.</key>
 	<string>이 파일은 Hue 테마가 아닙니다.</string>
 	<key>This is a macOS system app. macOS doesn't let any app change its icon.</key>
 	<string>macOS 시스템 앱입니다. macOS는 어떤 앱도 이 앱의 아이콘을 변경할 수 없게 합니다.</string>
+	<key>This recipe isn't valid: </key>
+	<string>이 레시피는 올바르지 않습니다: </string>
+	<key>This recipe needs Hue %@ or later.</key>
+	<string>이 레시피를 쓰려면 Hue %@ 이상이 필요합니다.</string>
 	<key>This theme was made by a newer Hue (format %lld).</key>
 	<string>이 테마는 최신 버전의 Hue에서 만들어졌습니다(형식 %lld).</string>
+	<key>Threshold</key>
+	<string>임계값</string>
 	<key>Thunderstorm</key>
 	<string>뇌우</string>
 	<key>Time and date, digital or analog, in any time zone.</key>
@@ -988,16 +1312,24 @@
 	<string>오늘 날짜와 다음 이벤트(추가할 때 캘린더 접근을 요청함).</string>
 	<key>Token (optional)</key>
 	<string>토큰(선택 사항)</string>
+	<key>Tolerance</key>
+	<string>허용 범위</string>
 	<key>Top</key>
 	<string>위</string>
 	<key>Try It</key>
 	<string>사용해 보기</string>
+	<key>Tune an app in the inspector and use Export recipe… to contribute one.</key>
+	<string>인스펙터에서 앱을 조정한 뒤 레시피 내보내기…로 기여하세요.</string>
+	<key>Tune glyph</key>
+	<string>글리프 조정</string>
 	<key>Turn Hue on in Privacy &amp; Security › App Management</key>
 	<string>개인정보 보호 및 보안 › 앱 관리에서 Hue 켜기</string>
 	<key>Turn all desktop widgets on or off</key>
 	<string>모든 데스크탑 위젯 켜기 또는 끄기</string>
 	<key>Turn off auto re-apply</key>
 	<string>자동 재적용 끄기</string>
+	<key>Turn the recipe off to see Hue's automatic separation for this app</key>
+	<string>레시피를 끄고 이 앱에 대한 Hue의 자동 분리 보기</string>
 	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
 	<string>Hue 창의 투명한 유리 효과를 꺼서 글자를 읽기 쉽게 합니다. 아이콘과 위젯에는 영향이 없습니다.</string>
 	<key>Type a city in the widget's settings.</key>
@@ -1014,6 +1346,10 @@
 	<string>실행 취소</string>
 	<key>Undone. Original icons are back.</key>
 	<string>실행 취소되었습니다. 원본 아이콘이 복원되었습니다.</string>
+	<key>Uninstall the Hue helper</key>
+	<string>Hue 도우미 제거</string>
+	<key>Uninstall this recipe; Hue goes back to automatic separation</key>
+	<string>이 레시피를 제거하고 자동 분리로 되돌리기</string>
 	<key>Units</key>
 	<string>단위</string>
 	<key>Unknown</key>
@@ -1026,40 +1362,64 @@
 	<string>업데이트는 대개 앱을 교체하므로 사용자 설정 아이콘이 사라집니다. 이 옵션을 켜면 작은 Hue 도우미가 로그인 시 시작되어 메뉴 막대에 머물면서 /Applications와 ~/Applications를 감시하고 저장된 스타일을 다시 적용합니다. 관리자 암호가 필요한 앱은 몰래 변경하지 않고 메뉴 막대에 표시합니다.</string>
 	<key>Usage · ccbar</key>
 	<string>사용량 · ccbar</string>
+	<key>Use</key>
+	<string>사용</string>
 	<key>Use %@</key>
 	<string>%@ 사용</string>
 	<key>Use Apple's renderer when Xcode/Icon Composer is installed (optional)</key>
 	<string>Xcode/Icon Composer가 설치되어 있으면 Apple의 렌더러 사용(선택 사항)</string>
+	<key>Use an https:// address for the recipe catalog.</key>
+	<string>레시피 카탈로그에는 https:// 주소를 사용하세요.</string>
 	<key>Use as</key>
 	<string>사용 방식</string>
 	<key>Use either a command or a URL, not both.</key>
 	<string>명령 또는 URL 중 하나만 사용하십시오.</string>
 	<key>Use the Hue theme's color</key>
 	<string>Hue 테마 색상 사용</string>
+	<key>Use the default catalog</key>
+	<string>기본 카탈로그 사용</string>
 	<key>Use the full path of the program (e.g. /usr/bin/%@).</key>
 	<string>프로그램의 전체 경로를 사용하십시오(예: /usr/bin/%@).</string>
+	<key>Use the whole icon again</key>
+	<string>아이콘 전체를 다시 사용</string>
 	<key>Use your own image</key>
 	<string>나만의 이미지 사용</string>
+	<key>Using the recipe for %@.</key>
+	<string>%@ 레시피를 사용합니다.</string>
 	<key>Using “%@” for %@. Press Apply to write it.</key>
 	<string>%2$@에 ‘%1$@’ 사용 중. 적용을 눌러 기록하십시오.</string>
+	<key>Vertical reeded glass: ribs bend the glyph into stripes.</key>
+	<string>세로 줄무늬 유리: 골이 글리프를 줄무늬로 굴절시킵니다.</string>
+	<key>Waiting for approval</key>
+	<string>승인 대기 중</string>
 	<key>Waiting for ccbar…</key>
 	<string>ccbar 기다리는 중…</string>
 	<key>Wallpaper</key>
 	<string>배경화면</string>
 	<key>Watching for app updates.</key>
 	<string>앱 업데이트를 감시하는 중입니다.</string>
+	<key>Water droplets on the glass.</key>
+	<string>유리 위의 물방울.</string>
 	<key>Weather</key>
 	<string>날씨</string>
 	<key>Weather service returned no data.</key>
 	<string>날씨 서비스에서 데이터를 반환하지 않았습니다.</string>
 	<key>What the badges mean</key>
 	<string>배지의 의미</string>
+	<key>Where the glass glyph comes from. Automatic works for most icons; pick a color or the brightest parts when it doesn't.</key>
+	<string>유리 글리프를 어디서 가져올지 정합니다. 대부분은 자동으로 충분하고, 잘 안 되면 색상이나 가장 밝은 부분을 고르세요.</string>
+	<key>Whole icon</key>
+	<string>아이콘 전체</string>
 	<key>Widgets</key>
 	<string>위젯</string>
 	<key>Widgets that show numbers from your own command or URL</key>
 	<string>나만의 명령이나 URL에서 가져온 숫자를 보여주는 위젯</string>
 	<key>Widgets you can click can be dragged on the desktop at any time. This mode also moves widgets that let clicks pass through, snapping them to the grid. Positions are saved for each display.</key>
 	<string>클릭할 수 있는 위젯은 언제든지 데스크탑에서 드래그해 옮길 수 있습니다. 이 모드에서는 클릭이 통과하는 위젯도 옮길 수 있으며 격자에 맞춰집니다. 위치는 디스플레이별로 저장됩니다.</string>
+	<key>Width</key>
+	<string>너비</string>
+	<key>With the Hue helper on, apps owned by the system are re-applied too, without a password.</key>
+	<string>Hue 도우미가 켜져 있으면 시스템이 소유한 앱도 암호 없이 다시 적용합니다.</string>
 	<key>Working… please wait a moment.</key>
 	<string>작업 중… 잠시 기다려 주십시오.</string>
 	<key>Write this icon now. You can restore the original any time.</key>
@@ -1082,6 +1442,8 @@
 	<string>앱을 격자로 보여 줍니다. 클릭하면 열리고, Finder나 Dock에서 놓으면 추가됩니다.</string>
 	<key>Your limit has reset</key>
 	<string>한도가 재설정되었습니다</string>
+	<key>Your own recipes</key>
+	<string>내 레시피</string>
 	<key>Your sources</key>
 	<string>나의 소스</string>
 	<key>a macOS keyboard shortcut</key>
@@ -1108,8 +1470,12 @@
 	<string>글리프가 아주 작음</string>
 	<key>hairline strokes turn faint in Clear</key>
 	<string>가는 선은 투명에서 흐릿해짐</string>
+	<key>https://… recipe URL</key>
+	<string>https://… 레시피 URL</string>
 	<key>in %@</key>
 	<string>%@ 후</string>
+	<key>larger than 1 MB</key>
+	<string>1MB보다 큼</string>
 	<key>macOS asks for your administrator password. Hue never sees it.</key>
 	<string>macOS가 관리자 암호를 요청합니다. Hue는 암호를 볼 수 없습니다.</string>
 	<key>macOS blocks changes to this app until you turn Hue on in System Settings › Privacy &amp; Security › App Management.</key>
@@ -1126,10 +1492,14 @@
 	<string>macOS는 잠금 화면 전과 암호를 기다리는 동안 화면 보호기를 표시하므로 **Mac 앞에 있는 누구나 볼 수 있습니다**. 각 위젯이 그곳에 표시할 내용을 아래에서 선택하십시오.</string>
 	<key>macOS uses this shortcut for “%@”. Pick another one, or turn that shortcut off in System Settings › Keyboard › Keyboard Shortcuts.</key>
 	<string>macOS가 이 단축키를 '%@'에 사용합니다. 다른 단축키를 고르거나 시스템 설정 › 키보드 › 키보드 단축키에서 해당 단축키를 끄세요.</string>
+	<key>made for a newer Hue (version %lld)</key>
+	<string>더 새로운 Hue용입니다(버전 %lld)</string>
 	<key>many colors or shading are lost in Clear</key>
 	<string>색이 많거나 음영이 투명에서 사라짐</string>
 	<key>noisy edges</key>
 	<string>가장자리가 지저분함</string>
+	<key>not a Hue recipe index</key>
+	<string>Hue 레시피 목록이 아님</string>
 	<key>on all apps Hue can change</key>
 	<string>Hue가 변경할 수 있는 모든 앱에서</string>
 	<key>owner/name, one per line</key>
@@ -1138,6 +1508,10 @@
 	<string>%@ 후 재설정</string>
 	<key>this app</key>
 	<string>이 앱</string>
+	<key>too many entries</key>
+	<string>항목이 너무 많음</string>
+	<key>tuned by a recipe</key>
+	<string>레시피로 조정됨</string>
 	<key>weather.clear</key>
 	<string>맑음</string>
 	<key>“%@” is not a list of numbers.</key>

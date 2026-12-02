@@ -16,8 +16,16 @@
 	<string>總計 %@</string>
 	<key>%@ was moved or deleted</key>
 	<string>%@ 已被移動或刪除</string>
+	<key>%@ · rev %lld%@</key>
+	<string>%@ · 第 %lld 版%@</string>
+	<key>%lld apps</key>
+	<string>%lld 個 App</string>
+	<key>%lld apps from your Dock, left to right (Hue only reads the Dock's settings).</key>
+	<string>依 Dock 中由左至右的順序排列 %lld 個 App（Hue 只會讀取 Dock 的設定）。</string>
 	<key>%lld changed · %lld failed</key>
 	<string>已變更 %lld 個 · 失敗 %lld 個</string>
+	<key>%lld checked apps</key>
+	<string>已勾選 %lld 個 App</string>
 	<key>%lld could not be restored</key>
 	<string>%lld 個無法復原</string>
 	<key>%lld failed (check App Management).</key>
@@ -26,8 +34,14 @@
 	<string>已選取 %lld 個</string>
 	<key>%lld%% left this week</key>
 	<string>本週剩餘 %lld%%</string>
+	<key>%lld%% of the photo</key>
+	<string>佔照片的 %lld%%</string>
 	<key>+%lldh</key>
 	<string>+%lld 小時</string>
+	<key>1 app</key>
+	<string>1 個 App</string>
+	<key>1 checked app</key>
+	<string>已勾選 1 個 App</string>
 	<key>24-hour time</key>
 	<string>24 小時制</string>
 	<key>7 days</key>
@@ -38,8 +52,18 @@
 	<string>疊在桌面圖片正上方的一層，可將其調暗、著色、模糊或霧面化，讓啟動器圖示更醒目。不會更改你的桌面圖片與設定；結束 Hue 後此層即消失。</string>
 	<key>A macOS system app. macOS doesn't let any app change its icon.</key>
 	<string>macOS 系統 App。macOS 不允許任何 App 更改其圖像。</string>
+	<key>A newer revision is in the catalog</key>
+	<string>目錄中有較新的版本</string>
+	<key>A photo of yours behind frosted glass.</key>
+	<string>你的照片襯在磨砂玻璃後面。</string>
 	<key>A picture of yours in a glass frame.</key>
 	<string>以玻璃相框展示你的照片。</string>
+	<key>A recipe holds only numbers, colors and text — no icons or images. Share it in the Hue recipes catalog.</key>
+	<string>配方只包含數字、顏色和文字，不含圖像或影像。可以在 Hue 配方目錄中分享。</string>
+	<key>A recipe tunes this app's glass glyph</key>
+	<string>此 App 的玻璃圖形由配方調整</string>
+	<key>Accent %@ · glass %@</key>
+	<string>強調色 %@ · 玻璃 %@</string>
 	<key>Add</key>
 	<string>加入</string>
 	<key>Add App</key>
@@ -52,12 +76,16 @@
 	<string>加入小工具</string>
 	<key>Add a command or an https:// URL.</key>
 	<string>請加入指令或 https:// URL。</string>
+	<key>Add a photo theme file someone shared</key>
+	<string>加入他人分享的照片主題檔案</string>
 	<key>Add a source (JSON)</key>
 	<string>加入來源（JSON）</string>
 	<key>Add a widget</key>
 	<string>加入小工具</string>
 	<key>Add and approve sources under “Custom data”.</key>
 	<string>請在「自訂資料」中加入並核准來源。</string>
+	<key>Add app</key>
+	<string>加入 App</string>
 	<key>Add apps to this launcher first.</key>
 	<string>請先在此啟動器加入 App。</string>
 	<key>Add repositories (owner/name) in the widget's settings.</key>
@@ -74,6 +102,8 @@
 	<string>App 更新後</string>
 	<key>All app icons</key>
 	<string>所有 App 圖像</string>
+	<key>All apps Hue can change</key>
+	<string>Hue 可更改的所有 App</string>
 	<key>All day</key>
 	<string>整天</string>
 	<key>All green</key>
@@ -84,6 +114,8 @@
 	<string>允許 Hue 更改 App…</string>
 	<key>Allow Hue to change your apps</key>
 	<string>允許 Hue 更改你的 App</string>
+	<key>Allow changing all apps…</key>
+	<string>允許更改所有 App…</string>
 	<key>Allow in System Settings…</key>
 	<string>在「系統設定」中允許…</string>
 	<key>Allowed</key>
@@ -146,6 +178,14 @@
 	<string>排列方式只適用於「我的桌面小工具」。預設組合一律置中。</string>
 	<key>Auto re-apply is off.</key>
 	<string>自動重新套用已關閉。</string>
+	<key>Automatic</key>
+	<string>自動</string>
+	<key>A–Z</key>
+	<string>A–Z</string>
+	<key>Back to the plain style</key>
+	<string>回復為一般樣式</string>
+	<key>Back to the recipe, or to automatic separation</key>
+	<string>回復為配方或自動分離</string>
 	<key>Backdrop</key>
 	<string>背景</string>
 	<key>Background</key>
@@ -168,8 +208,20 @@
 	<string>讀書：第 4 章</string>
 	<key>Bottom</key>
 	<string>下</string>
+	<key>Brightest parts</key>
+	<string>最亮部分</string>
+	<key>Browse community recipes that tune how app glyphs are separated</key>
+	<string>瀏覽社群配方，調整 App 圖形的分離方式</string>
+	<key>Browse recipes</key>
+	<string>瀏覽配方</string>
+	<key>Browse recipes downloads this index.json (https only) and keeps a copy for offline use. Recipes are checked against the recipe schema and their checksums; they contain only numbers, colors and text, and Hue never runs anything from them.</key>
+	<string>「瀏覽配方」會下載此 index.json（僅限 https），並保留一份副本供離線使用。配方會依配方結構描述和檢查碼檢查；其中只有數字、顏色和文字，Hue 絕不會執行其中的任何內容。</string>
+	<key>Browse recipes…</key>
+	<string>瀏覽配方…</string>
 	<key>Builds</key>
 	<string>建置</string>
+	<key>By color</key>
+	<string>依顏色</string>
 	<key>By default only the clock, weather, system and photo widgets are shown. Calendar is redacted to a count (“3 events today”, no titles). Coding plan usage, GitHub and custom JSON widgets are hidden until you turn them on.</key>
 	<string>預設只顯示時鐘、天氣、系統與照片小工具。行事曆會隱藏成數量（「今天有 3 個行程」，不顯示標題）。程式方案用量、GitHub 與自訂 JSON 小工具在你開啟前都會隱藏。</string>
 	<key>CPU</key>
@@ -188,10 +240,20 @@
 	<string>已取消，沒有更改任何圖像。</string>
 	<key>Caption</key>
 	<string>說明文字</string>
+	<key>Catalog URL</key>
+	<string>目錄 URL</string>
+	<key>Catalog: %@</key>
+	<string>目錄：%@</string>
 	<key>Center</key>
 	<string>置中</string>
 	<key>Centered</key>
 	<string>置中</string>
+	<key>Change all apps without a password</key>
+	<string>無需密碼即可更改所有 App</string>
+	<key>Change it in Hue › Settings › Recipes</key>
+	<string>可在「Hue › 設定 › 配方」中更改</string>
+	<key>Change photo…</key>
+	<string>更換照片…</string>
 	<key>Charging</key>
 	<string>充電中</string>
 	<key>Check again</key>
@@ -200,10 +262,16 @@
 	<string>勾選 App，即可只在這些 App 上預覽主題</string>
 	<key>Check the previews</key>
 	<string>檢查預覽</string>
+	<key>Checked apps (or the first 10 apps Hue can change), A–Z.</key>
+	<string>已勾選的 App（若沒有，則為 Hue 可更改的前 10 個 App），依 A–Z 排列。</string>
 	<key>Chess club</key>
 	<string>西洋棋社</string>
 	<key>Choose</key>
 	<string>選擇</string>
+	<key>Choose a photo first.</key>
+	<string>請先選擇照片。</string>
+	<key>Choose a photo you own or may use.</key>
+	<string>請選擇你擁有或有權使用的照片。</string>
 	<key>Choose a picture in Hue › Desktop Widgets.</key>
 	<string>請在 Hue ›「桌面小工具」中選擇圖片。</string>
 	<key>Choose an image you own or may use (PNG, JPEG, HEIC, SVG or ICNS).</key>
@@ -212,6 +280,8 @@
 	<string>選擇其他影像</string>
 	<key>Choose from Hue's App List…</key>
 	<string>從 Hue 的 App 列表中選擇…</string>
+	<key>Choose photo…</key>
+	<string>選擇照片…</string>
 	<key>Choose which apps are listed</key>
 	<string>選擇要列出的 App</string>
 	<key>Choose…</key>
@@ -222,6 +292,8 @@
 	<string>透明</string>
 	<key>Clear Dark</key>
 	<string>深色透明</string>
+	<key>Clear Tinted</key>
+	<string>透明著色</string>
 	<key>Clear glass</key>
 	<string>透明玻璃</string>
 	<key>Clear styles may not look good for this app — try Tint or Mono, or import your own image.</key>
@@ -248,28 +320,40 @@
 	<string>時鐘 + 天氣</string>
 	<key>Clock, Weather + System</key>
 	<string>時鐘、天氣 + 系統</string>
+	<key>Close</key>
+	<string>關閉</string>
 	<key>Close window</key>
 	<string>關閉視窗</string>
+	<key>Close without changes</key>
+	<string>關閉且不變更</string>
 	<key>Cloudy</key>
 	<string>多雲</string>
 	<key>Coding plan usage (ccbar)</key>
 	<string>程式方案用量（ccbar）</string>
 	<key>Color</key>
 	<string>顏色</string>
+	<key>Colors: %lld</key>
+	<string>顏色：%lld</string>
 	<key>Columns</key>
 	<string>欄數</string>
 	<key>Come back to Hue. It checks again automatically.</key>
 	<string>回到 Hue 後會自動再次檢查。</string>
+	<key>Community tuning for apps whose glass glyph needs help. Recipes are data only — no images, no code.</key>
+	<string>社群為玻璃圖形效果不佳的 App 提供的調整。配方只是資料，不含影像，也不含程式碼。</string>
 	<key>Copy the newest version and your current widgets</key>
 	<string>拷貝最新版本與你目前的小工具</string>
 	<key>Could not prepare the icon for %@.</key>
 	<string>無法準備「%@」的圖像。</string>
+	<key>Could not reach the Hue helper: %@</key>
+	<string>無法連接 Hue 輔助程式：%@</string>
 	<key>Could not start: %@</key>
 	<string>無法啟動：%@</string>
 	<key>Could not turn on auto re-apply: %@</key>
 	<string>無法開啟自動重新套用：%@</string>
 	<key>Couldn't find “%@”.</key>
 	<string>找不到「%@」。</string>
+	<key>Couldn't load the catalog: %@</key>
+	<string>無法載入目錄：%@</string>
 	<key>Couldn't save widgets: %@</key>
 	<string>無法儲存小工具：%@</string>
 	<key>Current step</key>
@@ -312,20 +396,34 @@
 	<string>桌面小工具與鎖定螢幕，採用你的 Hue 主題風格</string>
 	<key>Desktop widgets are turned off in Hue › Widgets, so the filter is hidden too.</key>
 	<string>Hue › 小工具中已關閉桌面小工具，因此濾鏡也被隱藏。</string>
+	<key>Dew</key>
+	<string>露珠</string>
+	<key>Dew glass</key>
+	<string>露珠玻璃</string>
 	<key>Digital</key>
 	<string>數字</string>
 	<key>Dim</key>
 	<string>調暗</string>
 	<key>Dock</key>
 	<string>Dock</string>
+	<key>Dock order</key>
+	<string>Dock 順序</string>
 	<key>Dock restarted.</key>
 	<string>已重新啟動 Dock。</string>
 	<key>Done</key>
 	<string>完成</string>
 	<key>Done. Your icons are changed. “Restore all” puts the originals back any time.</key>
 	<string>完成，圖像已更改。隨時可用「全部復原」恢復原始圖像。</string>
+	<key>Download one recipe file (up to 32 KB) and install it after checking it</key>
+	<string>下載一個配方檔案（最大 32 KB），檢查後安裝</string>
+	<key>Download the catalog again</key>
+	<string>重新下載目錄</string>
+	<key>Download, check and install this recipe</key>
+	<string>下載、檢查並安裝此配方</string>
 	<key>Drag an icon on the desktop to move it. Drop apps, files or folders from Finder or the Dock on this window to add more.</key>
 	<string>在桌面上拖移圖像即可移動。將 App、檔案或檔案夾從 Finder 或 Dock 拖到此視窗即可加入更多。</string>
+	<key>Drag rows to reorder, or add and remove apps.</key>
+	<string>拖移各列以重新排序，或加入和移除 App。</string>
 	<key>Drag to reorder</key>
 	<string>拖移以重新排列</string>
 	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
@@ -336,18 +434,24 @@
 	<string>毛毛雨</string>
 	<key>Drop a PNG, JPEG, HEIC, SVG or ICNS here</key>
 	<string>將 PNG、JPEG、HEIC、SVG 或 ICNS 拖放到這裡</string>
+	<key>Drop a photo here</key>
+	<string>將照片拖到這裡</string>
 	<key>Drop apps here</key>
 	<string>將 App 拖到這裡</string>
 	<key>Drop apps here from Finder or the Dock, or use the buttons below.</key>
 	<string>從 Finder 或 Dock 把 App 拖到這裡，或使用下方按鈕。</string>
 	<key>Duotone</key>
 	<string>雙色調</string>
+	<key>Each icon's plate shows one slice of your photo, so the apps side by side form the whole picture. The glyph stays on top in white glass.</key>
+	<string>每個圖像的底板顯示照片的一部分，App 並排時就組成完整的照片。圖形以白色玻璃顯示在上面。</string>
 	<key>Edit Launcher…</key>
 	<string>編輯啟動器…</string>
 	<key>Effect</key>
 	<string>效果</string>
 	<key>Emoji &amp; Symbols</key>
 	<string>表情符號與符號</string>
+	<key>Enter an https:// address first.</key>
+	<string>請先輸入 https:// 位址。</string>
 	<key>Error:</key>
 	<string>錯誤：</string>
 	<key>Event</key>
@@ -366,10 +470,22 @@
 	<string>輸出主題…</string>
 	<key>Export failed: %@</key>
 	<string>輸出失敗：%@</string>
+	<key>Export palette only…</key>
+	<string>僅輸出調色盤…</string>
+	<key>Export recipe…</key>
+	<string>輸出配方…</string>
 	<key>Export theme…</key>
 	<string>輸出主題…</string>
+	<key>Exported the recipe to %@.</key>
+	<string>已將配方輸出到 %@。</string>
 	<key>Exported “%@” (apps: %lld).</key>
 	<string>已輸出「%@」（App：%lld 個）。</string>
+	<key>Exported “%@” to %@.</key>
+	<string>已將「%@」輸出到 %@。</string>
+	<key>Export…</key>
+	<string>輸出…</string>
+	<key>Extra room around the glyph on the new glass plate.</key>
+	<string>新玻璃底板上圖形周圍的額外空間。</string>
 	<key>Face</key>
 	<string>錶面</string>
 	<key>Failed %lld: %@</key>
@@ -384,6 +500,10 @@
 	<string>Finder 搜尋視窗</string>
 	<key>Fit all apps</key>
 	<string>容納所有 App</string>
+	<key>Fluted</key>
+	<string>長虹</string>
+	<key>Fluted glass</key>
+	<string>長虹玻璃</string>
 	<key>Fog</key>
 	<string>霧</string>
 	<key>Follow Hue theme (%@)</key>
@@ -400,6 +520,10 @@
 	<string>Apple 免費提供，也隨附於 Xcode。</string>
 	<key>Fresh week</key>
 	<string>新的一週</string>
+	<key>Frosted</key>
+	<string>磨砂</string>
+	<key>Frosted glass</key>
+	<string>磨砂玻璃</string>
 	<key>Get Icon Composer</key>
 	<string>取得 Icon Composer</string>
 	<key>Getting started</key>
@@ -412,18 +536,24 @@
 	<string>GitHub 沒有回應，Hue 稍後會再試一次。</string>
 	<key>GitHub stars</key>
 	<string>GitHub 星星</string>
+	<key>Glass</key>
+	<string>玻璃</string>
 	<key>Glass frame</key>
 	<string>玻璃相框</string>
 	<key>Glass panel</key>
 	<string>玻璃面板</string>
 	<key>Glass quality %lld/100</key>
 	<string>玻璃品質 %lld/100</string>
+	<key>Glass quality %lld/100 · low</key>
+	<string>玻璃品質 %lld/100 · 低</string>
 	<key>Glass quality %lld/100: %@</key>
 	<string>玻璃品質 %lld/100：%@</string>
 	<key>Glyph</key>
 	<string>圖形</string>
 	<key>Glyph color</key>
 	<string>圖形顏色</string>
+	<key>Glyph from</key>
+	<string>圖形來源</string>
 	<key>Go back to the app's own icon shape</key>
 	<string>恢復 App 本身的圖像形狀</string>
 	<key>Got it</key>
@@ -436,6 +566,8 @@
 	<string>合併為啟動器</string>
 	<key>H:%lld°  L:%lld°</key>
 	<string>高 %lld°  低 %lld°</string>
+	<key>Height</key>
+	<string>高度</string>
 	<key>Hidden while locked</key>
 	<string>鎖定時隱藏</string>
 	<key>Hide</key>
@@ -450,6 +582,10 @@
 	<string>亮部</string>
 	<key>Home overlay</key>
 	<string>主畫面疊層</string>
+	<key>How different from the background a pixel must be to count as glyph. Lower keeps more.</key>
+	<string>像素與背景要相差多少才算作圖形。數值越低，保留越多。</string>
+	<key>How far from the glyph color a pixel may be and still count.</key>
+	<string>像素與圖形顏色相差多少仍算在內。</string>
 	<key>Hue</key>
 	<string>Hue</string>
 	<key>Hue adds a screen saver with your widgets in Liquid Glass. Set up copies it to your Mac and opens Screen Saver settings, where you choose “Hue” yourself. Hue never changes your screen saver or lock settings.</key>
@@ -460,12 +596,16 @@
 	<string>Hue 可以更改此圖像。</string>
 	<key>Hue can't read “%@” as an image. Use PNG, JPEG, HEIC, SVG or ICNS.</key>
 	<string>Hue 無法將「%@」讀取為影像。請使用 PNG、JPEG、HEIC、SVG 或 ICNS。</string>
+	<key>Hue couldn't read your Dock's apps; using A–Z instead.</key>
+	<string>Hue 無法讀取 Dock 中的 App，改為依 A–Z 排列。</string>
 	<key>Hue has no record of changing %@.</key>
 	<string>Hue 沒有更改過「%@」的紀錄。</string>
 	<key>Hue looks the city up with Open-Meteo. It never uses your Mac's location.</key>
 	<string>Hue 透過 Open-Meteo 查詢城市，絕不會使用你 Mac 的位置。</string>
 	<key>Hue only writes each app's Finder icon. It never changes the app's code, and **Restore all** puts every icon back.</key>
 	<string>Hue 只會寫入每個 App 在 Finder 中的圖像，絕不會更改 App 的程式碼，而且**全部復原**可將所有圖像恢復原狀。</string>
+	<key>Hue picks %lld colors from your photo and makes a theme for icons and widgets. The theme file holds only the colors.</key>
+	<string>Hue 會從照片中選取 %lld 種顏色，為圖像和小工具製作主題。主題檔案只包含顏色。</string>
 	<key>Hue will re-apply your icons after app updates. Look for the palette in the menu bar.</key>
 	<string>App 更新後，Hue 會重新套用你的圖像。請留意選單列中的調色盤圖像。</string>
 	<key>Hue will run this every %lld s as you, with a time limit of %@ s:</key>
@@ -480,6 +620,8 @@
 	<string>圖像</string>
 	<key>Icon Composer</key>
 	<string>Icon Composer</string>
+	<key>Icon shape</key>
+	<string>圖像形狀</string>
 	<key>Icon size</key>
 	<string>圖像大小</string>
 	<key>Icon: the picture itself, fitted into the squircle. Glyph: the shape that Clear, Clear Dark, Tinted, Dark and Metal put on their glass plate.</key>
@@ -490,6 +632,8 @@
 	<string>僅圖示</string>
 	<key>If the Dock still shows old icons, use Restart Dock.</key>
 	<string>如果 Dock 仍顯示舊圖像，請使用「重新啟動 Dock」。</string>
+	<key>Ignore border</key>
+	<string>忽略邊框</string>
 	<key>Image</key>
 	<string>影像</string>
 	<key>Images are copied into Hue's folder. Exported themes include them, so only use images you own or may share.</key>
@@ -498,16 +642,46 @@
 	<string>你匯入的影像會包含在主題檔案中，App 圖像本身則不會。請只分享你擁有的影像。</string>
 	<key>Import Theme…</key>
 	<string>匯入主題…</string>
+	<key>Import file…</key>
+	<string>從檔案輸入…</string>
+	<key>Import from URL</key>
+	<string>從 URL 輸入</string>
+	<key>Import photo theme…</key>
+	<string>輸入照片主題…</string>
+	<key>Import recipe…</key>
+	<string>輸入配方…</string>
 	<key>Import theme…</key>
 	<string>匯入主題…</string>
+	<key>Imported the photo theme “%@”. Pick it under Theme › Photo.</key>
+	<string>已輸入照片主題「%@」。可在「主題 › 照片」中選擇。</string>
 	<key>Imported “%@”. Apps previewed: %lld.</key>
 	<string>已匯入「%@」。已預覽的 App：%lld 個。</string>
+	<key>Import…</key>
+	<string>輸入…</string>
 	<key>In **Privacy &amp; Security › App Management**, turn on **Hue**. (Use **+** to add it if it is not listed.)</key>
 	<string>在**隱私權與安全性 › App管理**中開啟 **Hue**。（如果未列出，請使用 **+** 加入。）</string>
 	<key>Include %lld anyway</key>
 	<string>仍要加入 %lld 個</string>
+	<key>Include the photo in exported files</key>
+	<string>在輸出的檔案中包含照片</string>
+	<key>Install</key>
+	<string>安裝</string>
 	<key>Install Hue's screen saver and open Screen Saver settings</key>
 	<string>安裝 Hue 的螢幕保護程式並打開「螢幕保護程式」設定</string>
+	<key>Install a recipe file</key>
+	<string>安裝配方檔案</string>
+	<key>Install recipe files from disk</key>
+	<string>從磁碟安裝配方檔案</string>
+	<key>Installed</key>
+	<string>已安裝</string>
+	<key>Installed recipes: %@. </key>
+	<string>已安裝配方：%@。</string>
+	<key>Installed the recipe for %@.</key>
+	<string>已安裝 %@ 的配方。</string>
+	<key>Installs a small helper once (macOS asks for your administrator password). It can only set or remove custom icons of apps in /Applications and ~/Applications.</key>
+	<string>一次性安裝一個小型輔助程式（macOS 會要求輸入管理者密碼）。它只能設定或移除 /Applications 和 ~/Applications 中 App 的自訂圖示。</string>
+	<key>Invert (use the background as the glyph)</key>
+	<string>反轉（將背景用作圖形）</string>
 	<key>Its settings are deleted. You can add it again from the gallery.</key>
 	<string>其設定已刪除。你可以從圖庫再次加入。</string>
 	<key>Its widgets are removed from the desktop. The apps themselves are not touched.</key>
@@ -524,6 +698,10 @@
 	<string>啟動器</string>
 	<key>Layout</key>
 	<string>佈局</string>
+	<key>Leave this app out</key>
+	<string>排除此 App</string>
+	<key>Leaves out the icon's edge: frames, rims and glows.</key>
+	<string>排除圖像邊緣：邊框、輪廓和光暈。</string>
 	<key>Left</key>
 	<string>左</string>
 	<key>Left out %lld that may not look good.</key>
@@ -554,6 +732,14 @@
 	<string>和 Aki 吃午餐</string>
 	<key>Make a new launcher set</key>
 	<string>新增啟動器</string>
+	<key>Make a theme or a mosaic from one of your photos</key>
+	<string>用你的照片製作主題或馬賽克</string>
+	<key>Make everything glass</key>
+	<string>全部變成玻璃</string>
+	<key>Make everything glass: one material on every app Hue can change (apps whose glass would look poor are left out)</key>
+	<string>全部變成玻璃：為 Hue 可更改的所有 App 使用同一種材質（玻璃效果差的 App 除外）</string>
+	<key>Manual</key>
+	<string>手動</string>
 	<key>Medium</key>
 	<string>中</string>
 	<key>Memory</key>
@@ -588,6 +774,8 @@
 	<string>我的 Hue 主題</string>
 	<key>My desktop widgets</key>
 	<string>我的桌面小工具</string>
+	<key>My photo</key>
+	<string>我的照片</string>
 	<key>Name</key>
 	<string>名稱</string>
 	<key>Needs password</key>
@@ -618,6 +806,12 @@
 	<string>尚無啟動器。請在 Hue › 啟動器中加入。</string>
 	<key>No more events</key>
 	<string>沒有其他行程</string>
+	<key>No recipe for this app. Tune the glyph below, or find one in Browse recipes.</key>
+	<string>此 App 沒有配方。請在下方調整圖形，或在「瀏覽配方」中尋找。</string>
+	<key>No recipes</key>
+	<string>沒有配方</string>
+	<key>No recipes for your apps yet</key>
+	<string>你的 App 暫無配方</string>
 	<key>No result from the helper.</key>
 	<string>輔助程式沒有傳回結果。</string>
 	<key>No value at “%@”.</key>
@@ -638,12 +832,16 @@
 	<string>未安裝：%lld 個。</string>
 	<key>Not now</key>
 	<string>現在不要</string>
+	<key>Not on this Mac</key>
+	<string>不在此 Mac 上</string>
 	<key>Not set</key>
 	<string>未設定</string>
 	<key>Nothing scheduled</key>
 	<string>沒有排定的行程</string>
 	<key>Nothing to restore: Hue hasn't changed any icons yet.</key>
 	<string>沒有可復原的項目：Hue 尚未更改任何圖像。</string>
+	<key>Nothing tuned yet.</key>
+	<string>尚未調整任何內容。</string>
 	<key>Nothing yet</key>
 	<string>尚無內容</string>
 	<key>Now</key>
@@ -652,8 +850,14 @@
 	<string>好</string>
 	<key>OK:</key>
 	<string>成功：</string>
+	<key>Off</key>
+	<string>關</string>
 	<key>Off by default: Hue draws every style itself. If you turn this on and Icon Composer is on your Mac (it comes with Xcode, or as a free app from Apple), Hue asks Apple's own tool to draw Clear, Clear Dark, Tinted and Dark. Hue doesn't include or download any Apple tools.</key>
 	<string>預設為關閉：Hue 會自行繪製所有風格。如果開啟此選項，且你的 Mac 上有 Icon Composer（隨附於 Xcode，或為 Apple 的免費 App），Hue 會請 Apple 自己的工具繪製透明、深色透明、色調與深色風格。Hue 不包含也不會下載任何 Apple 工具。</string>
+	<key>Off: the theme file holds only the palette. On: the photo is embedded too.</key>
+	<string>關：主題檔案只包含調色盤。開：同時嵌入照片。</string>
+	<key>Offline: showing the catalog from %@.</key>
+	<string>離線：顯示 %@ 的目錄。</string>
 	<key>Older styles (Metal)</key>
 	<string>舊版風格（金屬）</string>
 	<key>On</key>
@@ -670,10 +874,14 @@
 	<string>請只核准你了解的指令。</string>
 	<key>Only apps Hue can change</key>
 	<string>只顯示 Hue 能更改的 App</string>
+	<key>Only apps on this Mac</key>
+	<string>僅限此 Mac 上的 App</string>
 	<key>Only https:// URLs are allowed (%@).</key>
 	<string>只允許 https:// URL（%@）。</string>
 	<key>Only needed above 60 requests an hour. Stored in your Keychain; a read-only token without scopes is enough.</key>
 	<string>每小時超過 60 次請求時才需要。會儲存在你的鑰匙圈中；不含任何權限範圍的唯讀權杖就足夠了。</string>
+	<key>Only part of the icon</key>
+	<string>僅圖像的一部分</string>
 	<key>Open</key>
 	<string>打開</string>
 	<key>Open App Management settings</key>
@@ -682,6 +890,8 @@
 	<string>打開「App管理」設定…</string>
 	<key>Open Hue</key>
 	<string>打開 Hue</string>
+	<key>Open Login Items settings</key>
+	<string>打開登入項目設定</string>
 	<key>Open Screen Saver Settings</key>
 	<string>打開「螢幕保護程式」設定</string>
 	<key>Open System Settings</key>
@@ -702,10 +912,16 @@
 	<string>選用</string>
 	<key>Options</key>
 	<string>選項</string>
+	<key>Order</key>
+	<string>順序</string>
 	<key>Original</key>
 	<string>原始</string>
+	<key>Other photo…</key>
+	<string>其他照片…</string>
 	<key>Output is larger than 256 KB.</key>
 	<string>輸出超過 256 KB。</string>
+	<key>Owned by the system. The Hue helper changes it without a password.</key>
+	<string>由系統擁有。Hue 輔助程式會在不需密碼的情況下更改它。</string>
 	<key>Owned by the system. macOS will ask for your Mac password when you apply (Hue never sees it).</key>
 	<string>由系統擁有。套用時 macOS 會要求輸入你的 Mac 密碼（Hue 不會看到）。</string>
 	<key>Owned by the system. macOS will ask for your password when you apply.</key>
@@ -714,6 +930,8 @@
 	<string>PNG、JPEG、HEIC、SVG… Hue 會在自己的檔案夾中保留一份拷貝。</string>
 	<key>Padding</key>
 	<string>邊距</string>
+	<key>Part of a photo mosaic</key>
+	<string>照片馬賽克的一部分</string>
 	<key>Partly cloudy</key>
 	<string>局部多雲</string>
 	<key>Pastel</key>
@@ -722,8 +940,16 @@
 	<string>權限</string>
 	<key>Photo</key>
 	<string>照片</string>
+	<key>Photo glass</key>
+	<string>照片玻璃</string>
+	<key>Photo mosaic</key>
+	<string>照片馬賽克</string>
+	<key>Photo mosaic…</key>
+	<string>照片馬賽克…</string>
 	<key>Pick a data source in the widget's settings.</key>
 	<string>請在小工具的設定中選擇資料來源。</string>
+	<key>Pick a photo you own or may use</key>
+	<string>選擇你擁有或有權使用的照片</string>
 	<key>Pick a theme</key>
 	<string>選擇主題</string>
 	<key>Pick a theme or check some apps first.</key>
@@ -732,6 +958,14 @@
 	<string>選擇主題，即可在你的 App 上預覽。</string>
 	<key>Pick an image file</key>
 	<string>選擇影像檔案</string>
+	<key>Pick another photo</key>
+	<string>選擇另一張照片</string>
+	<key>Pick at least two apps.</key>
+	<string>請至少選擇兩個 App。</string>
+	<key>Pick the part of the icon that holds the mark; Hue centers it on the glass.</key>
+	<string>選擇圖像中包含標誌的部分；Hue 會將其置於玻璃中央。</string>
+	<key>Pick the photo behind the glass</key>
+	<string>選擇玻璃後面的照片</string>
 	<key>Picture</key>
 	<string>圖片</string>
 	<key>Place Apps Separately</key>
@@ -758,10 +992,18 @@
 	<string>預覽「%@」。按下「套用」之前不會有任何變更。</string>
 	<key>Preview on</key>
 	<string>預覽背景</string>
+	<key>Preview on apps</key>
+	<string>在 App 上預覽</string>
 	<key>Previewing %@.</key>
 	<string>正在預覽「%@」。</string>
+	<key>Previewing a photo mosaic on %lld apps. Nothing is changed until you press Apply.</key>
+	<string>正在 %lld 個 App 上預覽照片馬賽克。按下「套用」前不會有任何變更。</string>
 	<key>Previews the %@ theme on the checked apps</key>
 	<string>在勾選的 App 上預覽「%@」主題</string>
+	<key>Prism</key>
+	<string>稜鏡</string>
+	<key>Prism glass</key>
+	<string>稜鏡玻璃</string>
 	<key>Public repositories. Hue asks GitHub at most every 30 minutes and caches the counts.</key>
 	<string>公開的儲存庫。Hue 最多每 30 分鐘向 GitHub 查詢一次，並快取數量。</string>
 	<key>Put %@ on your desktop</key>
@@ -774,6 +1016,8 @@
 	<string>要恢復原始圖像嗎？</string>
 	<key>Put back this app's original icon</key>
 	<string>恢復此 App 的原始圖像</string>
+	<key>Put the mosaic on these apps' previews. Nothing changes until you press Apply.</key>
+	<string>將馬賽克放到這些 App 的預覽上。按下「套用」前不會有任何變更。</string>
 	<key>Put this launcher on your desktop with the look above</key>
 	<string>以上方選擇的外觀將此啟動器放到桌面</string>
 	<key>Put this launcher's separate app icons back together in one launcher widget</key>
@@ -784,6 +1028,8 @@
 	<string>結束</string>
 	<key>Rain</key>
 	<string>雨</string>
+	<key>Rainbow dispersion along the edges.</key>
+	<string>邊緣出現彩虹色散。</string>
 	<key>Re-applied %@ at %@.</key>
 	<string>已於 %2$@ 重新套用 %1$@。</string>
 	<key>Re-apply all</key>
@@ -792,8 +1038,22 @@
 	<string>自動重新套用我的圖像</string>
 	<key>Re-apply now</key>
 	<string>立即重新套用</string>
+	<key>Recipe</key>
+	<string>配方</string>
+	<key>Recipe by %@</key>
+	<string>配方作者：%@</string>
+	<key>Recipe installed</key>
+	<string>已安裝配方</string>
+	<key>Recipe turned off for %@. Hue separates the glyph automatically.</key>
+	<string>已為 %@ 關閉配方。Hue 會自動分離圖形。</string>
+	<key>Recipes</key>
+	<string>配方</string>
 	<key>Redacted</key>
 	<string>隱藏內容</string>
+	<key>Refresh</key>
+	<string>重新整理</string>
+	<key>Remember this tuning for this app on this Mac. Hue uses it every time you style the app.</key>
+	<string>在此 Mac 上記住此 App 的調整。每次為該 App 設定樣式時，Hue 都會使用它。</string>
 	<key>Remove</key>
 	<string>移除</string>
 	<key>Remove Hue's screen saver?</key>
@@ -826,6 +1086,8 @@
 	<string>取代…</string>
 	<key>Repositories</key>
 	<string>儲存庫</string>
+	<key>Reset</key>
+	<string>重置</string>
 	<key>Reset template</key>
 	<string>重置範本</string>
 	<key>Reset to %@</key>
@@ -856,16 +1118,32 @@
 	<string>與桌面相同</string>
 	<key>Save</key>
 	<string>儲存</string>
+	<key>Save and preview</key>
+	<string>儲存並預覽</string>
+	<key>Save as recipe</key>
+	<string>儲存為配方</string>
 	<key>Save it in your Keychain</key>
 	<string>儲存在你的鑰匙圈中</string>
+	<key>Save the theme and preview it on your apps. Nothing changes until you press Apply.</key>
+	<string>儲存主題並在你的 App 上預覽。按下「套用」前不會有任何變更。</string>
+	<key>Save the theme as a file to share</key>
+	<string>將主題儲存為檔案以便分享</string>
+	<key>Save the tuning as a small JSON file (no images) to share or contribute to the catalog</key>
+	<string>將調整儲存為小型 JSON 檔案（不含影像），用於分享或貢獻到目錄</string>
 	<key>Save your changes</key>
 	<string>儲存你的變更</string>
+	<key>Saved a recipe for %@. Hue uses it whenever you style this app.</key>
+	<string>已儲存 %@ 的配方。每次為此 App 設定樣式時，Hue 都會使用它。</string>
 	<key>Saved in Keychain</key>
 	<string>已儲存在鑰匙圈</string>
+	<key>Saved photo themes</key>
+	<string>已儲存的照片主題</string>
 	<key>Screen saver installed</key>
 	<string>已安裝螢幕保護程式</string>
 	<key>Screenshot</key>
 	<string>截圖</string>
+	<key>Search</key>
+	<string>搜尋</string>
 	<key>Search apps</key>
 	<string>搜尋 App</string>
 	<key>Select a launcher in the list first.</key>
@@ -914,6 +1192,8 @@
 	<string>大小</string>
 	<key>Small</key>
 	<string>小</string>
+	<key>Smooth frosted glass (the classic Clear look).</key>
+	<string>平滑的磨砂玻璃（經典透明外觀）。</string>
 	<key>Snow</key>
 	<string>雪</string>
 	<key>Solid window (no transparency)</key>
@@ -932,8 +1212,14 @@
 	<string>強度</string>
 	<key>Style</key>
 	<string>風格</string>
+	<key>Suggested: %@%@</key>
+	<string>建議：%@%@</string>
+	<key>Switch Hue on under System Settings › General › Login Items › Allow in the Background</key>
+	<string>請在「系統設定」›「一般」›「登入項目」›「允許在背景執行」中打開 Hue</string>
 	<key>Switch apps</key>
 	<string>切換 App</string>
+	<key>Switch this app to the recipe's suggested style</key>
+	<string>將此 App 切換為配方建議的樣式</string>
 	<key>Switch windows</key>
 	<string>切換視窗</string>
 	<key>System</key>
@@ -948,28 +1234,66 @@
 	<string>測試</string>
 	<key>The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only.</key>
 	<string>ccbar 選單列 App 記錄的 7 天用量。需要 ccbar；只讀取其本機檔案。</string>
+	<key>The Hue helper is not available in this build.</key>
+	<string>此版本不提供 Hue 輔助程式。</string>
 	<key>The administrator prompt failed.</key>
 	<string>管理者提示失敗。</string>
+	<key>The download is larger than Hue allows for recipes.</key>
+	<string>下載內容超出 Hue 允許的配方大小。</string>
+	<key>The file includes only the colors, not the photo.</key>
+	<string>檔案只包含顏色，不含照片。</string>
+	<key>The file includes your photo. Share it only if you may share the picture.</key>
+	<string>檔案包含你的照片。僅在你有權分享這張照片時才分享。</string>
+	<key>The helper runs as root, accepts requests only from this copy of Hue (checked by its code signature), and can do nothing but set or remove custom app icons in /Applications and ~/Applications. Uninstall it here at any time.</key>
+	<string>輔助程式以 root 身分執行，只接受這份 Hue 的請求（透過程式碼簽章檢查），除了設定或移除 /Applications 和 ~/Applications 中 App 的自訂圖示外什麼也做不了。你可以隨時在這裡解除安裝。</string>
 	<key>The hue-helper tool is missing from Hue.app. Reinstall Hue.</key>
 	<string>Hue.app 中缺少 hue-helper 工具。請重新安裝 Hue。</string>
 	<key>The output is not JSON.</key>
 	<string>輸出不是 JSON。</string>
+	<key>The photo in this theme file is too large.</key>
+	<string>此主題檔案中的照片過大。</string>
+	<key>The recipe catalog isn't valid: %@</key>
+	<string>配方目錄無效：%@</string>
+	<key>The recipe doesn't match the catalog's checksum.</key>
+	<string>配方與目錄的檢查碼不符。</string>
 	<key>The screen saver runs in Apple's sandboxed screen saver host. It has no network access or passwords of its own: Hue copies the layout, the last weather and GitHub values it fetched, and the pictures it needs into ~/Library/Application Support/Hue/LockScreen, and refreshes them while Hue runs.</key>
 	<string>螢幕保護程式在 Apple 的沙盒化螢幕保護程式主機中執行，本身沒有網路存取權限或密碼：Hue 會將佈局、最近取得的天氣與 GitHub 數值以及所需的圖片拷貝到 ~/Library/Application Support/Hue/LockScreen，並在 Hue 執行期間更新。</string>
+	<key>The server answered with error %lld.</key>
+	<string>伺服器回傳錯誤 %lld。</string>
 	<key>The shortcut works while Hue is running and needs no Accessibility permission.</key>
 	<string>Hue 執行時即可使用此快速鍵，不需要輔助使用權限。</string>
 	<key>Theme</key>
 	<string>主題</string>
+	<key>Theme from photo</key>
+	<string>從照片產生主題</string>
+	<key>Theme from photo…</key>
+	<string>從照片產生主題…</string>
+	<key>Theme name</key>
+	<string>主題名稱</string>
+	<key>Themes made from your photos</key>
+	<string>用你的照片製作的主題</string>
 	<key>These apps' shapes can't be cut out cleanly, so Clear styles may look noisy or faint.</key>
 	<string>這些 App 的形狀無法乾淨地裁切，因此透明風格可能看起來雜亂或模糊。</string>
+	<key>This app has no bundle ID, so it can't have a recipe.</key>
+	<string>此 App 沒有 Bundle ID，因此不能使用配方。</string>
+	<key>This app has no bundle ID.</key>
+	<string>此 App 沒有 Bundle ID。</string>
 	<key>This app is owned by %@. macOS will ask for an administrator password when you apply; you type it into the system dialog, Hue never sees it.</key>
 	<string>此 App 的擁有者是 %@。套用時 macOS 會要求輸入管理者密碼；密碼是輸入在系統對話框中，Hue 不會看到。</string>
+	<key>This file is not a Hue photo theme.</key>
+	<string>此檔案不是 Hue 照片主題。</string>
 	<key>This file is not a Hue theme.</key>
 	<string>此檔案不是 Hue 主題。</string>
 	<key>This is a macOS system app. macOS doesn't let any app change its icon.</key>
 	<string>這是 macOS 系統 App。macOS 不允許任何 App 更改其圖像。</string>
+	<key>This recipe isn't valid: </key>
+	<string>此配方無效：</string>
+	<key>This recipe needs Hue %@ or later.</key>
+	<string>此配方需要 Hue %@ 或以上版本。</string>
 	<key>This theme was made by a newer Hue (format %lld).</key>
 	<string>此主題是由較新版本的 Hue 製作（格式 %lld）。</string>
+	<key>Threshold</key>
+	<string>臨界值</string>
 	<key>Thunderstorm</key>
 	<string>雷雨</string>
 	<key>Time and date, digital or analog, in any time zone.</key>
@@ -988,16 +1312,24 @@
 	<string>今天的日期與你接下來的行程（加入時會要求取用行事曆）。</string>
 	<key>Token (optional)</key>
 	<string>權杖（選用）</string>
+	<key>Tolerance</key>
+	<string>容許度</string>
 	<key>Top</key>
 	<string>上</string>
 	<key>Try It</key>
 	<string>試試看</string>
+	<key>Tune an app in the inspector and use Export recipe… to contribute one.</key>
+	<string>在檢閱器中調整 App，然後用「輸出配方…」來貢獻配方。</string>
+	<key>Tune glyph</key>
+	<string>調整圖形</string>
 	<key>Turn Hue on in Privacy &amp; Security › App Management</key>
 	<string>在「隱私權與安全性」›「App管理」中開啟 Hue</string>
 	<key>Turn all desktop widgets on or off</key>
 	<string>開啟或關閉所有桌面小工具</string>
 	<key>Turn off auto re-apply</key>
 	<string>關閉自動重新套用</string>
+	<key>Turn the recipe off to see Hue's automatic separation for this app</key>
+	<string>關閉配方，查看 Hue 對此 App 的自動分離效果</string>
 	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
 	<string>關閉 Hue 視窗的半透明玻璃效果，讓文字更易讀。不影響你的圖示和小工具。</string>
 	<key>Type a city in the widget's settings.</key>
@@ -1014,6 +1346,10 @@
 	<string>還原</string>
 	<key>Undone. Original icons are back.</key>
 	<string>已還原，原始圖像已恢復。</string>
+	<key>Uninstall the Hue helper</key>
+	<string>解除安裝 Hue 輔助程式</string>
+	<key>Uninstall this recipe; Hue goes back to automatic separation</key>
+	<string>解除安裝此配方；Hue 回復自動分離</string>
 	<key>Units</key>
 	<string>單位</string>
 	<key>Unknown</key>
@@ -1026,40 +1362,64 @@
 	<string>App 更新通常會取代 App 並移除其自訂圖像。開啟此選項時，一個小型 Hue 輔助程式會在登入時啟動並常駐選單列，監看 /Applications 與 ~/Applications，並重新套用你儲存的風格。需要管理者密碼的 App 不會在背景更改，而是會顯示在選單列中。</string>
 	<key>Usage · ccbar</key>
 	<string>用量 · ccbar</string>
+	<key>Use</key>
+	<string>使用</string>
 	<key>Use %@</key>
 	<string>使用 %@</string>
 	<key>Use Apple's renderer when Xcode/Icon Composer is installed (optional)</key>
 	<string>安裝 Xcode/Icon Composer 時使用 Apple 的繪製工具（選用）</string>
+	<key>Use an https:// address for the recipe catalog.</key>
+	<string>配方目錄請使用 https:// 位址。</string>
 	<key>Use as</key>
 	<string>用作</string>
 	<key>Use either a command or a URL, not both.</key>
 	<string>請使用指令或 URL 其中之一，不要同時使用。</string>
 	<key>Use the Hue theme's color</key>
 	<string>使用 Hue 主題的顏色</string>
+	<key>Use the default catalog</key>
+	<string>使用預設目錄</string>
 	<key>Use the full path of the program (e.g. /usr/bin/%@).</key>
 	<string>請使用程式的完整路徑（例如 /usr/bin/%@）。</string>
+	<key>Use the whole icon again</key>
+	<string>重新使用整個圖像</string>
 	<key>Use your own image</key>
 	<string>使用你自己的影像</string>
+	<key>Using the recipe for %@.</key>
+	<string>正在使用 %@ 的配方。</string>
 	<key>Using “%@” for %@. Press Apply to write it.</key>
 	<string>將「%@」用於 %@。按下「套用」即可寫入。</string>
+	<key>Vertical reeded glass: ribs bend the glyph into stripes.</key>
+	<string>直紋長虹玻璃：紋路把圖形折成條紋。</string>
+	<key>Waiting for approval</key>
+	<string>等待核准</string>
 	<key>Waiting for ccbar…</key>
 	<string>正在等待 ccbar…</string>
 	<key>Wallpaper</key>
 	<string>桌面背景</string>
 	<key>Watching for app updates.</key>
 	<string>正在監看 App 更新。</string>
+	<key>Water droplets on the glass.</key>
+	<string>玻璃上的水珠。</string>
 	<key>Weather</key>
 	<string>天氣</string>
 	<key>Weather service returned no data.</key>
 	<string>天氣服務沒有傳回資料。</string>
 	<key>What the badges mean</key>
 	<string>標記的意思</string>
+	<key>Where the glass glyph comes from. Automatic works for most icons; pick a color or the brightest parts when it doesn't.</key>
+	<string>玻璃圖形從哪裡取得。大多數圖像用「自動」即可；效果不好時，請選擇顏色或最亮部分。</string>
+	<key>Whole icon</key>
+	<string>整個圖像</string>
 	<key>Widgets</key>
 	<string>小工具</string>
 	<key>Widgets that show numbers from your own command or URL</key>
 	<string>顯示你自己的指令或 URL 數字的小工具</string>
 	<key>Widgets you can click can be dragged on the desktop at any time. This mode also moves widgets that let clicks pass through, snapping them to the grid. Positions are saved for each display.</key>
 	<string>可點按的小工具隨時都能在桌面上拖移。此模式也能移動讓點按穿透的小工具，並對齊格線。位置會依每台顯示器分別儲存。</string>
+	<key>Width</key>
+	<string>寬度</string>
+	<key>With the Hue helper on, apps owned by the system are re-applied too, without a password.</key>
+	<string>開啟 Hue 輔助程式後，由系統擁有的 App 也會重新套用，不需密碼。</string>
 	<key>Working… please wait a moment.</key>
 	<string>處理中…請稍候。</string>
 	<key>Write this icon now. You can restore the original any time.</key>
@@ -1082,6 +1442,8 @@
 	<string>以格狀顯示你的 App：按一下即可開啟，從 Finder 或 Dock 拖入即可加入。</string>
 	<key>Your limit has reset</key>
 	<string>你的限額已重置</string>
+	<key>Your own recipes</key>
+	<string>你的配方</string>
 	<key>Your sources</key>
 	<string>你的來源</string>
 	<key>a macOS keyboard shortcut</key>
@@ -1108,8 +1470,12 @@
 	<string>圖形太小</string>
 	<key>hairline strokes turn faint in Clear</key>
 	<string>細線條在透明風格中會變淡</string>
+	<key>https://… recipe URL</key>
+	<string>https://… 配方 URL</string>
 	<key>in %@</key>
 	<string>%@後</string>
+	<key>larger than 1 MB</key>
+	<string>大於 1 MB</string>
 	<key>macOS asks for your administrator password. Hue never sees it.</key>
 	<string>macOS 會要求輸入你的管理者密碼。Hue 不會看到。</string>
 	<key>macOS blocks changes to this app until you turn Hue on in System Settings › Privacy &amp; Security › App Management.</key>
@@ -1126,10 +1492,14 @@
 	<string>macOS 會在鎖定螢幕之前以及等待你輸入密碼時顯示螢幕保護程式，因此**任何人只要在你的 Mac 前都能看到**。請在下方選擇每個小工具要在那裡顯示的內容。</string>
 	<key>macOS uses this shortcut for “%@”. Pick another one, or turn that shortcut off in System Settings › Keyboard › Keyboard Shortcuts.</key>
 	<string>macOS 將此快速鍵用於「%@」。請選擇其他快速鍵，或在「系統設定」›「鍵盤」›「鍵盤快速鍵」中關閉那個快速鍵。</string>
+	<key>made for a newer Hue (version %lld)</key>
+	<string>適用於較新的 Hue（版本 %lld）</string>
 	<key>many colors or shading are lost in Clear</key>
 	<string>多種顏色或陰影在透明風格中會遺失</string>
 	<key>noisy edges</key>
 	<string>邊緣雜亂</string>
+	<key>not a Hue recipe index</key>
+	<string>不是 Hue 配方索引</string>
 	<key>on all apps Hue can change</key>
 	<string>於 Hue 能更改的所有 App</string>
 	<key>owner/name, one per line</key>
@@ -1138,6 +1508,10 @@
 	<string>%@後重置</string>
 	<key>this app</key>
 	<string>此 App</string>
+	<key>too many entries</key>
+	<string>項目過多</string>
+	<key>tuned by a recipe</key>
+	<string>已由配方調整</string>
 	<key>weather.clear</key>
 	<string>晴朗</string>
 	<key>“%@” is not a list of numbers.</key>

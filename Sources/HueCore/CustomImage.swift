@@ -34,13 +34,16 @@ public final class CustomImageStore: @unchecked Sendable {
     /// Reads an image file and stores a normalized PNG copy. Returns the stored file name (content hash), so
     /// importing the same picture twice reuses one file.
     @discardableResult
-    public func importImage(at url: URL) throws -> String {
+    public func importImage(at url: URL, maxPixels: Int = CustomImageStore.maxPixels) throws -> String {
         guard let image = Self.load(url) else { throw ImportError.unreadable(url.lastPathComponent) }
-        return try store(image)
+        return try store(image, maxPixels: maxPixels)
     }
 
-    public func store(_ image: CGImage) throws -> String {
-        let scaled = Self.scaledToFit(image, maxPixels: Self.maxPixels)
+    public func store(_ image: CGImage) throws -> String { try store(image, maxPixels: Self.maxPixels) }
+
+    /// Stores `image` scaled to at most `maxPixels` on its longest side (photos for mosaics keep more detail).
+    public func store(_ image: CGImage, maxPixels: Int) throws -> String {
+        let scaled = Self.scaledToFit(image, maxPixels: maxPixels)
         let rep = NSBitmapImageRep(cgImage: scaled)
         guard let png = rep.representation(using: .png, properties: [:]) else { throw ImportError.unreadable("image") }
         let name = SHA256.hash(data: png).prefix(10).map { String(format: "%02x", $0) }.joined() + ".png"

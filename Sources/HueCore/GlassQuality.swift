@@ -30,18 +30,22 @@ public struct GlassQuality: Hashable, Sendable {
     public static var advice: String { L("Clear styles may not look good for this app — try Tint or Mono, or import your own image.") }
 
     /// Analyzes `source` at a small size (fast enough to run for every installed app).
-    public static func assess(_ source: CGImage, size: Int = 256, vision: Bool = IconRenderer.useVision) -> GlassQuality {
-        let (glyph, kind) = IconRenderer.extractGlyph(Bitmap(cgImage: source, width: size, height: size), vision: vision)
-        return assess(glyph: glyph, kind: kind)
+    /// With `tuning` (from a recipe or the Tune panel), the glyph is separated the way a person checked by
+    /// eye, so the score trusts it more: the base score is higher and every penalty counts half.
+    public static func assess(_ source: CGImage, size: Int = 256, vision: Bool = IconRenderer.useVision,
+                              tuning: GlyphTuning? = nil) -> GlassQuality {
+        let tuning = tuning?.isDefault == true ? nil : tuning
+        let (glyph, kind) = IconRenderer.extractGlyph(Bitmap(cgImage: source, width: size, height: size), vision: vision, tuning: tuning)
+        return assess(glyph: glyph, kind: kind, tuned: tuning != nil)
     }
 
-    static func assess(glyph: Bitmap, kind: IconRenderer.GlyphKind) -> GlassQuality {
+    static func assess(glyph: Bitmap, kind: IconRenderer.GlyphKind, tuned: Bool = false) -> GlassQuality {
         let w = glyph.width, h = glyph.height
         var reasons: [String] = []
         // Method: how trustworthy the separation is.
         var score: Double
         switch kind {
-        case .extracted: score = 1
+        case .extracted, .tuned: score = 1
         case .shaped: score = 0.9
         case .segmented: score = 0.6; reasons.append(L("busy background (separated by Vision)"))
         case .inset: score = 0.2; reasons.append(L("background too busy to separate the glyph"))
@@ -87,15 +91,21 @@ public struct GlassQuality: Hashable, Sendable {
         }
         let variance = n > 0 ? max(0, sum2 / n - (sum / n) * (sum / n)) : 0
 
+        // A tuned separation was checked by a person: penalties count half.
+        func penalty(_ f: Double) -> Double { tuned ? 1 - (1 - f) / 2 : f }
+        if tuned && kind != .inset {
+            if kind == .segmented { score = penalty(score) }
+            reasons.insert(L("tuned by a recipe"), at: 0)
+        }
         if kind != .inset {
-            if coverage < 0.02 { score *= 0.5; reasons.append(L("glyph is tiny")) }
-            else if coverage > 0.45 { score *= 0.6; reasons.append(L("glyph fills most of the icon")) }
-            if fragments > 12 { score *= 0.55; reasons.append(L("glyph is broken into \(fragments) pieces")) }
-            else if fragments > 6 { score *= 0.8; reasons.append(L("glyph has many pieces")) }
-            if filled > 0, Double(speckPixels) / Double(filled) > 0.08 { score *= 0.75; reasons.append(L("noisy edges")) }
-            if edgeRatio > 0.45 { score *= 0.6; reasons.append(L("hairline strokes turn faint in Clear")) }
-            else if edgeRatio > 0.3 { score *= 0.85 }
-            if variance > 0.06 { score *= 0.75; reasons.append(L("many colors or shading are lost in Clear")) }
+            if coverage < 0.02 { score *= penalty(0.5); reasons.append(L("glyph is tiny")) }
+            else if coverage > 0.45 { score *= penalty(0.6); reasons.append(L("glyph fills most of the icon")) }
+            if fragments > 12 { score *= penalty(0.55); reasons.append(L("glyph is broken into \(fragments) pieces")) }
+            else if fragments > 6 { score *= penalty(0.8); reasons.append(L("glyph has many pieces")) }
+            if filled > 0, Double(speckPixels) / Double(filled) > 0.08 { score *= penalty(0.75); reasons.append(L("noisy edges")) }
+            if edgeRatio > 0.45 { score *= penalty(0.6); reasons.append(L("hairline strokes turn faint in Clear")) }
+            else if edgeRatio > 0.3 { score *= penalty(0.85) }
+            if variance > 0.06 { score *= penalty(0.75); reasons.append(L("many colors or shading are lost in Clear")) }
         }
         let methodName: String
         switch kind {
@@ -103,6 +113,7 @@ public struct GlassQuality: Hashable, Sendable {
         case .shaped: methodName = "shaped"
         case .segmented: methodName = "segmented"
         case .inset: methodName = "inset"
+        case .tuned: methodName = "recipe"
         }
         return GlassQuality(score: min(max(score, 0), 1), method: methodName, coverage: coverage, fragments: fragments,
                             edgeRatio: edgeRatio, colorVariance: variance, reasons: reasons)

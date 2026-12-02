@@ -102,10 +102,20 @@ public struct IconSettings: Codable, Hashable, Sendable {
     public var secondary: RGBA
     /// A user-imported image that replaces the app's own icon as the starting point (optional, added in 1.1).
     public var custom: CustomIcon?
+    /// How the glyph is separated (from a recipe or the Tune panel). nil = automatic. Added in 1.2.
+    public var tuning: GlyphTuning?
+    /// Surface of the glass plate for Clear, Clear Dark and Tinted. nil = frosted. Added in 1.2.
+    public var material: GlassMaterial?
+    /// Image (in `CustomImageStore`) behind the glass for `material == .photo`.
+    public var materialPhoto: String?
+    /// This icon's slice of a photo mosaic. Takes precedence over the style's plate. Added in 1.2.
+    public var mosaic: MosaicSlice?
 
     public init(style: IconStyle, primary: RGBA = RGBA(hex: "#5b8def"), secondary: RGBA = RGBA(hex: "#f2f2f2"),
-                custom: CustomIcon? = nil) {
+                custom: CustomIcon? = nil, tuning: GlyphTuning? = nil, material: GlassMaterial? = nil,
+                materialPhoto: String? = nil, mosaic: MosaicSlice? = nil) {
         self.style = style; self.primary = primary; self.secondary = secondary; self.custom = custom
+        self.tuning = tuning; self.material = material; self.materialPhoto = materialPhoto; self.mosaic = mosaic
     }
 
     public static let original = IconSettings(style: .original)

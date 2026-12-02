@@ -27,6 +27,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2) { Self.launcherOverlay.show() }
             }
         }
+        // HUE_SHOT_SIZE=<w>x<h>: resize the main window before a snapshot (to check narrow layouts).
+        if let size = env["HUE_SHOT_SIZE"]?.split(separator: "x").compactMap({ Double($0) }), size.count == 2 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+                for w in NSApp.windows where w.isVisible && !w.isSheet && w.frame.width > 300 {
+                    w.setFrame(NSRect(x: w.frame.minX, y: w.frame.maxY - size[1], width: size[0], height: size[1]), display: true)
+                }
+            }
+        }
         if let dir = env["HUE_SNAPSHOT"] {
             DispatchQueue.main.asyncAfter(deadline: .now() + 6) { Snapshot.window(to: dir) }
         }

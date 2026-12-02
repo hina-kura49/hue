@@ -42,7 +42,8 @@ final class AppModel: ObservableObject {
     @Published var feedback: Feedback?
 
     var applyAvailability: ApplyAvailability {
-        ApplyAvailability.evaluate(apps: apps, checked: included, appManagementAllowed: appManagement == .allowed)
+        ApplyAvailability.evaluate(apps: apps, checked: included, appManagementAllowed: appManagement == .allowed,
+                                   helperInstalled: helperInstalled)
     }
 
     /// Where the first-run guide is: 1 pick a theme, 2 check the previews, 3 apply.
@@ -54,11 +55,32 @@ final class AppModel: ObservableObject {
     /// The Hue theme last picked (tints the window and styles the desktop widgets).
     @Published var activeThemeID = UserDefaults.standard.string(forKey: WidgetTheme.activeKey) ?? "clear"
 
+    /// The optional privileged helper (Settings › Permissions). Refreshed when Hue becomes active, because the
+    /// user approves it in System Settings. When it is on, system-owned apps change without a password.
+    @Published var helperState = PrivilegedHelper.state
+    var helperInstalled: Bool { helperState == .installed }
+
+    /// Reads the helper's state again (SMAppService status is cheap to query).
+    func refreshPrivilegedHelper() {
+        let s = PrivilegedHelper.state
+        if s != helperState { helperState = s }
+    }
+
     // Auto re-apply (login item). Off until the user turns it on.
     @Published var autoReapply = LoginItem.isEnabled
 
     let store = IconStore()
-    private var sources: [String: CGImage] = [:]
+    private(set) var sources: [String: CGImage] = [:]
+
+    // Recipes, photo themes and glass materials (1.2)
+    let recipes = RecipeStore.shared
+    /// Bumped whenever recipes change, so views that show recipe state refresh.
+    @Published var recipeRevision = 0
+    @Published var photoThemes: [PhotoTheme] = PhotoThemeStore.shared.all
+    /// Live glass score while tuning (path → quality with the tuning being edited).
+    @Published var tunedQuality: [String: GlassQuality] = [:]
+    /// The sheet on top of the main window (recipes, photo theme, mosaic).
+    @Published var activeSheet: HueSheet?
     nonisolated static let previewSize = 256
 
     var selectedApp: AppEntry? { apps.first { $0.path == selection } }
@@ -105,9 +127,12 @@ final class AppModel: ObservableObject {
         // HUE_DEMO_ICON_DIR=<dir>: show the icon images in a folder as apps (fictional sample icons for screenshots).
         if let dir = env["HUE_DEMO_ICON_DIR"] {
             let files = ((try? FileManager.default.contentsOfDirectory(atPath: dir)) ?? []).filter(SampleIcons.isImagePath).sorted()
+            // "Name@bundle.id.png" gives the demo app a bundle ID (so recipes can match it).
             apps = files.map { f in
-                AppEntry(path: (dir as NSString).appendingPathComponent(f), name: (f as NSString).deletingPathExtension,
-                         bundleID: nil, access: .writable, isAppStore: false)
+                let base = (f as NSString).deletingPathExtension
+                let parts = base.split(separator: "@", maxSplits: 1).map(String.init)
+                return AppEntry(path: (dir as NSString).appendingPathComponent(f), name: parts[0],
+                                bundleID: parts.count > 1 ? parts[1] : nil, access: .writable, isAppStore: false)
             }
             for a in apps where settings[a.path] == nil { settings[a.path] = .original }
             return
@@ -123,6 +148,21 @@ final class AppModel: ObservableObject {
         if let name = env["HUE_DEMO_SELECT"] { selection = apps.first { $0.name == name }?.path }
         if let q = env["HUE_DEMO_SEARCH"] { search = q }
         if env["HUE_DEMO_ONBOARDING"] != nil { showOnboarding = true }
+        // HUE_DEMO_MATERIAL=<material>: "Make everything glass" with that material (photo: HUE_DEMO_PHOTO).
+        if let m = env["HUE_DEMO_MATERIAL"].flatMap(GlassMaterial.init(rawValue:)) {
+            makeEverythingGlass(m, photo: m == .photo ? env["HUE_DEMO_PHOTO"].flatMap { demoPhoto($0, model: self) } : nil)
+        }
+        // HUE_DEMO_MOSAIC=<photo>: a photo mosaic across the listed apps.
+        if let m = env["HUE_DEMO_MOSAIC"], let file = demoPhoto(m, model: self) {
+            applyMosaic(photo: file, ordered: apps.filter { $0.access.isChangeable }.map(\.path))
+        }
+        // HUE_DEMO_PHOTO_THEME=<photo>: save a photo theme and preview it (HUE_DEMO_VARIANT picks the look).
+        if let m = env["HUE_DEMO_PHOTO_THEME"], let file = demoPhoto(m, model: self), let img = CustomImageStore.shared.image(named: file) {
+            let t = PhotoTheme.make(name: env["HUE_DEMO_PHOTO_NAME"] ?? "Dusk", palette: Palette.extract(img, count: 5), photoFile: file)
+            savePhotoTheme(t)
+            applyTheme(t.theme(env["HUE_DEMO_VARIANT"].flatMap(PhotoTheme.Variant.init(rawValue:)) ?? .clearTinted))
+        }
+        if let sheet = env["HUE_DEMO_SHEET"].flatMap(HueSheet.init(rawValue:)) { activeSheet = sheet }
         // HUE_DEMO_FEEDBACK=<n>: show the "n apps changed · Undo" bar as after an Apply.
         if let n = env["HUE_DEMO_FEEDBACK"].flatMap(Int.init) {
             included = []
@@ -174,6 +214,7 @@ final class AppModel: ObservableObject {
     func didBecomeActive() {
         refreshRecords()
         autoReapply = LoginItem.isEnabled
+        refreshPrivilegedHelper()
         if !apps.isEmpty { checkAppManagement() }
     }
 
@@ -193,13 +234,14 @@ final class AppModel: ObservableObject {
 
     /// Scores glyph separation for each app (small and fast; runs in parallel off the main thread).
     func assessQuality(_ paths: [String]) async {
-        let jobs = paths.compactMap { p in sources[p].map { (p, $0) } }.filter { quality[$0.0] == nil }
+        // Apps with a recipe are scored with the recipe's tuning (recipes raise the score).
+        let jobs = paths.compactMap { p in sources[p].map { (p, $0, recipeTuning(p, .clear)) } }.filter { quality[$0.0] == nil }
         guard !jobs.isEmpty else { return }
         let results = await Task.detached(priority: .utility) {
             nonisolated(unsafe) let out = UnsafeMutableBufferPointer<GlassQuality?>.allocate(capacity: jobs.count)
             out.initialize(repeating: nil)
             defer { out.deallocate() }
-            DispatchQueue.concurrentPerform(iterations: jobs.count) { i in out[i] = GlassQuality.assess(jobs[i].1) }
+            DispatchQueue.concurrentPerform(iterations: jobs.count) { i in out[i] = GlassQuality.assess(jobs[i].1, tuning: jobs[i].2) }
             return jobs.indices.compactMap { i in out[i].map { (jobs[i].0, $0) } }
         }.value
         for (p, q) in results { quality[p] = q }
@@ -208,7 +250,7 @@ final class AppModel: ObservableObject {
     /// Low quality for the style the app is set to (only the see-through styles care).
     func lowQualityWarning(_ path: String) -> GlassQuality? {
         guard let s = settings[path], GlassQuality.matters(for: s.style), s.custom == nil,
-              let q = quality[path], q.isLow else { return nil }
+              let q = tunedQuality[path] ?? quality[path], q.isLow else { return nil }
         return q
     }
 
@@ -240,6 +282,11 @@ final class AppModel: ObservableObject {
     }
 
     func update(_ path: String, _ s: IconSettings) {
+        var s = s
+        // Switching style picks up the recipe's tuning for the new style.
+        if let old = settings[path], old.style != s.style, old.tuning == recipeTuning(path, old.style) {
+            s.tuning = recipeTuning(path, s.style)
+        }
         settings[path] = s
         included.insert(path)
         Task { await renderPreviews([path]) }
@@ -254,7 +301,7 @@ final class AppModel: ObservableObject {
         var changed: [String] = []
         for p in targets {
             guard let src = sources[p] else { continue }
-            var s = theme.make(src)
+            var s = withRecipe(theme.make(src), p)
             s.custom = settings[p]?.custom
             if !force, GlassQuality.matters(for: s.style), s.custom == nil, quality[p]?.isLow == true {
                 skipped.append(p); continue
@@ -279,7 +326,7 @@ final class AppModel: ObservableObject {
     func includeSkipped() {
         guard let theme = lastTheme else { return }
         let paths = skippedLowQuality
-        for p in paths { if let src = sources[p] { var s = theme.make(src); s.custom = settings[p]?.custom; settings[p] = s } }
+        for p in paths { if let src = sources[p] { var s = withRecipe(theme.make(src), p); s.custom = settings[p]?.custom; settings[p] = s } }
         included.formUnion(paths)
         skippedLowQuality = []
         status = L("Added \(paths.count) apps anyway. Check their previews before you apply.")

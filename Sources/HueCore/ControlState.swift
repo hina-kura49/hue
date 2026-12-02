@@ -38,19 +38,22 @@ public extension RGBA {
 
 /// Whether the main "Apply" action can run, and if not, why and what fixes it.
 public enum ApplyAvailability: Equatable, Sendable {
-    /// Ready to write `count` icons (`needsPassword` of them through the administrator prompt).
+    /// Ready to write `count` icons (`needsPassword` of them through the administrator prompt; 0 when the
+    /// privileged helper is installed, because it changes system-owned apps without a password).
     case ready(count: Int, needsPassword: Int)
     /// Nothing is checked or previewed yet.
     case nothingChecked
     /// Every checked app is blocked by App Management; granting the permission fixes it.
     case needsAppManagement(count: Int)
 
-    public static func evaluate(apps: [AppEntry], checked: Set<String>, appManagementAllowed: Bool) -> ApplyAvailability {
+    public static func evaluate(apps: [AppEntry], checked: Set<String>, appManagementAllowed: Bool,
+                                helperInstalled: Bool = false) -> ApplyAvailability {
         let targets = apps.filter { checked.contains($0.path) && $0.access.isChangeable }
         guard !targets.isEmpty else { return .nothingChecked }
         let blocked = targets.filter { $0.access == .protected && !appManagementAllowed }
         if blocked.count == targets.count { return .needsAppManagement(count: blocked.count) }
-        return .ready(count: targets.count - blocked.count, needsPassword: targets.filter(\.access.needsAdmin).count)
+        let needsPassword = helperInstalled ? 0 : targets.filter(\.access.needsAdmin).count
+        return .ready(count: targets.count - blocked.count, needsPassword: needsPassword)
     }
 
     public var isReady: Bool { if case .ready = self { return true }; return false }

@@ -15,6 +15,9 @@ put every icon back at any time.
 - **Truly see-through:** Clear icons keep real transparency, so your wallpaper, Finder window or Dock shows through.
 - **Desktop widgets:** Clock, Calendar, Weather, System, Photo, GitHub stars, ccbar usage and your own JSON widgets, in glass that follows your theme.
 - **Your own images:** drop a PNG, JPEG, HEIC, SVG or ICNS on an app to use it as its icon or as the glyph of a glass style.
+- **Recipes:** tune how an app's glyph is cut out, save it as a tiny JSON recipe, and install community recipes for your apps in one click.
+- **Photo themes and mosaics:** turn a photo's palette into a theme for icons and widgets, or slice one photo across your Dock.
+- **Glass materials:** Frosted, Fluted, Prism, Dew and Photo glass — all still see-through. **Make everything glass** in one click.
 - **Honest about glass:** Hue scores how well each icon's glyph separates and warns (and skips it in bulk) when Clear won't look good.
 - **Optional Apple renderer:** off by default. If you already have Icon Composer, you can let Apple's renderer draw the Liquid Glass styles.
 - **Themes:** Mono, Pastel, Ghostty Dark, Clear, Clear Dark, Tinted, Dark, Metal. Pastel uses each app's own hue.
@@ -69,6 +72,43 @@ separates, how fragmented it is, hairline strokes, many colors). For low scores 
 the inspector says *“Clear styles may not look good for this app — try Tint/Mono or import your own image.”*
 Applying a Clear theme to many apps skips those apps; **Include anyway** in the status bar adds them back.
 `huectl quality APP…` prints the scores.
+
+### Recipes
+
+Some icons need help: a frame, a scanline screen or four loud colors defeat automatic separation. Open **Tune glyph**
+in the inspector to pick where the glyph comes from (automatic, a color, the brightest parts or the icon's shape),
+ignore the border, add padding or pick a region — the preview and the glass score update live. **Save as recipe**
+keeps it; **Export recipe…** writes a small JSON file to share. **Recipes** in the toolbar browses the community
+catalog, shows which of your apps have a recipe and installs one with a click (cached for offline use). Recipes are
+data only (no images, no code), validated against a schema and checksummed; they apply automatically and can be
+turned off per app. See [docs/recipes.md](docs/recipes.md).
+
+![Automatic separation vs. a recipe](docs/recipes-auto-vs-tuned.png)
+
+### Photo themes and photo mosaics
+
+**Photo › Theme from photo…**: drop a photo and Hue picks 3–5 colors (deterministic median cut + k-means), then makes
+a theme — accent, tint, glass tint and gradient — in four looks: Tint, Clear Tinted, Duotone and Photo glass. Widgets
+follow it too. Saved themes sit under **Photo** in the theme bar; exported theme files hold only the palette unless
+you choose to include the photo.
+
+![A theme made from a photo](docs/photo-theme.png)
+
+**Photo › Photo mosaic…**: each icon's plate shows one slice of a photo, so the apps side by side form the whole
+picture, with the glyph on top in white glass. Order the apps by your Dock (Hue only reads the Dock's settings),
+A–Z, or drag them by hand, and check the strip preview before you apply.
+
+![One photo across ten icons](docs/mosaic.png)
+
+### Glass materials
+
+Clear, Clear Dark and Tinted can use a material: **Frosted** (the classic look), **Fluted** (vertical reeded glass
+that bends the glyph into stripes), **Prism** (rainbow dispersion on the edges), **Dew** (water droplets) or **Photo
+glass** (your photo behind frosted glass). Every material keeps the plate translucent. **Glass › Make everything
+glass** puts one material on every app Hue can change and leaves out apps whose glass would look poor (the same rule
+as Clear).
+
+![Glass materials on sample icons](docs/glass-patterns.png)
 
 ### Your own images
 
