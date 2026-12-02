@@ -14,6 +14,8 @@
 	<string>%@ está selecionado</string>
 	<key>%@ total</key>
 	<string>%@ no total</string>
+	<key>%@ was moved or deleted</key>
+	<string>%@ foi movido ou apagado</string>
 	<key>%@ · rev %lld%@</key>
 	<string>%@ · rev. %lld%@</string>
 	<key>%lld apps</key>
@@ -28,6 +30,8 @@
 	<string>%lld não puderam ser restaurados</string>
 	<key>%lld failed (check App Management).</key>
 	<string>%lld com falha (verifique Gerenciamento de Apps).</string>
+	<key>%lld selected</key>
+	<string>%lld selecionados</string>
 	<key>%lld%% left this week</key>
 	<string>%lld%% restantes nesta semana</string>
 	<key>%lld%% of the photo</key>
@@ -44,6 +48,8 @@
 	<string>7 dias</string>
 	<key>A custom widget shows a number, gauge, label or bar chart from JSON. The JSON comes from a command you add here (it must print JSON) or from an https:// URL. Hue only runs sources you added and approved, runs commands without a shell (unless the command itself is /bin/sh), stops them after the time limit, and never runs a changed command until you approve it again.</key>
 	<string>Um widget personalizado mostra um número, medidor, rótulo ou gráfico de barras a partir de JSON. O JSON vem de um comando que você adiciona aqui (ele deve imprimir JSON) ou de uma URL https://. O Hue só executa fontes que você adicionou e aprovou, executa comandos sem shell (a menos que o próprio comando seja /bin/sh), interrompe-os após o tempo limite e nunca executa um comando alterado até que você o aprove de novo.</string>
+	<key>A layer just above your desktop picture that dims, tints, blurs or frosts it, so launcher icons stand out. Your desktop picture and settings are never changed; the layer goes away when Hue quits.</key>
+	<string>Uma camada logo acima da imagem da mesa que a escurece, colore, desfoca ou deixa fosca, para os ícones do lançador se destacarem. Sua imagem e seus ajustes nunca são alterados; a camada some quando você encerra o Hue.</string>
 	<key>A macOS system app. macOS doesn't let any app change its icon.</key>
 	<string>Um app do sistema macOS. O macOS não permite que nenhum app altere seu ícone.</string>
 	<key>A newer revision is in the catalog</key>
@@ -60,6 +66,12 @@
 	<string>Destaque %@ · vidro %@</string>
 	<key>Add</key>
 	<string>Adicionar</string>
+	<key>Add App</key>
+	<string>Adicionar app</string>
+	<key>Add Apps…</key>
+	<string>Adicionar apps…</string>
+	<key>Add Control, Option or Command, so the shortcut doesn't fire while you type.</key>
+	<string>Adicione Control, Option ou Command para o atalho não disparar enquanto você digita.</string>
 	<key>Add Widget</key>
 	<string>Adicionar Widget</string>
 	<key>Add a command or an https:// URL.</key>
@@ -74,8 +86,12 @@
 	<string>Adicione e aprove fontes em “Dados personalizados”.</string>
 	<key>Add app</key>
 	<string>Adicionar app</string>
+	<key>Add apps to this launcher first.</key>
+	<string>Adicione apps a este lançador primeiro.</string>
 	<key>Add repositories (owner/name) in the widget's settings.</key>
 	<string>Adicione repositórios (owner/name) nos ajustes do widget.</string>
+	<key>Add to Desktop</key>
+	<string>Adicionar à mesa</string>
 	<key>Add your first widget</key>
 	<string>Adicione seu primeiro widget</string>
 	<key>Added %@ to your desktop</key>
@@ -84,6 +100,8 @@
 	<string>Depois</string>
 	<key>After app updates</key>
 	<string>Após atualizações de apps</string>
+	<key>All app icons</key>
+	<string>Todos os ícones de app</string>
 	<key>All apps Hue can change</key>
 	<string>Todos os apps que o Hue pode alterar</string>
 	<key>All day</key>
@@ -106,16 +124,32 @@
 	<string>Permitido. Tudo pronto.</string>
 	<key>An IANA name such as Asia/Tokyo or America/New_York.</key>
 	<string>Um nome IANA, como Asia/Tokyo ou America/New_York.</string>
+	<key>An app, file or folder on its own: click to open, drag it anywhere on the desktop.</key>
+	<string>Um app, arquivo ou pasta sozinho: clique para abrir e arraste para qualquer lugar da mesa.</string>
 	<key>Analog</key>
 	<string>Analógico</string>
+	<key>Another app already uses this shortcut.</key>
+	<string>Outro app já usa este atalho.</string>
+	<key>App Icon</key>
+	<string>Ícone de app</string>
+	<key>App Launcher</key>
+	<string>Lançador de apps</string>
 	<key>App Management</key>
 	<string>Gerenciamento de Apps</string>
 	<key>App Management permission…</key>
 	<string>Permissão de Gerenciamento de Apps…</string>
 	<key>App Store</key>
 	<string>App Store</string>
+	<key>App launchers on your desktop and a Home overlay on a shortcut</key>
+	<string>Lançadores de apps na mesa e uma tela inicial por atalho</string>
+	<key>App names</key>
+	<string>Nomes dos apps</string>
+	<key>App, file or folder</key>
+	<string>App, arquivo ou pasta</string>
 	<key>Appearance</key>
 	<string>Aparência</string>
+	<key>Application windows</key>
+	<string>Janelas do app</string>
 	<key>Applied</key>
 	<string>Aplicado</string>
 	<key>Apply</key>
@@ -132,6 +166,10 @@
 	<string>Aprovado</string>
 	<key>Approve…</key>
 	<string>Aprovar…</string>
+	<key>Apps</key>
+	<string>Apps</string>
+	<key>Apps from</key>
+	<string>Apps de</string>
 	<key>Apps owned by the system (App Store apps, many installers) are changed through the standard macOS administrator prompt. You type your password into the system dialog; Hue never sees or stores it.</key>
 	<string>Apps do sistema (apps da App Store, muitos instaladores) são alterados pelo pedido padrão de administrador do macOS. Você digita sua senha na janela do sistema; o Hue nunca a vê nem a armazena.</string>
 	<key>Arrangement</key>
@@ -150,6 +188,8 @@
 	<string>Voltar à receita ou à separação automática</string>
 	<key>Backdrop</key>
 	<string>Fundo</string>
+	<key>Background</key>
+	<string>Fundo</string>
 	<key>Background picture</key>
 	<string>Imagem de fundo</string>
 	<key>Bad location</key>
@@ -160,10 +200,14 @@
 	<string>Antes</string>
 	<key>Blocked</key>
 	<string>Bloqueado</string>
+	<key>Blur</key>
+	<string>Desfoque</string>
 	<key>Blurred wallpaper</key>
 	<string>Papel de parede desfocado</string>
 	<key>Book: chapter 4</key>
 	<string>Livro: capítulo 4</string>
+	<key>Bottom</key>
+	<string>Inferior</string>
 	<key>Brightest parts</key>
 	<string>Partes mais claras</string>
 	<key>Browse community recipes that tune how app glyphs are separated</key>
@@ -200,6 +244,8 @@
 	<string>URL do catálogo</string>
 	<key>Catalog: %@</key>
 	<string>Catálogo: %@</string>
+	<key>Center</key>
+	<string>Centro</string>
 	<key>Centered</key>
 	<string>Centralizado</string>
 	<key>Change all apps without a password</key>
@@ -220,6 +266,8 @@
 	<string>Apps marcados (ou os 10 primeiros que o Hue pode alterar), de A a Z.</string>
 	<key>Chess club</key>
 	<string>Clube de xadrez</string>
+	<key>Choose</key>
+	<string>Escolher</string>
 	<key>Choose a photo first.</key>
 	<string>Escolha uma foto primeiro.</string>
 	<key>Choose a photo you own or may use.</key>
@@ -230,6 +278,8 @@
 	<string>Escolha uma imagem que seja sua ou que você possa usar (PNG, JPEG, HEIC, SVG ou ICNS).</string>
 	<key>Choose another image</key>
 	<string>Escolher outra imagem</string>
+	<key>Choose from Hue's App List…</key>
+	<string>Escolher na lista de apps do Hue…</string>
 	<key>Choose photo…</key>
 	<string>Escolher foto…</string>
 	<key>Choose which apps are listed</key>
@@ -244,20 +294,24 @@
 	<string>Translúcido escuro</string>
 	<key>Clear Tinted</key>
 	<string>Translúcido tonalizado</string>
+	<key>Clear glass</key>
+	<string>Vidro claro</string>
 	<key>Clear styles may not look good for this app — try Tint or Mono, or import your own image.</key>
 	<string>Os estilos Translúcido podem não ficar bons neste app — experimente Tonalidade ou Mono, ou importe sua própria imagem.</string>
 	<key>Click **Open System Settings** below.</key>
 	<string>Clique em **Abrir Ajustes do Sistema** abaixo.</string>
 	<key>Click a theme below</key>
 	<string>Clique em um tema abaixo</string>
-	<key>Click a widget to put it on your desktop. Turn on “Move widgets” to drag it where you like.</key>
-	<string>Clique em um widget para colocá-lo na sua mesa. Ative “Mover widgets” para arrastá-lo para onde quiser.</string>
+	<key>Click a widget to put it on your desktop. Then drag it where you like; if clicks pass through it, turn on “Move widgets” first.</key>
+	<string>Clique em um widget para colocá-lo na mesa. Depois arraste-o para onde quiser; se ele deixar os cliques passar, ative “Mover widgets” primeiro.</string>
 	<key>Click an app on the left to see it bigger, pick its own style or color, or use your own image.</key>
 	<string>Clique em um app à esquerda para vê-lo maior, escolher um estilo ou cor próprios ou usar sua própria imagem.</string>
 	<key>Click an app to fine-tune it</key>
 	<string>Clique em um app para ajustá-lo</string>
 	<key>Click to open the settings.</key>
 	<string>Clique para abrir os ajustes.</string>
+	<key>Click, then press the keys you want. Esc cancels.</key>
+	<string>Clique e pressione as teclas desejadas. Esc cancela.</string>
 	<key>Clicks pass through</key>
 	<string>Cliques atravessam</string>
 	<key>Clock</key>
@@ -268,6 +322,8 @@
 	<string>Relógio, Tempo + Sistema</string>
 	<key>Close</key>
 	<string>Fechar</string>
+	<key>Close window</key>
+	<string>Fechar janela</string>
 	<key>Close without changes</key>
 	<string>Fechar sem alterações</string>
 	<key>Cloudy</key>
@@ -278,6 +334,8 @@
 	<string>Cor</string>
 	<key>Colors: %lld</key>
 	<string>Cores: %lld</string>
+	<key>Columns</key>
+	<string>Colunas</string>
 	<key>Come back to Hue. It checks again automatically.</key>
 	<string>Volte ao Hue. Ele verifica de novo automaticamente.</string>
 	<key>Community tuning for apps whose glass glyph needs help. Recipes are data only — no images, no code.</key>
@@ -318,20 +376,36 @@
 	<string>Apagar</string>
 	<key>Delete Hue's screen saver from this Mac</key>
 	<string>Apagar o protetor de tela do Hue deste Mac</string>
+	<key>Delete Launcher…</key>
+	<string>Apagar lançador…</string>
+	<key>Delete the selected launcher</key>
+	<string>Apagar o lançador selecionado</string>
+	<key>Delete this launcher?</key>
+	<string>Apagar este lançador?</string>
 	<key>Deletes Hue.saver and the files it shows. If Hue is your screen saver now, pick another one in System Settings.</key>
 	<string>Apaga o Hue.saver e os arquivos que ele mostra. Se o Hue for seu protetor de tela agora, escolha outro em Ajustes do Sistema.</string>
 	<key>Design review</key>
 	<string>Revisão de design</string>
+	<key>Desktop</key>
+	<string>Mesa</string>
 	<key>Desktop Widgets</key>
 	<string>Widgets da Mesa</string>
+	<key>Desktop filter</key>
+	<string>Filtro da mesa</string>
 	<key>Desktop widgets and the lock screen, in the style of your Hue theme</key>
 	<string>Widgets da mesa e a tela bloqueada, no estilo do seu tema do Hue</string>
+	<key>Desktop widgets are turned off in Hue › Widgets, so the filter is hidden too.</key>
+	<string>Os widgets da mesa estão desativados em Hue › Widgets, então o filtro também fica oculto.</string>
 	<key>Dew</key>
 	<string>Orvalho</string>
 	<key>Dew glass</key>
 	<string>Vidro com orvalho</string>
 	<key>Digital</key>
 	<string>Digital</string>
+	<key>Dim</key>
+	<string>Escurecer</string>
+	<key>Dock</key>
+	<string>Dock</string>
 	<key>Dock order</key>
 	<string>Ordem do Dock</string>
 	<key>Dock restarted.</key>
@@ -346,10 +420,14 @@
 	<string>Baixar o catálogo de novo</string>
 	<key>Download, check and install this recipe</key>
 	<string>Baixar, verificar e instalar esta receita</string>
+	<key>Drag an icon on the desktop to move it. Drop apps, files or folders from Finder or the Dock on this window to add more.</key>
+	<string>Arraste um ícone na mesa para movê-lo. Solte apps, arquivos ou pastas do Finder ou do Dock nesta janela para adicionar mais.</string>
 	<key>Drag rows to reorder, or add and remove apps.</key>
 	<string>Arraste as linhas para reordenar, ou adicione e remova apps.</string>
-	<key>Drag widgets on the desktop; they snap to the grid. Positions are saved for each display.</key>
-	<string>Arraste os widgets na mesa; eles se alinham à grade. As posições são salvas para cada tela.</string>
+	<key>Drag to reorder</key>
+	<string>Arraste para reordenar</string>
+	<key>Drag to reorder. You can also drop apps on the launcher widget itself.</key>
+	<string>Arraste para reordenar. Você também pode soltar apps no próprio widget do lançador.</string>
 	<key>Drawn by Hue</key>
 	<string>Desenhado pelo Hue</string>
 	<key>Drizzle</key>
@@ -358,10 +436,20 @@
 	<string>Solte um PNG, JPEG, HEIC, SVG ou ICNS aqui</string>
 	<key>Drop a photo here</key>
 	<string>Solte uma foto aqui</string>
+	<key>Drop apps here</key>
+	<string>Solte apps aqui</string>
+	<key>Drop apps here from Finder or the Dock, or use the buttons below.</key>
+	<string>Solte apps aqui do Finder ou do Dock, ou use os botões abaixo.</string>
 	<key>Duotone</key>
 	<string>Duotone</string>
 	<key>Each icon's plate shows one slice of your photo, so the apps side by side form the whole picture. The glyph stays on top in white glass.</key>
 	<string>A base de cada ícone mostra um pedaço da sua foto, e os apps lado a lado formam a imagem inteira. O glifo fica por cima em vidro branco.</string>
+	<key>Edit Launcher…</key>
+	<string>Editar lançador…</string>
+	<key>Effect</key>
+	<string>Efeito</string>
+	<key>Emoji &amp; Symbols</key>
+	<string>Emoji e Símbolos</string>
 	<key>Enter an https:// address first.</key>
 	<string>Digite primeiro um endereço https://.</string>
 	<key>Error:</key>
@@ -372,6 +460,8 @@
 	<string>A cada %lld s · tempo limite %@ s</string>
 	<key>Every icon Hue changed goes back to how it was. Your styles stay in the preview, so you can apply them again.</key>
 	<string>Todos os ícones que o Hue alterou voltam a ser como eram. Seus estilos continuam na pré-visualização, para você aplicá-los de novo.</string>
+	<key>Everywhere</key>
+	<string>Em todo lugar</string>
 	<key>Exited with %d</key>
 	<string>Saiu com %d</string>
 	<key>Exited with %d: %@</key>
@@ -400,8 +490,16 @@
 	<string>Mostrador</string>
 	<key>Failed %lld: %@</key>
 	<string>Falha %lld: %@</string>
+	<key>Favorites</key>
+	<string>Favoritos</string>
+	<key>Fill</key>
+	<string>Preenchimento</string>
 	<key>Filter</key>
 	<string>Filtrar</string>
+	<key>Finder search window</key>
+	<string>Janela de busca do Finder</string>
+	<key>Fit all apps</key>
+	<string>Caber todos os apps</string>
 	<key>Fluted</key>
 	<string>Canelado</string>
 	<key>Fluted glass</key>
@@ -410,6 +508,8 @@
 	<string>Neblina</string>
 	<key>Follow Hue theme (%@)</key>
 	<string>Seguir o tema do Hue (%@)</string>
+	<key>Force Quit</key>
+	<string>Forçar Encerrar</string>
 	<key>Forget</key>
 	<string>Esquecer</string>
 	<key>Format reference</key>
@@ -440,6 +540,8 @@
 	<string>Vidro</string>
 	<key>Glass frame</key>
 	<string>Moldura de vidro</string>
+	<key>Glass panel</key>
+	<string>Painel de vidro</string>
 	<key>Glass quality %lld/100</key>
 	<string>Qualidade do vidro %lld/100</string>
 	<key>Glass quality %lld/100 · low</key>
@@ -460,6 +562,8 @@
 	<string>Gradiente</string>
 	<key>Grid</key>
 	<string>Grade</string>
+	<key>Group into a Launcher</key>
+	<string>Agrupar em um lançador</string>
 	<key>H:%lld°  L:%lld°</key>
 	<string>Máx.: %lld°  Mín.: %lld°</string>
 	<key>Height</key>
@@ -476,6 +580,8 @@
 	<string>Ocultar estas etapas</string>
 	<key>Highlights</key>
 	<string>Realces</string>
+	<key>Home overlay</key>
+	<string>Tela inicial</string>
 	<key>How different from the background a pixel must be to count as glyph. Lower keeps more.</key>
 	<string>Quanto um pixel deve diferir do fundo para contar como glifo. Mais baixo mantém mais.</string>
 	<key>How far from the glyph color a pixel may be and still count.</key>
@@ -516,8 +622,14 @@
 	<string>Icon Composer</string>
 	<key>Icon shape</key>
 	<string>Forma do ícone</string>
+	<key>Icon size</key>
+	<string>Tamanho dos ícones</string>
 	<key>Icon: the picture itself, fitted into the squircle. Glyph: the shape that Clear, Clear Dark, Tinted, Dark and Metal put on their glass plate.</key>
 	<string>Ícone: a própria imagem, encaixada no quadrado arredondado. Glifo: a forma que Translúcido, Translúcido escuro, Tonalizado, Tom escuro e Metal colocam na placa de vidro.</string>
+	<key>Icons</key>
+	<string>Ícones</string>
+	<key>Icons only</key>
+	<string>Só ícones</string>
 	<key>If the Dock still shows old icons, use Restart Dock.</key>
 	<string>Se o Dock ainda mostrar ícones antigos, use Reiniciar Dock.</string>
 	<key>Ignore border</key>
@@ -572,10 +684,18 @@
 	<string>Inverter (usar o fundo como glifo)</string>
 	<key>Its settings are deleted. You can add it again from the gallery.</key>
 	<string>Os ajustes dele foram apagados. Você pode adicioná-lo de novo pela galeria.</string>
+	<key>Its widgets are removed from the desktop. The apps themselves are not touched.</key>
+	<string>Os widgets dele saem da mesa. Os apps em si não são alterados.</string>
 	<key>Label</key>
 	<string>Rótulo</string>
 	<key>Large</key>
 	<string>Grande</string>
+	<key>Launcher</key>
+	<string>Lançador</string>
+	<key>Launcher %lld</key>
+	<string>Lançador %lld</string>
+	<key>Launchers</key>
+	<string>Lançadores</string>
 	<key>Layout</key>
 	<string>Layout</string>
 	<key>Leave this app out</key>
@@ -610,6 +730,8 @@
 	<string>Vidro fraco</string>
 	<key>Lunch with Aki</key>
 	<string>Almoço com Aki</string>
+	<key>Make a new launcher set</key>
+	<string>Criar um novo lançador</string>
 	<key>Make a theme or a mosaic from one of your photos</key>
 	<string>Crie um tema ou um mosaico com uma foto sua</string>
 	<key>Make everything glass</key>
@@ -624,6 +746,10 @@
 	<string>Memória</string>
 	<key>Metal</key>
 	<string>Metal</string>
+	<key>Minimize</key>
+	<string>Minimizar</string>
+	<key>Mission Control</key>
+	<string>Mission Control</string>
 	<key>Mono</key>
 	<string>Mono</string>
 	<key>More</key>
@@ -632,14 +758,26 @@
 	<string>Mais ações</string>
 	<key>More styles</key>
 	<string>Mais estilos</string>
+	<key>Move Earlier</key>
+	<string>Mover para antes</string>
+	<key>Move Later</key>
+	<string>Mover para depois</string>
+	<key>Move one space left</key>
+	<string>Ir um espaço à esquerda</string>
+	<key>Move one space right</key>
+	<string>Ir um espaço à direita</string>
 	<key>Move widgets</key>
 	<string>Mover widgets</string>
+	<key>Move widgets in Hue › Widgets with “Move widgets”. Launchers always take clicks, even when other widgets let clicks pass through.</key>
+	<string>Mova widgets em Hue › Widgets com “Mover widgets”. Os lançadores sempre recebem cliques, mesmo quando outros widgets deixam os cliques passar.</string>
 	<key>My Hue theme</key>
 	<string>Meu tema do Hue</string>
 	<key>My desktop widgets</key>
 	<string>Meus widgets da mesa</string>
 	<key>My photo</key>
 	<string>Minha foto</string>
+	<key>Name</key>
+	<string>Nome</string>
 	<key>Needs password</key>
 	<string>Requer senha</string>
 	<key>Needs password: macOS asks for your Mac password when you apply</key>
@@ -650,14 +788,22 @@
 	<string>Requer permissão: permita o Hue em Ajustes do Sistema › Gerenciamento de Apps</string>
 	<key>Needs re-apply</key>
 	<string>Requer reaplicação</string>
+	<key>New Launcher</key>
+	<string>Novo lançador</string>
+	<key>No app</key>
+	<string>Nenhum app</string>
 	<key>No app selected</key>
 	<string>Nenhum app selecionado</string>
+	<key>No apps match “%@”</key>
+	<string>Nenhum app corresponde a “%@”</string>
 	<key>No changes to save yet</key>
 	<string>Nenhuma alteração para salvar</string>
 	<key>No data from ccbar yet. Install ccbar and connect it (see its README); Hue then reads ~/Library/Caches/ccbar/state.json.</key>
 	<string>Ainda não há dados do ccbar. Instale e conecte o ccbar (veja o README dele); depois o Hue lê ~/Library/Caches/ccbar/state.json.</string>
 	<key>No events today</key>
 	<string>Nenhum evento hoje</string>
+	<key>No launchers yet. Add some in Hue › Launcher.</key>
+	<string>Ainda não há lançadores. Adicione em Hue › Lançador.</string>
 	<key>No more events</key>
 	<string>Não há mais eventos</string>
 	<key>No recipe for this app. Tune the glyph below, or find one in Browse recipes.</key>
@@ -670,12 +816,16 @@
 	<string>Nenhum resultado do auxiliar.</string>
 	<key>No value at “%@”.</key>
 	<string>Nenhum valor em “%@”.</string>
+	<key>None</key>
+	<string>Nenhum</string>
 	<key>None yet</key>
 	<string>Nenhuma ainda</string>
 	<key>Not a valid widget description: %@</key>
 	<string>Descrição de widget inválida: %@</string>
 	<key>Not checked yet.</key>
 	<string>Ainda não verificado.</string>
+	<key>Not found</key>
+	<string>Não encontrado</string>
 	<key>Not installed</key>
 	<string>Não instalado</string>
 	<key>Not installed: %lld.</key>
@@ -711,7 +861,7 @@
 	<key>Older styles (Metal)</key>
 	<string>Estilos antigos (Metal)</string>
 	<key>On</key>
-	<string>Ativado</string>
+	<string>Ativada</string>
 	<key>On battery</key>
 	<string>Na bateria</string>
 	<key>On power</key>
@@ -732,6 +882,8 @@
 	<string>Necessário só acima de 60 solicitações por hora. Armazenado nas suas Chaves; um token somente leitura sem escopos é suficiente.</string>
 	<key>Only part of the icon</key>
 	<string>Só parte do ícone</string>
+	<key>Open</key>
+	<string>Abrir</string>
 	<key>Open App Management settings</key>
 	<string>Abrir ajustes de Gerenciamento de Apps</string>
 	<key>Open App Management settings…</key>
@@ -744,8 +896,12 @@
 	<string>Abrir Ajustes de Protetor de Tela</string>
 	<key>Open System Settings</key>
 	<string>Abrir Ajustes do Sistema</string>
+	<key>Open the Home overlay now</key>
+	<string>Abrir a tela inicial agora</string>
 	<key>Open the widget gallery</key>
 	<string>Abrir a galeria de widgets</string>
+	<key>Open with a keyboard shortcut</key>
+	<string>Abrir com um atalho de teclado</string>
 	<key>Opens Privacy &amp; Security › App Management</key>
 	<string>Abre Privacidade e Segurança › Gerenciamento de Apps</string>
 	<key>Opens Privacy &amp; Security › App Management. Turn Hue on, then come back.</key>
@@ -812,8 +968,12 @@
 	<string>Escolher a foto atrás do vidro</string>
 	<key>Picture</key>
 	<string>Imagem</string>
+	<key>Place Apps Separately</key>
+	<string>Colocar apps separadamente</string>
 	<key>Plate tint</key>
 	<string>Tom da placa</string>
+	<key>Position</key>
+	<string>Posição</string>
 	<key>Preset: Big clock</key>
 	<string>Predefinido: Relógio grande</string>
 	<key>Preset: Clock, weather and system</key>
@@ -822,6 +982,8 @@
 	<string>Os predefinidos ficam sempre centralizados. Escolha “Meus widgets da mesa” para alterar isso.</string>
 	<key>Press Apply to write the icons.</key>
 	<string>Clique em Aplicar para gravar os ícones.</string>
+	<key>Press the shortcut anywhere to see all your launchers over a blurred screen. Type to filter, Return opens the first match, Esc closes.</key>
+	<string>Pressione o atalho em qualquer lugar para ver todos os lançadores sobre a tela desfocada. Digite para filtrar, Return abre o primeiro resultado e Esc fecha.</string>
 	<key>Preview</key>
 	<string>Pré-visualização</string>
 	<key>Preview %@ for this app</key>
@@ -856,8 +1018,14 @@
 	<string>Restaurar o ícone original deste app</string>
 	<key>Put the mosaic on these apps' previews. Nothing changes until you press Apply.</key>
 	<string>Coloque o mosaico na pré-visualização destes apps. Nada muda até você clicar em Aplicar.</string>
+	<key>Put this launcher on your desktop with the look above</key>
+	<string>Colocar este lançador na mesa com a aparência acima</string>
+	<key>Put this launcher's separate app icons back together in one launcher widget</key>
+	<string>Junta de novo os ícones separados deste lançador em um único widget de lançador</string>
 	<key>Quick start</key>
 	<string>Início rápido</string>
+	<key>Quit</key>
+	<string>Encerrar</string>
 	<key>Rain</key>
 	<string>Chuva</string>
 	<key>Rainbow dispersion along the edges.</key>
@@ -892,6 +1060,12 @@
 	<string>Remover o protetor de tela do Hue?</string>
 	<key>Remove Screen Saver</key>
 	<string>Remover Protetor de Tela</string>
+	<key>Remove Widget</key>
+	<string>Remover widget</string>
+	<key>Remove from Desktop</key>
+	<string>Remover da mesa</string>
+	<key>Remove from Launcher</key>
+	<string>Remover do lançador</string>
 	<key>Remove image</key>
 	<string>Remover imagem</string>
 	<key>Remove the selected widget from your desktop</key>
@@ -916,16 +1090,24 @@
 	<string>Redefinir</string>
 	<key>Reset template</key>
 	<string>Redefinir modelo</string>
+	<key>Reset to %@</key>
+	<string>Redefinir para %@</string>
 	<key>Reset — fresh week</key>
 	<string>Redefinido — semana nova</string>
 	<key>Resets %@</key>
 	<string>Redefine %@</string>
 	<key>Restart Dock</key>
 	<string>Reiniciar Dock</string>
+	<key>Restore</key>
+	<string>Restaurar</string>
 	<key>Restore all…</key>
 	<string>Restaurar tudo…</string>
 	<key>Restore original</key>
 	<string>Restaurar original</string>
+	<key>Right</key>
+	<string>Direita</string>
+	<key>Rows</key>
+	<string>Linhas</string>
 	<key>Run it once now and show the result</key>
 	<string>Executar uma vez agora e mostrar o resultado</string>
 	<key>Run this command?</key>
@@ -958,12 +1140,20 @@
 	<string>Temas de foto salvos</string>
 	<key>Screen saver installed</key>
 	<string>Protetor de tela instalado</string>
+	<key>Screenshot</key>
+	<string>Captura de tela</string>
 	<key>Search</key>
 	<string>Buscar</string>
 	<key>Search apps</key>
 	<string>Buscar apps</string>
+	<key>Select a launcher in the list first.</key>
+	<string>Primeiro selecione um lançador na lista.</string>
 	<key>Select a widget in the list first.</key>
 	<string>Selecione um widget na lista primeiro.</string>
+	<key>Select the next input source</key>
+	<string>Selecionar a próxima fonte de entrada</string>
+	<key>Select the previous input source</key>
+	<string>Selecionar a fonte de entrada anterior</string>
 	<key>Set up the lock screen in Hue › Desktop Widgets › Lock Screen.</key>
 	<string>Configure a tela bloqueada em Hue › Widgets da Mesa › Tela Bloqueada.</string>
 	<key>Set up…</key>
@@ -972,10 +1162,16 @@
 	<string>Sombras</string>
 	<key>Ship Hue 1.1</key>
 	<string>Lançar o Hue 1.1</string>
+	<key>Shortcut</key>
+	<string>Atalho</string>
 	<key>Show</key>
 	<string>Mostrar</string>
+	<key>Show Home Overlay</key>
+	<string>Mostrar tela inicial</string>
 	<key>Show all-day events</key>
 	<string>Mostrar eventos de dia inteiro</string>
+	<key>Show in Finder</key>
+	<string>Mostrar no Finder</string>
 	<key>Show on desktop</key>
 	<string>Mostrar na mesa</string>
 	<key>Show on lock screen saver</key>
@@ -984,6 +1180,8 @@
 	<string>Mostrar apps do sistema</string>
 	<key>Show the app details</key>
 	<string>Mostrar os detalhes do app</string>
+	<key>Show the launcher's name</key>
+	<string>Mostrar o nome do lançador</string>
 	<key>Show your widgets on the lock screen</key>
 	<string>Mostre seus widgets na tela bloqueada</string>
 	<key>Show your widgets on the lock screen (screen saver)</key>
@@ -1000,24 +1198,38 @@
 	<string>Neve</string>
 	<key>Solid window (no transparency)</key>
 	<string>Janela opaca (sem transparência)</string>
+	<key>Space</key>
+	<string>Espaço</string>
+	<key>Spacing</key>
+	<string>Espaçamento</string>
+	<key>Spotlight</key>
+	<string>Spotlight</string>
 	<key>Star counts of public repositories (no account needed).</key>
 	<string>Contagem de estrelas de repositórios públicos (sem precisar de conta).</string>
 	<key>Stopped after %@ s (time limit).</key>
 	<string>Interrompido após %@ s (tempo limite).</string>
+	<key>Strength</key>
+	<string>Intensidade</string>
 	<key>Style</key>
 	<string>Estilo</string>
 	<key>Suggested: %@%@</key>
 	<string>Sugerido: %@%@</string>
 	<key>Switch Hue on under System Settings › General › Login Items › Allow in the Background</key>
 	<string>Ative o Hue em Ajustes do Sistema › Geral › Itens de Início › Permitir em Segundo Plano</string>
+	<key>Switch apps</key>
+	<string>Alternar apps</string>
 	<key>Switch this app to the recipe's suggested style</key>
 	<string>Mudar este app para o estilo sugerido pela receita</string>
+	<key>Switch windows</key>
+	<string>Alternar janelas</string>
 	<key>System</key>
 	<string>Sistema</string>
 	<key>System Settings › Screen Saver</key>
 	<string>Ajustes do Sistema › Protetor de Tela</string>
 	<key>System: macOS doesn't let any app change its icon</key>
 	<string>Sistema: o macOS não permite que nenhum app altere seu ícone</string>
+	<key>Take this launcher off the desktop and put each of its apps there as its own icon, to drag anywhere. The Home overlay still shows them.</key>
+	<string>Tira este lançador da mesa e coloca cada app dele como um ícone próprio, que pode ser arrastado para qualquer lugar. A tela inicial continua mostrando os apps.</string>
 	<key>Test</key>
 	<string>Testar</string>
 	<key>The 7-day usage that the ccbar menu bar app records. Needs ccbar; reads its local file only.</key>
@@ -1048,6 +1260,8 @@
 	<string>O protetor de tela roda no host de protetor de tela isolado da Apple. Ele não tem acesso à rede nem senhas próprias: o Hue copia o layout, os últimos valores de tempo e do GitHub que obteve e as imagens necessárias para ~/Library/Application Support/Hue/LockScreen, e os atualiza enquanto o Hue está aberto.</string>
 	<key>The server answered with error %lld.</key>
 	<string>O servidor respondeu com o erro %lld.</string>
+	<key>The shortcut works while Hue is running and needs no Accessibility permission.</key>
+	<string>O atalho funciona enquanto o Hue está aberto e não precisa de permissão de Acessibilidade.</string>
 	<key>Theme</key>
 	<string>Tema</string>
 	<key>Theme from photo</key>
@@ -1088,6 +1302,8 @@
 	<string>Fuso horário</string>
 	<key>Tint</key>
 	<string>Tonalidade</string>
+	<key>Tint color</key>
+	<string>Cor do tom</string>
 	<key>Tinted</key>
 	<string>Tonalizado</string>
 	<key>To use it, choose “Hue” in System Settings › Screen Saver. After you change widgets, press Update.</key>
@@ -1099,7 +1315,9 @@
 	<key>Tolerance</key>
 	<string>Tolerância</string>
 	<key>Top</key>
-	<string>Topo</string>
+	<string>Superior</string>
+	<key>Try It</key>
+	<string>Experimentar</string>
 	<key>Tune an app in the inspector and use Export recipe… to contribute one.</key>
 	<string>Ajuste um app no inspetor e use Exportar receita… para contribuir.</string>
 	<key>Tune glyph</key>
@@ -1116,6 +1334,8 @@
 	<string>Desativa o vidro translúcido nas janelas do Hue para facilitar a leitura. Seus ícones e widgets não mudam.</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>Digite uma cidade nos ajustes do widget.</string>
+	<key>Type a shortcut…</key>
+	<string>Digite um atalho…</string>
 	<key>Type or paste a token first</key>
 	<string>Digite ou cole um token primeiro</string>
 	<key>Unavailable</key>
@@ -1134,6 +1354,8 @@
 	<string>Unidades</string>
 	<key>Unknown</key>
 	<string>Desconhecido</string>
+	<key>Untitled</key>
+	<string>Sem título</string>
 	<key>Update</key>
 	<string>Atualizar</string>
 	<key>Updates usually replace an app and drop its custom icon. When this is on, a small Hue helper starts at login, sits in the menu bar, watches /Applications and ~/Applications, and re-applies your saved styles. Apps that need an administrator password are not changed silently; the menu bar shows them instead.</key>
@@ -1142,6 +1364,8 @@
 	<string>Uso · ccbar</string>
 	<key>Use</key>
 	<string>Usar</string>
+	<key>Use %@</key>
+	<string>Usar %@</string>
 	<key>Use Apple's renderer when Xcode/Icon Composer is installed (optional)</key>
 	<string>Usar o renderizador da Apple quando o Xcode/Icon Composer estiver instalado (opcional)</string>
 	<key>Use an https:// address for the recipe catalog.</key>
@@ -1150,6 +1374,8 @@
 	<string>Usar como</string>
 	<key>Use either a command or a URL, not both.</key>
 	<string>Use um comando ou uma URL, não ambos.</string>
+	<key>Use the Hue theme's color</key>
+	<string>Usar a cor do tema do Hue</string>
 	<key>Use the default catalog</key>
 	<string>Usar o catálogo padrão</string>
 	<key>Use the full path of the program (e.g. /usr/bin/%@).</key>
@@ -1188,6 +1414,8 @@
 	<string>Widgets</string>
 	<key>Widgets that show numbers from your own command or URL</key>
 	<string>Widgets que mostram números do seu próprio comando ou URL</string>
+	<key>Widgets you can click can be dragged on the desktop at any time. This mode also moves widgets that let clicks pass through, snapping them to the grid. Positions are saved for each display.</key>
+	<string>Widgets que aceitam cliques podem ser arrastados na mesa a qualquer momento. Este modo também move os widgets que deixam os cliques passar, alinhando-os à grade. As posições são salvas para cada tela.</string>
 	<key>Width</key>
 	<string>Largura</string>
 	<key>With the Hue helper on, apps owned by the system are re-applied too, without a password.</key>
@@ -1210,16 +1438,22 @@
 	<string>Você é dono deste app, mas a proteção de Gerenciamento de Apps do macOS bloqueia alterações nele. Permita o Hue em Ajustes do Sistema › Privacidade e Segurança › Gerenciamento de Apps.</string>
 	<key>You'll be asked to approve it first</key>
 	<string>Você precisará aprová-lo primeiro</string>
+	<key>Your apps in a grid: click to open, drop apps from Finder or the Dock to add.</key>
+	<string>Seus apps em grade: clique para abrir, solte apps do Finder ou do Dock para adicionar.</string>
 	<key>Your limit has reset</key>
 	<string>Seu limite foi redefinido</string>
 	<key>Your own recipes</key>
 	<string>Suas receitas</string>
 	<key>Your sources</key>
 	<string>Suas fontes</string>
+	<key>a macOS keyboard shortcut</key>
+	<string>um atalho de teclado do macOS</string>
 	<key>background too busy to separate the glyph</key>
 	<string>fundo carregado demais para separar o glifo</string>
 	<key>busy background (separated by Vision)</key>
 	<string>fundo carregado (separado pelo Vision)</string>
+	<key>e.g. Dev or Media</key>
+	<string>ex.: Dev ou Mídia</string>
 	<key>e.g. Europe/London (empty = this Mac)</key>
 	<string>ex.: Europe/London (vazio = este Mac)</string>
 	<key>e.g. London</key>
@@ -1246,6 +1480,8 @@
 	<string>O macOS pede sua senha de administrador. O Hue nunca a vê.</string>
 	<key>macOS blocks changes to this app until you turn Hue on in System Settings › Privacy &amp; Security › App Management.</key>
 	<string>O macOS bloqueia alterações neste app até você ativar o Hue em Ajustes do Sistema › Privacidade e Segurança › Gerenciamento de Apps.</string>
+	<key>macOS keeps this shortcut for “%@”.</key>
+	<string>O macOS reserva este atalho para “%@”.</string>
 	<key>macOS protects %lld of your apps from being modified by other apps. To recolor their icons, turn Hue on under **App Management**.</key>
 	<string>O macOS protege %lld dos seus apps contra modificações por outros apps. Para recolorir os ícones deles, ative o Hue em **Gerenciamento de Apps**.</string>
 	<key>macOS protects this app. Allow Hue once in System Settings › Privacy &amp; Security › App Management.</key>
@@ -1254,6 +1490,8 @@
 	<string>O macOS se recusou a alterar o ícone de %@. Permita o Hue em Ajustes do Sistema › Privacidade e Segurança › Gerenciamento de Apps.</string>
 	<key>macOS shows the screen saver before the lock screen and while it waits for your password, so **anyone at your Mac can see it**. Choose below what each widget shows there.</key>
 	<string>O macOS mostra o protetor de tela antes da tela bloqueada e enquanto espera sua senha, então **qualquer pessoa diante do seu Mac pode vê-lo**. Escolha abaixo o que cada widget mostra ali.</string>
+	<key>macOS uses this shortcut for “%@”. Pick another one, or turn that shortcut off in System Settings › Keyboard › Keyboard Shortcuts.</key>
+	<string>O macOS usa este atalho para “%@”. Escolha outro ou desative esse atalho em Ajustes do Sistema › Teclado › Atalhos de Teclado.</string>
 	<key>made for a newer Hue (version %lld)</key>
 	<string>feito para um Hue mais recente (versão %lld)</string>
 	<key>many colors or shading are lost in Clear</key>

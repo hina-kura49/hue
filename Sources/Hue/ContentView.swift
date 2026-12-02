@@ -65,6 +65,8 @@ struct ContentView: View {
                 .help("Make a theme or a mosaic from one of your photos")
                 Button { openWindow(id: "widgets") } label: { Label("Widgets", systemImage: "square.grid.2x2") }
                     .help("Desktop widgets and the lock screen, in the style of your Hue theme")
+                Button { openWindow(id: "launcher") } label: { Label(L("Launcher"), systemImage: "square.grid.3x3.fill") }
+                    .help(L("App launchers on your desktop and a Home overlay on a shortcut"))
                 Menu {
                     Button("Re-apply all") { model.reapplyAll() }
                         .help("Write your saved icons again, for example after app updates")
@@ -107,6 +109,8 @@ struct ContentView: View {
         .onAppear {
             if model.apps.isEmpty { model.reload() }
             if ProcessInfo.processInfo.environment["HUE_DEMO_WIDGETS_WINDOW"] != nil { openWindow(id: "widgets") }
+            AppDelegate.openWindowByID = { [openWindow] id in openWindow(id: id) }
+            if ProcessInfo.processInfo.environment["HUE_DEMO_LAUNCHER_WINDOW"] != nil { openWindow(id: "launcher") }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             model.didBecomeActive()

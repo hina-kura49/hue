@@ -49,6 +49,8 @@ public struct WidgetInstance: Codable, Hashable, Sendable, Identifiable {
     public var placements: [String: WidgetPlacement]
     /// The display it was last placed on.
     public var display: String?
+    /// Exact size in points for widgets whose size follows their content (app launchers), instead of `size`.
+    public var customSize: CGSize?
 
     public init(id: UUID = UUID(), kind: String, size: WidgetSize, options: [String: String] = [:],
                 themeOverride: String? = nil, background: String? = nil,
@@ -57,6 +59,9 @@ public struct WidgetInstance: Codable, Hashable, Sendable, Identifiable {
         self.themeOverride = themeOverride; self.background = background
         self.placements = placements; self.display = display
     }
+
+    /// The widget's size in points on the desktop.
+    public var points: CGSize { customSize ?? size.points() }
 }
 
 /// All desktop widget settings, saved as `widgets.json` next to Hue's other files.
@@ -77,10 +82,16 @@ public struct WidgetBoard: Codable, Hashable, Sendable {
     public var commands: [CommandWidgetSpec] = []
     /// The lock screen saver's settings.
     public var saver = SaverSettings()
+    /// App launcher sets, shown by launcher widgets and the Home overlay.
+    public var launchers: [LauncherSet] = []
+    /// The shortcut that opens the Home overlay.
+    public var launcherHotkey = HotkeySetting()
+    /// The optional effect layer over the desktop picture.
+    public var desktopFilter = DesktopFilter()
 
     public init() {}
 
-    enum CodingKeys: String, CodingKey { case version, visible, clickThrough, grid, widgets, commands, saver }
+    enum CodingKeys: String, CodingKey { case version, visible, clickThrough, grid, widgets, commands, saver, launchers, launcherHotkey, desktopFilter }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -91,6 +102,9 @@ public struct WidgetBoard: Codable, Hashable, Sendable {
         widgets = try c.decodeIfPresent([WidgetInstance].self, forKey: .widgets) ?? []
         commands = try c.decodeIfPresent([CommandWidgetSpec].self, forKey: .commands) ?? []
         saver = (try? c.decodeIfPresent(SaverSettings.self, forKey: .saver)) ?? SaverSettings()
+        launchers = (try? c.decodeIfPresent([LauncherSet].self, forKey: .launchers)) ?? []
+        launcherHotkey = (try? c.decodeIfPresent(HotkeySetting.self, forKey: .launcherHotkey)) ?? HotkeySetting()
+        desktopFilter = (try? c.decodeIfPresent(DesktopFilter.self, forKey: .desktopFilter)) ?? DesktopFilter()
     }
 }
 
@@ -143,5 +157,59 @@ public enum WidgetLayout {
             x -= step
         }
         return WidgetPlacement(x: margin, y: margin)
+    }
+}
+
+/// Moving a widget by dragging it directly, like macOS desktop widgets (pure, for tests).
+/// Rects use AppKit's global coordinates: origin at the bottom-left of the main display, y going up.
+public enum WidgetDrag {
+    /// How far (points) the pointer must move before a press becomes a drag. Shorter presses stay clicks.
+    public static let threshold: Double = 4
+
+    /// True once the pointer has moved far enough from where it was pressed.
+    public static func hasStarted(from start: CGPoint, to current: CGPoint, threshold: Double = threshold) -> Bool {
+        hypot(current.x - start.x, current.y - start.y) >= threshold
+    }
+
+    /// A display a widget can be dropped on.
+    public struct Display: Equatable, Sendable {
+        public var key: String
+        public var frame: CGRect
+        public var visibleFrame: CGRect
+        public init(key: String, frame: CGRect, visibleFrame: CGRect) {
+            self.key = key; self.frame = frame; self.visibleFrame = visibleFrame
+        }
+    }
+
+    /// Where a widget dropped at `frame` lands: the display under its center (else the one it overlaps most,
+    /// else the nearest), and its position there, kept fully inside the visible area and rounded to `grid`
+    /// (1 = free placement).
+    public static func drop(frame: CGRect, on displays: [Display], grid: Double = 1) -> (key: String, placement: WidgetPlacement)? {
+        guard let display = display(for: frame, among: displays) else { return nil }
+        let vf = display.visibleFrame
+        let raw = WidgetPlacement(x: frame.minX - vf.minX, y: vf.maxY - frame.maxY)
+        return (display.key, WidgetLayout.snap(raw, size: frame.size, grid: grid, in: vf.size))
+    }
+
+    /// The display a widget at `frame` belongs to.
+    public static func display(for frame: CGRect, among displays: [Display]) -> Display? {
+        let center = CGPoint(x: frame.midX, y: frame.midY)
+        if let d = displays.first(where: { $0.frame.contains(center) }) { return d }
+        func overlap(_ d: Display) -> Double {
+            let r = d.frame.intersection(frame)
+            return r.isNull ? 0 : r.width * r.height
+        }
+        if let d = displays.max(by: { overlap($0) < overlap($1) }), overlap(d) > 0 { return d }
+        func distance(_ d: Display) -> Double {
+            let dx = max(d.frame.minX - center.x, 0, center.x - d.frame.maxX)
+            let dy = max(d.frame.minY - center.y, 0, center.y - d.frame.maxY)
+            return hypot(dx, dy)
+        }
+        return displays.min(by: { distance($0) < distance($1) })
+    }
+
+    /// The window frame (global coordinates) for a placement on a display's visible area.
+    public static func windowFrame(_ p: WidgetPlacement, size: CGSize, in visibleFrame: CGRect) -> CGRect {
+        CGRect(x: visibleFrame.minX + p.x, y: visibleFrame.maxY - p.y - size.height, width: size.width, height: size.height)
     }
 }

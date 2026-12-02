@@ -80,7 +80,7 @@ public final class SaverModel: ObservableObject {
 
     /// Top-left corners of the items on a canvas (before drift).
     func origins(canvas: CGSize, displayKey: String?) -> [CGPoint] {
-        let sizes = layout.items.map { $0.instance.size.points() }
+        let sizes = layout.items.map { $0.instance.points }
         let centered = SaverArrangement.centered(sizes, in: canvas)
         guard layout.settings.arrangement == .desktop, layout.settings.source == .desktop else { return centered }
         return layout.items.enumerated().map { i, item in
@@ -141,7 +141,7 @@ public struct SaverSceneView: View {
                     .offset(x: -m + d.width, y: -m + d.height)
                 LinearGradient(colors: [.black.opacity(0.05), .black.opacity(0.28)], startPoint: .top, endPoint: .bottom)
                 ForEach(Array(model.layout.items.enumerated()), id: \.element.instance.id) { i, item in
-                    let s = item.instance.size.points()
+                    let s = item.instance.points
                     let o = origins[i]
                     let crop = model.frosted(item.instance.id, rect: CGRect(x: o.x + m, y: o.y + m, width: s.width, height: s.height), canvas: canvas)
                     panel(item)
@@ -174,7 +174,7 @@ public struct SaverSceneView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).padding(16)
             }
-            .frame(width: item.instance.size.points().width, height: item.instance.size.points().height)
+            .frame(width: item.instance.points.width, height: item.instance.points.height)
         } else if let module = model.registry.widget(item.instance.kind) {
             WidgetPanel(module: module, context: ctx, value: model.value(for: item))
         }

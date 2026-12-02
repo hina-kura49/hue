@@ -36,6 +36,11 @@ func usage() -> Never {
       app-management                         Check whether macOS lets this process modify apps
       helper-script APP                      Print the admin script Hue would run (no changes)
       watcher enable EXE | disable | status  Manage the auto re-apply login item (EXE = Hue.app/Contents/MacOS/Hue)
+      launcher preview --out PNG [--wallpaper IMG] [--size WxH] [--style S] [--look icons|glass] [--filter blur:0.5] --set NAME=APP,APP …
+                                             Render launcher widgets on a wallpaper (nothing on the Mac changes)
+      launcher overlay --out PNG [--wallpaper IMG] [--style S] [--query TEXT] --set NAME=APP,APP …
+                                             Render the Home overlay
+      launcher hotkey SHORTCUT               Check a shortcut (e.g. control+option+space) against macOS's shortcuts
     --recipe FILE        Use a recipe's glyph tuning (quality, glyph, render)
     --engine apple|hue   Liquid Glass styles: Hue's own renderer (default), or Apple's Icon Composer if you installed it
     Root-owned apps are changed through the macOS administrator prompt (you type your password there).
@@ -385,6 +390,9 @@ case "helper-script":
     let app = resolveApp(name)
     print(AdminIconWriter.script(helper: AdminIconWriter.helperURL?.path ?? "hue-helper",
                                  commands: [.setIcon(app: app.path, source: "/tmp/prepared")], prompt: "Hue wants to change an icon."))
+
+case "launcher":
+    try LauncherCommand.run(args)
 
 default:
     usage()

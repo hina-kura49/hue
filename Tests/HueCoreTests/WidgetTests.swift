@@ -198,3 +198,60 @@ final class DataSourceTests: XCTestCase {
         XCTAssertTrue((0...1).contains(s.cpu)); XCTAssertTrue((0...1).contains(s.memory)); XCTAssertGreaterThan(s.memoryTotalGB, 0)
     }
 }
+
+final class WidgetDragTests: XCTestCase {
+    // Main display 1440x900 (menu bar 25 pt), a second display to its right, 1920x1080, top-aligned.
+    let main = WidgetDrag.Display(key: "main", frame: CGRect(x: 0, y: 0, width: 1440, height: 900),
+                                  visibleFrame: CGRect(x: 0, y: 0, width: 1440, height: 875))
+    let side = WidgetDrag.Display(key: "side", frame: CGRect(x: 1440, y: -180, width: 1920, height: 1080),
+                                  visibleFrame: CGRect(x: 1440, y: -180, width: 1920, height: 1055))
+
+    func testSmallMovesStayClicks() {
+        let start = CGPoint(x: 100, y: 100)
+        XCTAssertFalse(WidgetDrag.hasStarted(from: start, to: start))
+        XCTAssertFalse(WidgetDrag.hasStarted(from: start, to: CGPoint(x: 102, y: 102)))  // ~2.8 pt
+        XCTAssertTrue(WidgetDrag.hasStarted(from: start, to: CGPoint(x: 104, y: 100)))
+        XCTAssertTrue(WidgetDrag.hasStarted(from: start, to: CGPoint(x: 97, y: 97)))     // ~4.2 pt
+    }
+
+    func testDropIsFreeAndMeasuredFromTheTopLeft() throws {
+        let frame = CGRect(x: 123, y: 875 - 37 - 200, width: 300, height: 200)
+        let drop = try XCTUnwrap(WidgetDrag.drop(frame: frame, on: [main, side]))
+        XCTAssertEqual(drop.key, "main")
+        XCTAssertEqual(drop.placement, WidgetPlacement(x: 123, y: 37))
+        XCTAssertEqual(WidgetDrag.windowFrame(drop.placement, size: frame.size, in: main.visibleFrame), frame)
+    }
+
+    func testGridSnapsOnlyWhenAsked() throws {
+        let frame = CGRect(x: 123, y: 875 - 37 - 200, width: 300, height: 200)
+        let drop = try XCTUnwrap(WidgetDrag.drop(frame: frame, on: [main], grid: 20))
+        XCTAssertEqual(drop.placement, WidgetPlacement(x: 120, y: 40))
+    }
+
+    func testDropIsClampedOntoTheVisibleFrame() throws {
+        // Hanging off the top-left corner (under the menu bar) of the main display.
+        let frame = CGRect(x: -50, y: 800, width: 300, height: 200)
+        let drop = try XCTUnwrap(WidgetDrag.drop(frame: frame, on: [main]))
+        XCTAssertEqual(drop.placement, WidgetPlacement(x: 0, y: 0))
+        // Off the bottom-right corner.
+        let low = try XCTUnwrap(WidgetDrag.drop(frame: CGRect(x: 1300, y: -100, width: 300, height: 200), on: [main]))
+        XCTAssertEqual(low.placement, WidgetPlacement(x: 1140, y: 675))
+    }
+
+    func testDropMovesTheWidgetToTheDisplayUnderItsCenter() throws {
+        let frame = CGRect(x: 1600, y: 500, width: 300, height: 200)
+        let drop = try XCTUnwrap(WidgetDrag.drop(frame: frame, on: [main, side]))
+        XCTAssertEqual(drop.key, "side")
+        XCTAssertEqual(drop.placement, WidgetPlacement(x: 160, y: 1055 - 180 - 700))
+    }
+
+    func testCenterOutsideEveryDisplayPicksTheBestOverlapThenTheNearest() {
+        // Center in the empty area above the main display, still overlapping the side display.
+        let overlapping = CGRect(x: 1300, y: 860, width: 300, height: 200)
+        XCTAssertEqual(WidgetDrag.display(for: overlapping, among: [main, side])?.key, "side")
+        // Completely below both displays, nearer the main one.
+        let lost = CGRect(x: 200, y: -800, width: 100, height: 100)
+        XCTAssertEqual(WidgetDrag.display(for: lost, among: [main, side])?.key, "main")
+        XCTAssertNil(WidgetDrag.display(for: lost, among: []))
+    }
+}

@@ -5,6 +5,11 @@ import HueWidgets
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor static let widgets = DesktopWidgetManager()
+    @MainActor static let launcherOverlay = LauncherOverlay(manager: widgets)
+    /// Opens a window scene by id (set by the main window, so launcher widgets can open the Launcher window).
+    @MainActor static var openWindowByID: ((String) -> Void)?
+    /// The set the Launcher window should show when it opens.
+    @MainActor static var pendingLauncherSet: UUID?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Needed when launched as a bare executable (swift run) rather than from an .app bundle.
@@ -14,6 +19,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if env["HUE_DARK"] != nil { NSApp.appearance = NSAppearance(named: .darkAqua) }
         if env["HUE_WIDGET_DEMO"] != nil { MainActor.assumeIsolated { Self.widgets.demoMode = true } }
         if env["HUE_NO_WIDGETS"] == nil { MainActor.assumeIsolated { Self.widgets.refreshWindows() } }
+        MainActor.assumeIsolated {
+            Self.widgets.onEditLauncher = { id in Self.openLauncher(id) }
+            // The Home overlay's global shortcut (Carbon hot key: no Accessibility permission needed).
+            if env["HUE_NO_HOTKEY"] == nil { Self.launcherOverlay.applyHotkey() }
+            if env["HUE_LAUNCHER_SHOW"] != nil {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2) { Self.launcherOverlay.show() }
+            }
+        }
         // HUE_SHOT_SIZE=<w>x<h>: resize the main window before a snapshot (to check narrow layouts).
         if let size = env["HUE_SHOT_SIZE"]?.split(separator: "x").compactMap({ Double($0) }), size.count == 2 {
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
@@ -51,12 +64,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             Task { @MainActor in await WidgetScene.render(to: out); NSApp.terminate(nil) }
         }
     }
-    /// Keep running while desktop widgets are showing.
+    /// Keep running while desktop widgets are showing or the Home overlay's shortcut is on.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
-        MainActor.assumeIsolated { !Self.widgets.hasVisibleWidgets }
+        MainActor.assumeIsolated { !Self.widgets.hasVisibleWidgets && !Self.launcherOverlay.isRegistered }
     }
     func applicationWillTerminate(_ notification: Notification) {
-        MainActor.assumeIsolated { Self.widgets.closeAll() }
+        MainActor.assumeIsolated { Self.widgets.closeAll(); HotkeyCenter.shared.unregister() }
+    }
+
+    /// Brings up Hue's Launcher window on a set (from a launcher widget's "Edit Launcher…").
+    @MainActor static func openLauncher(_ id: UUID?) {
+        pendingLauncherSet = id
+        NSApp.activate(ignoringOtherApps: true)
+        NotificationCenter.default.post(name: .hueShowLauncherSet, object: nil)
+        openWindowByID?("launcher")
     }
 }
 
@@ -115,6 +136,14 @@ struct HueApp: App {
             WidgetsView().environmentObject(AppDelegate.widgets)
         }
         .defaultSize(width: 860, height: 620)
+
+        Window(L("Launcher"), id: "launcher") {
+            LauncherView()
+                .environmentObject(AppDelegate.widgets)
+                .environmentObject(AppDelegate.launcherOverlay)
+                .environmentObject(model)
+        }
+        .defaultSize(width: 980, height: 720)
 
         Settings {
             SettingsView().environmentObject(model)

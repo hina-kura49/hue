@@ -21,7 +21,7 @@ struct WidgetsView: View {
                 Section("On your desktop") {
                     ForEach(manager.board.widgets) { inst in
                         let module = manager.registry.widget(inst.kind)
-                        Label((module?.name ?? inst.kind) + " · " + inst.size.label, systemImage: module?.symbol ?? "questionmark.square")
+                        Label(listTitle(inst, module), systemImage: module?.symbol ?? "questionmark.square")
                             .tag(inst.id)
                             .contextMenu { Button("Remove…") { confirmRemove = inst.id } }
                     }
@@ -61,6 +61,7 @@ struct WidgetsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
+            .onDrop(of: [.fileURL], isTargeted: nil, perform: dropApps)
             .safeAreaInset(edge: .top, spacing: 0) { boardBar.glassSurface(cornerRadius: 16).padding(.horizontal, 12).padding(.top, 8) }
             .overlay(alignment: .bottom) {
                 if let toast {
@@ -101,6 +102,27 @@ struct WidgetsView: View {
         .onDisappear { manager.editing = false }
     }
 
+    /// "Clock · Small", or the app's name for an app icon.
+    private func listTitle(_ inst: WidgetInstance, _ module: AnyHueWidget?) -> String {
+        if inst.kind == AppIconWidget.kind, case let o = AppIconOptions(inst.options), !o.app.isEmpty {
+            return (module?.name ?? inst.kind) + " · " + DesktopItem.name(o.app)
+        }
+        return (module?.name ?? inst.kind) + " · " + inst.size.label
+    }
+
+    /// Apps, files and folders dropped from Finder or the Dock on this window become icons on the desktop.
+    private func dropApps(_ providers: [NSItemProvider]) -> Bool {
+        Task { @MainActor in
+            let items = await AppDrop.items(from: providers)
+            let added = manager.addAppIcons(items)
+            guard let last = added.last else { return }
+            selection = last.id
+            pane = .widget
+            show(L("Added \(items.map { DesktopItem.name($0) }.formatted(.list(type: .and))) to your desktop"))
+        }
+        return true
+    }
+
     private func add(_ kinds: [String]) {
         Task {
             var last: WidgetInstance?
@@ -126,7 +148,7 @@ struct WidgetsView: View {
             Toggle("Show on desktop", isOn: Binding(get: { manager.board.visible }, set: { manager.setVisible($0) }))
                 .help("Turn all desktop widgets on or off")
             Toggle("Move widgets", isOn: $manager.editing)
-                .help("Drag widgets on the desktop; they snap to the grid. Positions are saved for each display.")
+                .help("Widgets you can click can be dragged on the desktop at any time. This mode also moves widgets that let clicks pass through, snapping them to the grid. Positions are saved for each display.")
             if manager.editing {
                 Picker("Grid", selection: Binding(get: { manager.board.grid }, set: { manager.setGrid($0) })) {
                     Text(verbatim: "10 pt").tag(10.0); Text(verbatim: "20 pt").tag(20.0); Text(verbatim: "40 pt").tag(40.0)
@@ -167,7 +189,7 @@ struct WidgetGallery: View {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(manager.board.widgets.isEmpty ? L("Add your first widget") : L("Add a widget")).font(.title2.bold())
-                    Text("Click a widget to put it on your desktop. Turn on “Move widgets” to drag it where you like.")
+                    Text("Click a widget to put it on your desktop. Then drag it where you like; if clicks pass through it, turn on “Move widgets” first.")
                         .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 HStack(spacing: 8) {
@@ -206,10 +228,21 @@ struct WidgetGallery: View {
         .accessibilityLabel(w.name)
     }
 
+    /// A new instance for the gallery card; the launcher shows a sample set on its glass panel.
+    private func galleryInstance(_ w: AnyHueWidget) -> WidgetInstance? {
+        guard var inst = manager.registry.makeInstance(w.id) else { return nil }
+        if w.id == LauncherWidget.kind {
+            inst.options[LauncherLook.optionKey] = LauncherLook.glass.rawValue
+            inst.customSize = LauncherGeometry(set: LauncherWidget.sampleSet, look: .glass).size
+        }
+        if w.id == AppIconWidget.kind { inst.customSize = AppIconGeometry(AppIconOptions(inst.options)).size }
+        return inst
+    }
+
     @ViewBuilder private func preview(_ w: AnyHueWidget) -> some View {
-        if let inst = manager.registry.makeInstance(w.id) {
+        if let inst = galleryInstance(w) {
             let ctx = manager.context(for: inst, sample: true)
-            let size = inst.size.points()
+            let size = inst.points
             let k = min(1, 200 / size.width, 112 / size.height)
             WidgetPanel(module: w, context: ctx, value: w.sample(ctx))
                 .environment(\.widgetBackdrop, .image(Self.wallpaper))
@@ -240,17 +273,34 @@ struct WidgetDetailView: View {
                     }
                 }
             }
-            Section("Look") {
-                Picker("Size", selection: binding(\.size)) {
-                    ForEach(module.sizes) { Text($0.label).tag($0) }
+            if instance.kind == LauncherWidget.kind {
+                Section(L("Launcher")) {
+                    Picker(L("Apps from"), selection: Binding(get: { instance.options[LauncherWidget.setKey] ?? "" },
+                                                            set: { var n = instance; n.options[LauncherWidget.setKey] = $0; manager.update(n) })) {
+                        ForEach(manager.board.launchers) { Text($0.name.isEmpty ? L("Untitled") : $0.name).tag($0.id.uuidString) }
+                    }
+                    Button(L("Edit Launcher…")) {
+                        AppDelegate.openLauncher(instance.options[LauncherWidget.setKey].flatMap(UUID.init(uuidString:)))
+                    }
                 }
-                .pickerStyle(.segmented)
-                Picker("Theme", selection: binding(\.themeOverride)) {
-                    Text("Follow Hue theme (\(WidgetTheme.named(WidgetTheme.activeID).name))").tag(String?.none)
-                    ForEach(WidgetTheme.choices, id: \.id) { Text($0.name).tag(Optional($0.id)) }
-                }
-                ImageField(label: L("Background picture"), value: instance.background) { name in
-                    var n = instance; n.background = name; manager.update(n)
+            }
+            if instance.kind == AppIconWidget.kind {
+                AppIconSettings(instance: instance)
+            } else {
+                Section("Look") {
+                    if module.sizes.count > 1 {
+                        Picker("Size", selection: binding(\.size)) {
+                            ForEach(module.sizes) { Text($0.label).tag($0) }
+                        }
+                        .pickerStyle(.segmented)
+                    }
+                    Picker("Theme", selection: binding(\.themeOverride)) {
+                        Text("Follow Hue theme (\(WidgetTheme.named(WidgetTheme.activeID).name))").tag(String?.none)
+                        ForEach(WidgetTheme.choices, id: \.id) { Text($0.name).tag(Optional($0.id)) }
+                    }
+                    ImageField(label: L("Background picture"), value: instance.background) { name in
+                        var n = instance; n.background = name; manager.update(n)
+                    }
                 }
             }
             if !module.fields.isEmpty {
@@ -278,6 +328,49 @@ struct WidgetDetailView: View {
     }
 }
 
+/// The app, file or folder an app icon opens, and the icon size and names shared by all app icons.
+struct AppIconSettings: View {
+    @EnvironmentObject var manager: DesktopWidgetManager
+    let instance: WidgetInstance
+
+    var body: some View {
+        let o = AppIconOptions(instance.options)
+        let style = manager.appIconStyle
+        Section(L("App, file or folder")) {
+            HStack(spacing: 10) {
+                if DesktopItem.isPlaceable(o.app) {
+                    Image(nsImage: NSWorkspace.shared.icon(forFile: URL(fileURLWithPath: o.app).resolvingSymlinksInPath().path))
+                        .resizable().frame(width: 26, height: 26)
+                }
+                Text(o.app.isEmpty ? L("No app") : DesktopItem.name(o.app))
+                if DesktopItem.kind(of: o.app) == .missing {
+                    Text(L("Not found")).font(.caption).foregroundStyle(.orange)
+                }
+                Spacer()
+                Button(L("Choose…")) { chooseItem() }
+            }
+        }
+        Section {
+            LabeledContent(L("Icon size")) {
+                Slider(value: Binding(get: { style.iconSize }, set: { manager.setAppIconStyle(iconSize: $0, label: style.label) }),
+                       in: AppIconOptions.iconSizeRange, step: 4)
+                Text(verbatim: "\(Int(style.iconSize)) pt").monospacedDigit().frame(width: 52, alignment: .trailing)
+            }
+            Toggle(L("App names"), isOn: Binding(get: { style.label }, set: { manager.setAppIconStyle(iconSize: style.iconSize, label: $0) }))
+        } header: {
+            Text(L("All app icons"))
+        } footer: {
+            Text(L("Drag an icon on the desktop to move it. Drop apps, files or folders from Finder or the Dock on this window to add more."))
+                .font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private func chooseItem() {
+        guard let path = DesktopItem.placeable(manager.chooseItemURLs(multiple: false)?.map(\.path) ?? []).first else { return }
+        manager.setApp(path, for: instance.id)
+    }
+}
+
 /// A small live preview of the widget in the settings window (on a neutral backdrop).
 struct WidgetPreview: View {
     @EnvironmentObject var manager: DesktopWidgetManager
@@ -287,7 +380,7 @@ struct WidgetPreview: View {
     private static let wallpaper = WidgetComposer.neutralWallpaper(size: CGSize(width: 400, height: 400), scale: 1)
 
     var body: some View {
-        let size = instance.size.points()
+        let size = instance.points
         let k = min(1, 220 / max(size.width, size.height))
         WidgetHostView(module: module, context: manager.context(for: instance), runtime: runtime)
             .environment(\.widgetBackdrop, .image(Self.wallpaper))
