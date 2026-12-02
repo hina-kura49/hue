@@ -82,6 +82,8 @@
 	<string>「App管理」權限…</string>
 	<key>App Store</key>
 	<string>App Store</string>
+	<key>Appearance</key>
+	<string>外觀</string>
 	<key>Applied</key>
 	<string>已套用</string>
 	<key>Apply</key>
@@ -708,6 +710,8 @@
 	<string>小</string>
 	<key>Snow</key>
 	<string>雪</string>
+	<key>Solid window (no transparency)</key>
+	<string>不透明視窗（無透明效果）</string>
 	<key>Star counts of public repositories (no account needed).</key>
 	<string>公開儲存庫的星星數（無需帳號）。</string>
 	<key>Stopped after %@ s (time limit).</key>
@@ -766,6 +770,8 @@
 	<string>開啟或關閉所有桌面小工具</string>
 	<key>Turn off auto re-apply</key>
 	<string>關閉自動重新套用</string>
+	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
+	<string>關閉 Hue 視窗的半透明玻璃效果，讓文字更易讀。不影響你的圖示和小工具。</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>請在小工具的設定中輸入城市。</string>
 	<key>Type or paste a token first</key>

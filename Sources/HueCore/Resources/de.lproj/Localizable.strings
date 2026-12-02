@@ -82,6 +82,8 @@
 	<string>Berechtigung „App-Verwaltung“ …</string>
 	<key>App Store</key>
 	<string>App Store</string>
+	<key>Appearance</key>
+	<string>Darstellung</string>
 	<key>Applied</key>
 	<string>Angewendet</string>
 	<key>Apply</key>
@@ -708,6 +710,8 @@
 	<string>Klein</string>
 	<key>Snow</key>
 	<string>Schnee</string>
+	<key>Solid window (no transparency)</key>
+	<string>Deckendes Fenster (keine Transparenz)</string>
 	<key>Star counts of public repositories (no account needed).</key>
 	<string>Sternzahlen öffentlicher Repositorys (kein Account nötig).</string>
 	<key>Stopped after %@ s (time limit).</key>
@@ -766,6 +770,8 @@
 	<string>Alle Schreibtisch-Widgets ein- oder ausschalten</string>
 	<key>Turn off auto re-apply</key>
 	<string>Automatisch erneut anwenden ausschalten</string>
+	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
+	<string>Schaltet das durchscheinende Glas in Hues eigenen Fenstern aus, damit Text besser lesbar ist. Deine Symbole und Widgets bleiben unverändert.</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>Gib eine Stadt in den Widget-Einstellungen ein.</string>
 	<key>Type or paste a token first</key>

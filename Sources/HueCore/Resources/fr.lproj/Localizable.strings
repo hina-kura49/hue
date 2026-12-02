@@ -82,6 +82,8 @@
 	<string>Autorisation Gestion des apps…</string>
 	<key>App Store</key>
 	<string>App Store</string>
+	<key>Appearance</key>
+	<string>Apparence</string>
 	<key>Applied</key>
 	<string>Appliqué</string>
 	<key>Apply</key>
@@ -708,6 +710,8 @@
 	<string>Petit</string>
 	<key>Snow</key>
 	<string>Neige</string>
+	<key>Solid window (no transparency)</key>
+	<string>Fenêtre opaque (sans transparence)</string>
 	<key>Star counts of public repositories (no account needed).</key>
 	<string>Nombre d’étoiles de dépôts publics (sans compte).</string>
 	<key>Stopped after %@ s (time limit).</key>
@@ -766,6 +770,8 @@
 	<string>Activer ou désactiver tous les widgets du bureau</string>
 	<key>Turn off auto re-apply</key>
 	<string>Désactiver la réapplication auto</string>
+	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
+	<string>Désactive le verre translucide des fenêtres de Hue pour un texte plus lisible. Vos icônes et widgets ne changent pas.</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>Saisissez une ville dans les réglages du widget.</string>
 	<key>Type or paste a token first</key>
