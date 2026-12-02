@@ -114,6 +114,8 @@
 	<string>アプリ管理の許可…</string>
 	<key>App Store</key>
 	<string>App Store</string>
+	<key>Appearance</key>
+	<string>外観</string>
 	<key>Applied</key>
 	<string>適用済み</string>
 	<key>Apply</key>
@@ -994,6 +996,8 @@
 	<string>なめらかなすりガラス（定番のクリアの見た目）。</string>
 	<key>Snow</key>
 	<string>雪</string>
+	<key>Solid window (no transparency)</key>
+	<string>ウインドウを透けさせない</string>
 	<key>Star counts of public repositories (no account needed).</key>
 	<string>公開リポジトリのスターの数（アカウント不要）。</string>
 	<key>Stopped after %@ s (time limit).</key>
@@ -1106,6 +1110,8 @@
 	<string>自動再適用をオフにする</string>
 	<key>Turn the recipe off to see Hue's automatic separation for this app</key>
 	<string>レシピをオフにして、このアプリでの Hue の自動の切り出しを見る</string>
+	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
+	<string>Hue のウインドウの透けるガラスをやめて、文字を読みやすくします。アイコンとウィジェットには影響しません。</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>ウィジェットの設定で都市を入力してください。</string>
 	<key>Type or paste a token first</key>

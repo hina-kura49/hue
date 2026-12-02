@@ -114,6 +114,8 @@
 	<string>“App管理”权限…</string>
 	<key>App Store</key>
 	<string>App Store</string>
+	<key>Appearance</key>
+	<string>外观</string>
 	<key>Applied</key>
 	<string>已应用</string>
 	<key>Apply</key>
@@ -994,6 +996,8 @@
 	<string>平滑的磨砂玻璃（经典透明外观）。</string>
 	<key>Snow</key>
 	<string>雪</string>
+	<key>Solid window (no transparency)</key>
+	<string>不透明窗口（无透明效果）</string>
 	<key>Star counts of public repositories (no account needed).</key>
 	<string>公共仓库的星标数（无需账户）。</string>
 	<key>Stopped after %@ s (time limit).</key>
@@ -1106,6 +1110,8 @@
 	<string>关闭自动重新应用</string>
 	<key>Turn the recipe off to see Hue's automatic separation for this app</key>
 	<string>关闭配方，查看 Hue 对此 App 的自动分离效果</string>
+	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
+	<string>关闭 Hue 窗口的半透明玻璃效果，让文字更易读。不影响你的图标和小组件。</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>请在小组件设置中输入城市。</string>
 	<key>Type or paste a token first</key>

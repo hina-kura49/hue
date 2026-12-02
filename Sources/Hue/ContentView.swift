@@ -670,9 +670,15 @@ struct OnboardingView: View {
 struct SettingsView: View {
     @EnvironmentObject var model: AppModel
     @State private var catalogURL = UserDefaults.standard.string(forKey: RecipeStore.catalogURLKey) ?? ""
+    @AppStorage(HueAppearance.solidWindowKey) private var solidWindow = false
 
     var body: some View {
         Form {
+            Section("Appearance") {
+                Toggle("Solid window (no transparency)", isOn: $solidWindow)
+                Text("Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.")
+                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
             Section("After app updates") {
                 Toggle("Re-apply my icons automatically", isOn: Binding(get: { model.autoReapply },
                                                                        set: { model.setAutoReapply($0) }))
@@ -828,19 +834,29 @@ struct CustomImageSection: View {
     }
 }
 
-/// Makes the hosting window see-through so the behind-window blur shows (skipped with Reduce Transparency).
-struct TransparentWindow: NSViewRepresentable {
+/// Makes the hosting window see-through so the behind-window blur shows. Solid with Reduce Transparency or when
+/// Settings › Appearance › Solid window is on; switching the setting updates open windows right away.
+struct TransparentWindow: View {
+    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
+    @AppStorage(HueAppearance.solidWindowKey) private var solidWindow = false
+
+    var body: some View { WindowOpacity(solid: systemReduceTransparency || solidWindow) }
+}
+
+private struct WindowOpacity: NSViewRepresentable {
+    var solid: Bool
     func makeNSView(context: Context) -> NSView {
         let v = NSView()
-        DispatchQueue.main.async {
-            guard let w = v.window, !NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency else { return }
-            w.isOpaque = false
-            w.backgroundColor = .clear
-            w.titlebarAppearsTransparent = true
-        }
+        DispatchQueue.main.async { apply(to: v) }
         return v
     }
-    func updateNSView(_ nsView: NSView, context: Context) {}
+    func updateNSView(_ nsView: NSView, context: Context) { DispatchQueue.main.async { apply(to: nsView) } }
+    private func apply(to v: NSView) {
+        guard let w = v.window else { return }
+        w.isOpaque = solid
+        w.backgroundColor = solid ? .windowBackgroundColor : .clear
+        w.titlebarAppearsTransparent = !solid
+    }
 }
 
 /// Lays out its children left to right and wraps to a new row when the next one doesn't fit.

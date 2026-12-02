@@ -114,6 +114,8 @@
 	<string>앱 관리 권한…</string>
 	<key>App Store</key>
 	<string>App Store</string>
+	<key>Appearance</key>
+	<string>모양</string>
 	<key>Applied</key>
 	<string>적용됨</string>
 	<key>Apply</key>
@@ -994,6 +996,8 @@
 	<string>매끄러운 반투명 유리(기본 투명 스타일).</string>
 	<key>Snow</key>
 	<string>눈</string>
+	<key>Solid window (no transparency)</key>
+	<string>불투명한 창(투명 효과 없음)</string>
 	<key>Star counts of public repositories (no account needed).</key>
 	<string>공개 저장소의 별 개수(계정 불필요).</string>
 	<key>Stopped after %@ s (time limit).</key>
@@ -1106,6 +1110,8 @@
 	<string>자동 재적용 끄기</string>
 	<key>Turn the recipe off to see Hue's automatic separation for this app</key>
 	<string>레시피를 끄고 이 앱에 대한 Hue의 자동 분리 보기</string>
+	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
+	<string>Hue 창의 투명한 유리 효과를 꺼서 글자를 읽기 쉽게 합니다. 아이콘과 위젯에는 영향이 없습니다.</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>위젯 설정에서 도시를 입력하십시오.</string>
 	<key>Type or paste a token first</key>

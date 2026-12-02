@@ -114,6 +114,8 @@
 	<string>Permissão de Gerenciamento de Apps…</string>
 	<key>App Store</key>
 	<string>App Store</string>
+	<key>Appearance</key>
+	<string>Aparência</string>
 	<key>Applied</key>
 	<string>Aplicado</string>
 	<key>Apply</key>
@@ -994,6 +996,8 @@
 	<string>Vidro fosco liso (o visual Translúcido clássico).</string>
 	<key>Snow</key>
 	<string>Neve</string>
+	<key>Solid window (no transparency)</key>
+	<string>Janela opaca (sem transparência)</string>
 	<key>Star counts of public repositories (no account needed).</key>
 	<string>Contagem de estrelas de repositórios públicos (sem precisar de conta).</string>
 	<key>Stopped after %@ s (time limit).</key>
@@ -1106,6 +1110,8 @@
 	<string>Desativar reaplicação automática</string>
 	<key>Turn the recipe off to see Hue's automatic separation for this app</key>
 	<string>Desative a receita para ver a separação automática do Hue neste app</string>
+	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
+	<string>Desativa o vidro translúcido nas janelas do Hue para facilitar a leitura. Seus ícones e widgets não mudam.</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>Digite uma cidade nos ajustes do widget.</string>
 	<key>Type or paste a token first</key>
