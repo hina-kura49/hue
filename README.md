@@ -14,6 +14,9 @@ put every icon back at any time.
 - **Nine styles:** Original, Tint, Mono, Duotone, Clear, Clear Dark, Tinted, Dark, Metal — with your own colors.
 - **Truly see-through:** Clear icons keep real transparency, so your wallpaper, Finder window or Dock shows through.
 - **Desktop widgets:** Clock, Calendar, Weather, System, Photo, GitHub stars, ccbar usage and your own JSON widgets, in glass that follows your theme.
+- **Desktop icons and launchers:** put apps, files and folders anywhere on your desktop as icons you can drag,
+  click to open and right-click; group apps into launchers; press **⌃⌥⌘Space** for a Home overlay of all of them.
+- **Desktop filter:** an optional layer that dims, tints, blurs or frosts your desktop picture so icons stand out.
 - **Your own images:** drop a PNG, JPEG, HEIC, SVG or ICNS on an app to use it as its icon or as the glyph of a glass style.
 - **Recipes:** tune how an app's glyph is cut out, save it as a tiny JSON recipe, and install community recipes for your apps in one click.
 - **Photo themes and mosaics:** turn a photo's palette into a theme for icons and widgets, or slice one photo across your Dock.
@@ -23,8 +26,11 @@ put every icon back at any time.
 - **Themes:** Mono, Pastel, Ghostty Dark, Clear, Clear Dark, Tinted, Dark, Metal. Pastel uses each app's own hue.
 - **Safe:** Hue only sets each app's Finder icon. It never changes the app's code or signature. **Restore all** undoes everything.
 - **Keeps up with updates:** optional menu bar helper re-applies your styles after an app update replaces it.
+- **No password for every change (optional):** install the small Hue helper once and apps owned by the system change
+  without the administrator prompt.
+- **Solid window:** turn off the see-through glass in Hue's own windows if you prefer plain, easy-to-read text.
 - **Search, filter, share:** find apps fast, hide the ones you can't change, export/import your setup as JSON.
-- Free and open source (MIT). macOS 14 or later, Apple silicon and Intel.
+- Free and open source (MIT). macOS 14 or later, Apple silicon and Intel. Signed with a Developer ID and notarized by Apple.
 - **Languages:** English, 日本語, 简体中文, 繁體中文, 한국어, Español, Français, Deutsch, Português (Brasil). Translations are first drafts — [help improve them](docs/TRANSLATIONS.md).
 
 Hue doesn't bundle, download or require any Apple tools. Screenshots use fictional sample icons and the author's own apps.
@@ -33,12 +39,8 @@ Hue doesn't bundle, download or require any Apple tools. Screenshots use fiction
 
 1. Download **Hue-1.1.0-macOS.zip** from [Releases](https://github.com/hina-kura49/hue/releases/latest) and unzip it.
 2. Move **Hue.app** to **Applications**.
-3. Hue is not notarized by Apple (it is a free hobby project without a paid developer account), so macOS
-   asks once before opening it:
-   - **Right-click Hue.app › Open**, then click **Open**.
-   - On macOS 15 and later, if there is no **Open** button: try to open Hue once, then go to
-     **System Settings › Privacy & Security**, scroll down and click **Open Anyway**.
-   - Or, in Terminal: `xattr -dr com.apple.quarantine /Applications/Hue.app`
+3. Double-click **Hue.app**. Hue is signed with a Developer ID and notarized by Apple, so it opens like any other
+   app.
 4. Follow the three steps at the top of the window: pick a theme, check the previews (click an app to fine-tune
    it), then press **Apply to N apps** at the bottom right (⌘↩). The bar at the bottom shows what changed with an
    **Undo** button, and **Restore all…** puts every original icon back at any time. A button that can't be used
@@ -192,6 +194,23 @@ own. Hue writes the layout, the last values it fetched (weather, GitHub…) and 
 reads that folder. Clock and CPU/memory are updated by the saver itself. **Uninstall** removes the saver and the
 folder.
 
+## Launchers and the Home overlay
+
+Open **Launcher** in the toolbar. **New Launcher** makes a set of apps: drop apps from Finder or the Dock, use
+**Add Apps…** or **Choose from Hue's App List…**, drag to reorder, and pick the grid (columns, rows, icon size,
+spacing, app names). **Add to Desktop** puts the launcher on your desktop, as **Icons only** (like neatly arranged
+desktop icons) or in a **Glass panel** like the other widgets. Click an icon to open the app. Launchers always take
+clicks, even when other widgets let clicks pass through; drag one to move it. **Place Apps Separately** turns a
+launcher into one desktop icon per app (see [Desktop widgets](#desktop-widgets) for single app, file and folder icons).
+
+**Home overlay.** Press **⌃⌥⌘Space** anywhere to see all your launchers over a blurred screen. Type to filter,
+Return opens the first match, Esc closes. Change or turn off the shortcut under **Launcher › Home overlay**. The
+shortcut works while Hue is running and needs no Accessibility permission.
+
+**Desktop filter.** Off by default. **Launcher › Desktop filter** adds a layer just above your desktop picture that
+dims, tints, blurs or frosts it (*Clear glass*), so icons stand out. It is only Hue's own window: your desktop
+picture and system settings are never changed, and the layer goes away when Hue quits.
+
 ## Permissions
 
 macOS protects apps in three different ways. Each app card shows which one applies.
@@ -215,6 +234,15 @@ or stores it. The tool can do exactly two things: install or remove the custom i
 `/Applications` or `~/Applications` (no symlinks, nothing on the system volume). All selected admin apps share one
 prompt. Some App Store apps may also need the App Management permission.
 
+**Change all apps without a password (optional).** Release builds include a small privileged helper. In
+**Hue › Settings… › Permissions**, click **Allow changing all apps…**. macOS asks for your administrator password
+once, or asks you to approve Hue in **System Settings › General › Login Items** (under *Allow in the Background*);
+**Open Login Items settings** takes you there, and the row shows *Waiting for approval* until you switch Hue on.
+After that, apps owned by the system change without a prompt, and auto re-apply updates them too. The helper runs
+as root, accepts requests only from this copy of Hue (checked by its code signature) and can do nothing but set or
+remove custom icons of apps in `/Applications` and `~/Applications`. **Uninstall the Hue helper** in the same place
+removes it and brings back the password prompt. Details: [docs/privileged-helper.md](docs/privileged-helper.md).
+
 **Auto re-apply.** Off by default. Turn it on in **Hue › Settings…**. Hue then installs a per-user login item
 (`~/Library/LaunchAgents/io.github.hina-kura49.hue.watcher.plist`) that starts `Hue --background`: a palette icon
 in the menu bar and a file system watcher on `/Applications` and `~/Applications`. When an update replaces an app
@@ -236,6 +264,9 @@ on auto re-apply.
 **I allowed Hue in App Management but it is still blocked.** Quit and reopen Hue. If you built Hue yourself,
 every rebuild has a new ad-hoc signature, so macOS treats it as a new app: toggle it off and on again.
 
+**Hue's window is hard to read on my wallpaper.** Turn on **Hue › Settings… › Appearance › Solid window (no
+transparency)**. It only changes Hue's own windows; your icons and widgets keep their glass.
+
 **Can I share my look?** **More › Export theme…** writes a small JSON file. **Import theme…** on another Mac
 previews it; apps are matched by bundle ID first, then by name.
 
@@ -255,12 +286,11 @@ previews it; apps are matched by bundle ID first, then by name.
   wallpaper tinting like the system's own Liquid Glass icons.
 - Glyph separation is automatic and can't be perfect. Icons with busy, photographic backgrounds are shown as a
   floating inset instead.
-- Changing apps owned by the system needs an administrator password each time (macOS remembers it for a few
-  minutes). Hue is not signed, so it can't install a permanent privileged helper (`SMAppService` daemons require a
-  signed app).
+- Without the optional helper, changing apps owned by the system needs an administrator password each time (macOS
+  remembers it for a few minutes). Builds you make yourself without a Developer ID can't use the helper.
 - macOS may show a “Background items added” notice when you turn on auto re-apply.
 - The Dock caches icons; sometimes only **Restart Dock** refreshes it.
-- Hue is not notarized, so the first launch needs the steps above.
+- Desktop icons, launchers, the Home overlay and the desktop filter only work while Hue is running.
 
 ## Build from source
 

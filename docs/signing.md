@@ -1,6 +1,6 @@
 # Signing and notarization
 
-Release builds are **ad-hoc signed** until the repository has signing secrets. Once they are set, the
+Release builds are **ad-hoc signed** unless the repository has signing secrets (the official releases have them). With them, the
 release workflow signs Hue.app with a Developer ID, notarizes it with Apple and staples the ticket, so
 users can open it without the right-click › Open step. Nothing changes for local builds.
 
