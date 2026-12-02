@@ -102,6 +102,8 @@
 	<string>Lançadores de apps na mesa e uma tela inicial por atalho</string>
 	<key>App names</key>
 	<string>Nomes dos apps</string>
+	<key>Appearance</key>
+	<string>Aparência</string>
 	<key>Application windows</key>
 	<string>Janelas do app</string>
 	<key>Applied</key>
@@ -890,6 +892,8 @@
 	<string>Pequeno</string>
 	<key>Snow</key>
 	<string>Neve</string>
+	<key>Solid window (no transparency)</key>
+	<string>Janela opaca (sem transparência)</string>
 	<key>Space</key>
 	<string>Espaço</string>
 	<key>Spacing</key>
@@ -968,6 +972,8 @@
 	<string>Ativar ou desativar todos os widgets da mesa</string>
 	<key>Turn off auto re-apply</key>
 	<string>Desativar reaplicação automática</string>
+	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
+	<string>Desativa o vidro translúcido nas janelas do Hue para facilitar a leitura. Seus ícones e widgets não mudam.</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>Digite uma cidade nos ajustes do widget.</string>
 	<key>Type a shortcut…</key>

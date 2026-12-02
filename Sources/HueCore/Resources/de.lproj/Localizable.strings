@@ -102,6 +102,8 @@
 	<string>App-Launcher auf dem Schreibtisch und eine Home-Ansicht per Kurzbefehl</string>
 	<key>App names</key>
 	<string>App-Namen</string>
+	<key>Appearance</key>
+	<string>Darstellung</string>
 	<key>Application windows</key>
 	<string>Programmfenster</string>
 	<key>Applied</key>
@@ -890,6 +892,8 @@
 	<string>Klein</string>
 	<key>Snow</key>
 	<string>Schnee</string>
+	<key>Solid window (no transparency)</key>
+	<string>Deckendes Fenster (keine Transparenz)</string>
 	<key>Space</key>
 	<string>Leerraum</string>
 	<key>Spacing</key>
@@ -968,6 +972,8 @@
 	<string>Alle Schreibtisch-Widgets ein- oder ausschalten</string>
 	<key>Turn off auto re-apply</key>
 	<string>Automatisch erneut anwenden ausschalten</string>
+	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
+	<string>Schaltet das durchscheinende Glas in Hues eigenen Fenstern aus, damit Text besser lesbar ist. Deine Symbole und Widgets bleiben unverändert.</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>Gib eine Stadt in den Widget-Einstellungen ein.</string>
 	<key>Type a shortcut…</key>

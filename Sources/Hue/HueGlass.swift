@@ -4,12 +4,20 @@ import HueCore
 import HueWidgets
 
 // Liquid Glass look for Hue's own window: a translucent window, frosted cards, glass pills and a soft tint from the
-// active theme. Everything falls back to solid system colors when Reduce Transparency is on.
+// active theme. Everything falls back to solid system colors when Reduce Transparency is on, or when the user
+// turns on Settings › Appearance › Solid window.
+
+enum HueAppearance {
+    /// UserDefaults key for Settings › Appearance › Solid window (no see-through window or cards).
+    static let solidWindowKey = "solidWindow"
+}
 
 /// The window background: behind-window blur plus a faint gradient in the active theme's accent colors.
 struct HueWindowBackground: View {
     let themeID: String
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
+    @AppStorage(HueAppearance.solidWindowKey) private var solidWindow = false
+    private var reduceTransparency: Bool { systemReduceTransparency || solidWindow }
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -47,7 +55,9 @@ struct BehindWindowBlur: NSViewRepresentable {
 struct GlassSurface: ViewModifier {
     var cornerRadius: CGFloat = 18
     var highlighted = false
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
+    @AppStorage(HueAppearance.solidWindowKey) private var solidWindow = false
+    private var reduceTransparency: Bool { systemReduceTransparency || solidWindow }
     @Environment(\.colorScheme) private var scheme
 
     func body(content: Content) -> some View {
@@ -130,7 +140,9 @@ private struct GlassPillBody: View {
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.hueInert) private var inert
     @Environment(\.hueAccent) private var accent
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.accessibilityReduceTransparency) private var systemReduceTransparency
+    @AppStorage(HueAppearance.solidWindowKey) private var solidWindow = false
+    private var reduceTransparency: Bool { systemReduceTransparency || solidWindow }
     @Environment(\.colorScheme) private var scheme
     @State private var hovering = false
 

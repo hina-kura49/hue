@@ -102,6 +102,8 @@
 	<string>桌面上的 App 啟動器，以及用快速鍵開啟的主畫面疊層</string>
 	<key>App names</key>
 	<string>App 名稱</string>
+	<key>Appearance</key>
+	<string>外觀</string>
 	<key>Application windows</key>
 	<string>應用程式視窗</string>
 	<key>Applied</key>
@@ -890,6 +892,8 @@
 	<string>小</string>
 	<key>Snow</key>
 	<string>雪</string>
+	<key>Solid window (no transparency)</key>
+	<string>不透明視窗（無透明效果）</string>
 	<key>Space</key>
 	<string>空位</string>
 	<key>Spacing</key>
@@ -968,6 +972,8 @@
 	<string>開啟或關閉所有桌面小工具</string>
 	<key>Turn off auto re-apply</key>
 	<string>關閉自動重新套用</string>
+	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
+	<string>關閉 Hue 視窗的半透明玻璃效果，讓文字更易讀。不影響你的圖示和小工具。</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>請在小工具的設定中輸入城市。</string>
 	<key>Type a shortcut…</key>

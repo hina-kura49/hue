@@ -102,6 +102,8 @@
 	<string>데스크탑의 앱 런처와 단축키로 여는 홈 오버레이</string>
 	<key>App names</key>
 	<string>앱 이름</string>
+	<key>Appearance</key>
+	<string>모양</string>
 	<key>Application windows</key>
 	<string>응용 프로그램 윈도우</string>
 	<key>Applied</key>
@@ -890,6 +892,8 @@
 	<string>작게</string>
 	<key>Snow</key>
 	<string>눈</string>
+	<key>Solid window (no transparency)</key>
+	<string>불투명한 창(투명 효과 없음)</string>
 	<key>Space</key>
 	<string>빈칸</string>
 	<key>Spacing</key>
@@ -968,6 +972,8 @@
 	<string>모든 데스크탑 위젯 켜기 또는 끄기</string>
 	<key>Turn off auto re-apply</key>
 	<string>자동 재적용 끄기</string>
+	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
+	<string>Hue 창의 투명한 유리 효과를 꺼서 글자를 읽기 쉽게 합니다. 아이콘과 위젯에는 영향이 없습니다.</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>위젯 설정에서 도시를 입력하십시오.</string>
 	<key>Type a shortcut…</key>

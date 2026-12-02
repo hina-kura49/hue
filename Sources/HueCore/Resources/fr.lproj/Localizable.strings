@@ -102,6 +102,8 @@
 	<string>Des lanceurs d’apps sur le bureau et un écran d’accueil par raccourci</string>
 	<key>App names</key>
 	<string>Noms des apps</string>
+	<key>Appearance</key>
+	<string>Apparence</string>
 	<key>Application windows</key>
 	<string>Fenêtres d’applications</string>
 	<key>Applied</key>
@@ -890,6 +892,8 @@
 	<string>Petit</string>
 	<key>Snow</key>
 	<string>Neige</string>
+	<key>Solid window (no transparency)</key>
+	<string>Fenêtre opaque (sans transparence)</string>
 	<key>Space</key>
 	<string>Espace</string>
 	<key>Spacing</key>
@@ -968,6 +972,8 @@
 	<string>Activer ou désactiver tous les widgets du bureau</string>
 	<key>Turn off auto re-apply</key>
 	<string>Désactiver la réapplication auto</string>
+	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
+	<string>Désactive le verre translucide des fenêtres de Hue pour un texte plus lisible. Vos icônes et widgets ne changent pas.</string>
 	<key>Type a city in the widget's settings.</key>
 	<string>Saisissez une ville dans les réglages du widget.</string>
 	<key>Type a shortcut…</key>
