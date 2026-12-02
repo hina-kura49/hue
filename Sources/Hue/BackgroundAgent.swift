@@ -5,7 +5,8 @@ import HueCore
 /// /Applications and ~/Applications that re-applies saved styles when an update replaces an app bundle.
 ///
 /// Apps that need an administrator password are never changed silently; they are listed in the menu and
-/// re-applied only when the user picks the menu item (which shows the system password dialog).
+/// re-applied only when the user picks the menu item (which shows the system password dialog). When the
+/// privileged helper is installed, no password is needed, so those apps are re-applied with the others.
 @MainActor
 final class BackgroundAgent: NSObject, NSApplicationDelegate, NSMenuDelegate {
     static func run() {
@@ -65,7 +66,9 @@ final class BackgroundAgent: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let store = IconStore()
         let lost = IconApplier.needsReapply(store: store)
         guard !lost.isEmpty else { adminPending = []; return }
-        let result = IconApplier.reapplyAll(store: store, admin: nil, onlyLost: true, includeAdmin: false)
+        let helper = PrivilegedHelper.state == .installed
+        let result = IconApplier.reapplyAll(store: store, admin: helper ? IconApplier.systemAdmin : nil,
+                                            onlyLost: true, includeAdmin: helper)
         adminPending = IconApplier.needsReapply(store: store).filter { AppScanner.access(for: URL(fileURLWithPath: $0)).needsAdmin }
         let names = result.rendered.keys.map { ($0 as NSString).lastPathComponent.replacingOccurrences(of: ".app", with: "") }.sorted()
         if !names.isEmpty {

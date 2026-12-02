@@ -764,6 +764,8 @@
 	<string>其他照片…</string>
 	<key>Output is larger than 256 KB.</key>
 	<string>輸出超過 256 KB。</string>
+	<key>Owned by the system. The Hue helper changes it without a password.</key>
+	<string>由系統擁有。Hue 輔助程式會在不需密碼的情況下更改它。</string>
 	<key>Owned by the system. macOS will ask for your Mac password when you apply (Hue never sees it).</key>
 	<string>由系統擁有。套用時 macOS 會要求輸入你的 Mac 密碼（Hue 不會看到）。</string>
 	<key>Owned by the system. macOS will ask for your password when you apply.</key>
@@ -1188,6 +1190,8 @@
 	<string>顯示你自己的指令或 URL 數字的小工具</string>
 	<key>Width</key>
 	<string>寬度</string>
+	<key>With the Hue helper on, apps owned by the system are re-applied too, without a password.</key>
+	<string>開啟 Hue 輔助程式後，由系統擁有的 App 也會重新套用，不需密碼。</string>
 	<key>Working… please wait a moment.</key>
 	<string>處理中…請稍候。</string>
 	<key>Write this icon now. You can restore the original any time.</key>

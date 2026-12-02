@@ -21375,6 +21375,58 @@
         }
       }
     },
+    "Owned by the system. The Hue helper changes it without a password." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gehört dem System. Der Hue-Helfer ändert es ohne Passwort."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pertenece al sistema. El asistente de Hue lo cambia sin contraseña."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Appartient au système. L’assistant Hue le modifie sans mot de passe."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システムが所有しています。Hue のヘルパーがパスワードなしで変更します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "시스템이 소유한 앱입니다. Hue 도우미가 암호 없이 변경합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Do sistema. O auxiliar do Hue altera sem senha."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "归系统所有。Hue 助手会在无需密码的情况下更改它。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "由系統擁有。Hue 輔助程式會在不需密碼的情況下更改它。"
+          }
+        }
+      }
+    },
     "Owned by the system. macOS will ask for your Mac password when you apply (Hue never sees it)." : {
       "localizations" : {
         "de" : {
@@ -33247,6 +33299,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "寬度"
+          }
+        }
+      }
+    },
+    "With the Hue helper on, apps owned by the system are re-applied too, without a password." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mit eingeschaltetem Hue-Helfer werden auch Apps des Systems ohne Passwort erneut angewendet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con el asistente de Hue activado, las apps del sistema también se vuelven a aplicar, sin contraseña."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avec l’assistant Hue activé, les apps appartenant au système sont aussi réappliquées, sans mot de passe."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hue のヘルパーがオンなら、システムが所有するアプリもパスワードなしで適用し直します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 도우미가 켜져 있으면 시스템이 소유한 앱도 암호 없이 다시 적용합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Com o auxiliar do Hue ativado, apps do sistema também são reaplicados, sem senha."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "开启 Hue 助手后，归系统所有的 App 也会重新应用，无需密码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "開啟 Hue 輔助程式後，由系統擁有的 App 也會重新套用，不需密碼。"
           }
         }
       }

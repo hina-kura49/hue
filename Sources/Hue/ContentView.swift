@@ -42,7 +42,9 @@ struct ContentView: View {
                     Toggle("Only apps Hue can change", isOn: $model.onlyChangeable)
                     Toggle("Show system apps", isOn: $model.showSystem)
                     Section("What the badges mean") {
-                        Text("Needs password: macOS asks for your Mac password when you apply")
+                        if !model.helperInstalled {
+                            Text("Needs password: macOS asks for your Mac password when you apply")
+                        }
                         Text("Needs permission: allow Hue in System Settings › App Management")
                         Text("System: macOS doesn't let any app change its icon")
                         Button("Open App Management settings…") { model.openAppManagementSettings() }
@@ -340,7 +342,10 @@ struct AppCard: View {
             case .writable: EmptyView()
             case .system: InfoBadge(text: L("System"), symbol: "gearshape", color: .gray, explanation: AccessBadgeText.system)
             case .locked:
-                InfoBadge(text: L("Needs password"), symbol: "lock.fill", color: .orange, explanation: AccessBadgeText.password)
+                // With the privileged helper on, system-owned apps change without a password: no badge.
+                if !model.helperInstalled {
+                    InfoBadge(text: L("Needs password"), symbol: "lock.fill", color: .orange, explanation: AccessBadgeText.password)
+                }
             case .protected:
                 if model.appManagement != .allowed {
                     Button { model.openAppManagementSettings() } label: {
@@ -429,8 +434,13 @@ struct InspectorView: View {
             Label("This is a macOS system app. macOS doesn't let any app change its icon.", systemImage: "gearshape")
                 .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         case .locked:
-            Label("Owned by the system. macOS will ask for your password when you apply.", systemImage: "lock.fill")
-                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            if model.helperInstalled {
+                Label("Owned by the system. The Hue helper changes it without a password.", systemImage: "checkmark.shield")
+                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            } else {
+                Label("Owned by the system. macOS will ask for your password when you apply.", systemImage: "lock.fill")
+                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
         case .protected:
             if blocked(app) {
                 Label("macOS blocks changes to this app until you turn Hue on in System Settings › Privacy & Security › App Management.",
@@ -483,9 +493,10 @@ struct InspectorView: View {
                     model.openAppManagementSettings()
                 }
             } else {
-                HueButton(app.access.needsAdmin ? L("Apply… (password)") : L("Apply to this app"), kind: .prominent,
-                          help: app.access.needsAdmin ? L("macOS asks for your administrator password. Hue never sees it.")
-                                                      : L("Write this icon now. You can restore the original any time.")) {
+                let askPassword = app.access.needsAdmin && !model.helperInstalled
+                HueButton(askPassword ? L("Apply… (password)") : L("Apply to this app"), kind: .prominent,
+                          help: askPassword ? L("macOS asks for your administrator password. Hue never sees it.")
+                                            : L("Write this icon now. You can restore the original any time.")) {
                     model.apply([app.path])
                 }
                 .disabled(model.busy)
@@ -684,6 +695,10 @@ struct SettingsView: View {
                                                                        set: { model.setAutoReapply($0) }))
                 Text("Updates usually replace an app and drop its custom icon. When this is on, a small Hue helper starts at login, sits in the menu bar, watches /Applications and ~/Applications, and re-applies your saved styles. Apps that need an administrator password are not changed silently; the menu bar shows them instead.")
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                if model.helperInstalled {
+                    Text("With the Hue helper on, apps owned by the system are re-applied too, without a password.")
+                        .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
             }
             Section("Liquid Glass rendering") {
                 Toggle("Use Apple's renderer when Xcode/Icon Composer is installed (optional)",

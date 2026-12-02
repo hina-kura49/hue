@@ -764,6 +764,8 @@
 	<string>ほかの写真…</string>
 	<key>Output is larger than 256 KB.</key>
 	<string>出力が 256 KB を超えています。</string>
+	<key>Owned by the system. The Hue helper changes it without a password.</key>
+	<string>システムが所有しています。Hue のヘルパーがパスワードなしで変更します。</string>
 	<key>Owned by the system. macOS will ask for your Mac password when you apply (Hue never sees it).</key>
 	<string>システムが所有しています。適用するときに macOS が Mac のパスワードを求めます（Hue がそれを見ることはありません）。</string>
 	<key>Owned by the system. macOS will ask for your password when you apply.</key>
@@ -1188,6 +1190,8 @@
 	<string>自分のコマンドや URL の数値を表示するウィジェット</string>
 	<key>Width</key>
 	<string>幅</string>
+	<key>With the Hue helper on, apps owned by the system are re-applied too, without a password.</key>
+	<string>Hue のヘルパーがオンなら、システムが所有するアプリもパスワードなしで適用し直します。</string>
 	<key>Working… please wait a moment.</key>
 	<string>処理中… しばらくお待ちください。</string>
 	<key>Write this icon now. You can restore the original any time.</key>

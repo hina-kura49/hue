@@ -764,6 +764,8 @@
 	<string>다른 사진…</string>
 	<key>Output is larger than 256 KB.</key>
 	<string>출력이 256KB보다 큽니다.</string>
+	<key>Owned by the system. The Hue helper changes it without a password.</key>
+	<string>시스템이 소유한 앱입니다. Hue 도우미가 암호 없이 변경합니다.</string>
 	<key>Owned by the system. macOS will ask for your Mac password when you apply (Hue never sees it).</key>
 	<string>시스템이 소유한 앱입니다. 적용할 때 macOS가 Mac 암호를 요청합니다(Hue는 암호를 볼 수 없음).</string>
 	<key>Owned by the system. macOS will ask for your password when you apply.</key>
@@ -1188,6 +1190,8 @@
 	<string>나만의 명령이나 URL에서 가져온 숫자를 보여주는 위젯</string>
 	<key>Width</key>
 	<string>너비</string>
+	<key>With the Hue helper on, apps owned by the system are re-applied too, without a password.</key>
+	<string>Hue 도우미가 켜져 있으면 시스템이 소유한 앱도 암호 없이 다시 적용합니다.</string>
 	<key>Working… please wait a moment.</key>
 	<string>작업 중… 잠시 기다려 주십시오.</string>
 	<key>Write this icon now. You can restore the original any time.</key>

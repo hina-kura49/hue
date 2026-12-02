@@ -47,6 +47,14 @@ final class ControlStateTests: XCTestCase {
                        .ready(count: 2, needsPassword: 1))
     }
 
+    func testPrivilegedHelperRemovesThePasswordPrompt() {
+        let a = app("A", .writable), l = app("L", .locked(owner: "root"))
+        let ready = ApplyAvailability.evaluate(apps: [a, l], checked: [a.path, l.path], appManagementAllowed: true,
+                                               helperInstalled: true)
+        XCTAssertEqual(ready, .ready(count: 2, needsPassword: 0))
+        XCTAssertFalse(ready.hint.contains("password"))
+    }
+
     func testApplyTitlesAndHintsExplainTheState() {
         XCTAssertEqual(ApplyAvailability.ready(count: 1, needsPassword: 0).title, "Apply to 1 app")
         XCTAssertEqual(ApplyAvailability.ready(count: 12, needsPassword: 0).title, "Apply to 12 apps")
