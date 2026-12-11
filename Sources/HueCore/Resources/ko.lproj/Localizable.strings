@@ -58,6 +58,8 @@
 	<string>내 사진을 반투명 유리 뒤에 둡니다.</string>
 	<key>A picture of yours in a glass frame.</key>
 	<string>유리 액자에 담긴 나만의 사진.</string>
+	<key>A privileged helper (a launch daemon registered with SMAppService). It accepts requests only from this signed copy of Hue and can only set or remove custom icons of apps in /Applications and ~/Applications. Remove it in Hue › Settings › Permissions.</key>
+	<string>권한 있는 도우미(SMAppService로 등록한 launch daemon)입니다. 서명된 이 Hue의 요청만 받으며 /Applications와 ~/Applications 앱의 사용자 아이콘을 설정하거나 제거하는 일만 합니다. Hue › 설정 › 권한에서 제거합니다.</string>
 	<key>A recipe holds only numbers, colors and text — no icons or images. Share it in the Hue recipes catalog.</key>
 	<string>레시피에는 숫자, 색상, 텍스트만 들어 있고 아이콘이나 이미지는 없습니다. Hue 레시피 카탈로그에서 공유하세요.</string>
 	<key>A recipe tunes this app's glass glyph</key>
@@ -110,6 +112,8 @@
 	<string>모두 정상</string>
 	<key>Allow Calendar access for Hue in System Settings › Privacy &amp; Security › Calendars.</key>
 	<string>시스템 설정 › 개인정보 보호 및 보안 › 캘린더에서 Hue의 캘린더 접근을 허용하십시오.</string>
+	<key>Allow Hue to change app icons</key>
+	<string>Hue가 앱 아이콘을 바꾸도록 허용</string>
 	<key>Allow Hue to change apps…</key>
 	<string>Hue가 앱을 변경하도록 허용…</string>
 	<key>Allow Hue to change your apps</key>
@@ -150,6 +154,8 @@
 	<string>모양</string>
 	<key>Application windows</key>
 	<string>응용 프로그램 윈도우</string>
+	<key>Applications</key>
+	<string>응용 프로그램</string>
 	<key>Applied</key>
 	<string>적용됨</string>
 	<key>Apply</key>
@@ -182,6 +188,8 @@
 	<string>자동</string>
 	<key>A–Z</key>
 	<string>A–Z</string>
+	<key>Back</key>
+	<string>뒤로</string>
 	<key>Back to the plain style</key>
 	<string>기본 스타일로 되돌리기</string>
 	<key>Back to the recipe, or to automatic separation</key>
@@ -254,6 +262,8 @@
 	<string>Hue › 설정 › 레시피에서 변경</string>
 	<key>Change photo…</key>
 	<string>사진 변경…</string>
+	<key>Changed your mind? Undo, or Restore all, puts the original icons back.</key>
+	<string>마음이 바뀌었나요? ‘실행 취소’나 ‘모두 복원’으로 원래 아이콘이 돌아옵니다.</string>
 	<key>Charging</key>
 	<string>충전 중</string>
 	<key>Check again</key>
@@ -262,6 +272,8 @@
 	<string>앱을 체크하면 해당 앱에서만 테마를 미리 볼 수 있습니다</string>
 	<key>Check the previews</key>
 	<string>미리보기 확인</string>
+	<key>Check the previews. Click an app to fine-tune it.</key>
+	<string>미리보기를 확인합니다. 앱을 누르면 세부 조정할 수 있습니다.</string>
 	<key>Checked apps (or the first 10 apps Hue can change), A–Z.</key>
 	<string>선택한 앱(없으면 Hue가 바꿀 수 있는 처음 10개 앱)을 A–Z 순으로.</string>
 	<key>Chess club</key>
@@ -338,6 +350,8 @@
 	<string>열</string>
 	<key>Come back to Hue. It checks again automatically.</key>
 	<string>Hue로 돌아오십시오. 자동으로 다시 확인합니다.</string>
+	<key>Come back to Hue. It checks by itself and shows a check mark.</key>
+	<string>Hue로 돌아옵니다. Hue가 스스로 확인하고 체크 표시를 보여 줍니다.</string>
 	<key>Community tuning for apps whose glass glyph needs help. Recipes are data only — no images, no code.</key>
 	<string>유리 글리프가 잘 나오지 않는 앱을 위한 커뮤니티 조정입니다. 레시피는 데이터일 뿐이며 이미지나 코드는 없습니다.</string>
 	<key>Copy the newest version and your current widgets</key>
@@ -588,6 +602,10 @@
 	<string>글리프 색상과 얼마나 달라도 포함할지.</string>
 	<key>Hue</key>
 	<string>Hue</string>
+	<key>Hue Guide</key>
+	<string>Hue 안내</string>
+	<key>Hue Guide…</key>
+	<string>Hue 안내…</string>
 	<key>Hue adds a screen saver with your widgets in Liquid Glass. Set up copies it to your Mac and opens Screen Saver settings, where you choose “Hue” yourself. Hue never changes your screen saver or lock settings.</key>
 	<string>Hue는 위젯을 Liquid Glass로 보여주는 화면 보호기를 추가합니다. 설정을 누르면 Mac에 복사한 뒤 화면 보호기 설정을 열며, 그곳에서 직접 ‘Hue’를 선택합니다. Hue는 화면 보호기나 잠금 설정을 절대 변경하지 않습니다.</string>
 	<key>Hue also checks by itself when you come back</key>
@@ -596,10 +614,20 @@
 	<string>Hue가 이 아이콘을 변경할 수 있습니다.</string>
 	<key>Hue can't read “%@” as an image. Use PNG, JPEG, HEIC, SVG or ICNS.</key>
 	<string>Hue가 ‘%@’을(를) 이미지로 읽을 수 없습니다. PNG, JPEG, HEIC, SVG 또는 ICNS를 사용하십시오.</string>
+	<key>Hue changes the colors of your apps' icons. The apps themselves stay as they are, and you can put every icon back at any time.</key>
+	<string>Hue는 앱 아이콘의 색을 바꿉니다. 앱 자체는 그대로이며, 언제든지 모든 아이콘을 되돌릴 수 있습니다.</string>
+	<key>Hue copies itself to /Applications (or ~/Applications when /Applications isn't writable), never replaces an existing Hue.app, and leaves the copy you opened in place.</key>
+	<string>Hue는 자신을 /Applications(쓸 수 없으면 ~/Applications)에 복사하며, 기존 Hue.app은 바꾸지 않고 연 사본도 그대로 둡니다.</string>
+	<key>Hue couldn't copy itself: %@</key>
+	<string>Hue를 복사하지 못했습니다: %@</string>
 	<key>Hue couldn't read your Dock's apps; using A–Z instead.</key>
 	<string>Hue가 Dock의 앱을 읽지 못해 A–Z 순으로 대신합니다.</string>
 	<key>Hue has no record of changing %@.</key>
 	<string>Hue가 %@을(를) 변경한 기록이 없습니다.</string>
+	<key>Hue is in your Applications folder.</key>
+	<string>Hue가 응용 프로그램 폴더에 있습니다.</string>
+	<key>Hue isn't in the Applications folder yet.</key>
+	<string>Hue가 아직 응용 프로그램 폴더에 없습니다.</string>
 	<key>Hue looks the city up with Open-Meteo. It never uses your Mac's location.</key>
 	<string>Hue는 Open-Meteo로 도시를 찾습니다. Mac의 위치는 절대 사용하지 않습니다.</string>
 	<key>Hue only writes each app's Finder icon. It never changes the app's code, and **Restore all** puts every icon back.</key>
@@ -660,6 +688,8 @@
 	<string>가져오기…</string>
 	<key>In **Privacy &amp; Security › App Management**, turn on **Hue**. (Use **+** to add it if it is not listed.)</key>
 	<string>**개인정보 보호 및 보안 › 앱 관리**에서 **Hue**를 켜십시오. (목록에 없으면 **+**를 사용하여 추가하십시오.)</string>
+	<key>In Login Items, turn on Hue under “Allow in the Background”.</key>
+	<string>로그인 항목에서 ‘백그라운드에서 허용’ 아래의 Hue를 켭니다.</string>
 	<key>Include %lld anyway</key>
 	<string>%lld개 그래도 포함</string>
 	<key>Include the photo in exported files</key>
@@ -690,6 +720,8 @@
 	<string>레이블</string>
 	<key>Large</key>
 	<string>크게</string>
+	<key>Later</key>
+	<string>나중에</string>
 	<key>Launcher</key>
 	<string>런처</string>
 	<key>Launcher %lld</key>
@@ -722,6 +754,8 @@
 	<string>잠금 화면</string>
 	<key>Lock screen</key>
 	<string>잠금 화면</string>
+	<key>Login Items</key>
+	<string>로그인 항목</string>
 	<key>Look</key>
 	<string>모양</string>
 	<key>Look ahead (days)</key>
@@ -766,6 +800,8 @@
 	<string>왼쪽 공간으로 이동</string>
 	<key>Move one space right</key>
 	<string>오른쪽 공간으로 이동</string>
+	<key>Move to Applications</key>
+	<string>응용 프로그램으로 옮기기</string>
 	<key>Move widgets</key>
 	<string>위젯 이동</string>
 	<key>Move widgets in Hue › Widgets with “Move widgets”. Launchers always take clicks, even when other widgets let clicks pass through.</key>
@@ -790,6 +826,8 @@
 	<string>재적용 필요</string>
 	<key>New Launcher</key>
 	<string>새 런처</string>
+	<key>Next</key>
+	<string>다음</string>
 	<key>No app</key>
 	<string>앱 없음</string>
 	<key>No app selected</key>
@@ -822,6 +860,10 @@
 	<string>아직 없음</string>
 	<key>Not a valid widget description: %@</key>
 	<string>유효한 위젯 설명이 아님: %@</string>
+	<key>Not allowed yet.</key>
+	<string>아직 허용되지 않았습니다.</string>
+	<key>Not available in this copy of Hue.</key>
+	<string>이 Hue에서는 사용할 수 없습니다.</string>
 	<key>Not checked yet.</key>
 	<string>아직 확인하지 않았습니다.</string>
 	<key>Not found</key>
@@ -838,6 +880,10 @@
 	<string>설정 안 됨</string>
 	<key>Nothing scheduled</key>
 	<string>일정 없음</string>
+	<key>Nothing to allow right now.</key>
+	<string>지금은 허용할 것이 없습니다.</string>
+	<key>Nothing to do here. Press Next.</key>
+	<string>여기서는 할 일이 없습니다. 다음을 누르세요.</string>
 	<key>Nothing to restore: Hue hasn't changed any icons yet.</key>
 	<string>복원할 항목 없음: Hue가 아직 아이콘을 변경하지 않았습니다.</string>
 	<key>Nothing tuned yet.</key>
@@ -898,6 +944,8 @@
 	<string>시스템 설정 열기</string>
 	<key>Open the Home overlay now</key>
 	<string>지금 홈 오버레이 열기</string>
+	<key>Open the one in Applications</key>
+	<string>응용 프로그램의 Hue 열기</string>
 	<key>Open the widget gallery</key>
 	<string>위젯 갤러리 열기</string>
 	<key>Open with a keyboard shortcut</key>
@@ -952,6 +1000,10 @@
 	<string>본인 소유이거나 사용해도 되는 사진 선택</string>
 	<key>Pick a theme</key>
 	<string>테마 선택</string>
+	<key>Pick a theme and apply</key>
+	<string>테마를 고르고 적용하기</string>
+	<key>Pick a theme at the top of the window.</key>
+	<string>창 위쪽에서 테마를 고릅니다.</string>
 	<key>Pick a theme or check some apps first.</key>
 	<string>먼저 테마를 선택하거나 앱을 체크하십시오.</string>
 	<key>Pick a theme to preview it on your apps.</key>
@@ -980,10 +1032,16 @@
 	<string>프리셋: 시계, 날씨, 시스템</string>
 	<key>Presets are always centered. Choose “My desktop widgets” to change this.</key>
 	<string>프리셋은 항상 가운데에 배치됩니다. 변경하려면 ‘나의 데스크탑 위젯’을 선택하십시오.</string>
+	<key>Press Apply at the bottom right.</key>
+	<string>오른쪽 아래의 ‘적용’을 누릅니다.</string>
 	<key>Press Apply to write the icons.</key>
 	<string>적용을 눌러 아이콘을 기록하십시오.</string>
+	<key>Press the button. Hue copies itself into Applications and opens again from there.</key>
+	<string>버튼을 누르세요. Hue가 자신을 응용 프로그램에 복사하고 그곳에서 다시 엽니다.</string>
 	<key>Press the shortcut anywhere to see all your launchers over a blurred screen. Type to filter, Return opens the first match, Esc closes.</key>
 	<string>어디서든 단축키를 누르면 흐려진 화면 위에 모든 런처가 나타납니다. 입력하면 걸러지고, Return은 첫 번째 결과를 열고, Esc는 닫습니다.</string>
+	<key>Press “Open System Settings” below.</key>
+	<string>아래의 ‘시스템 설정 열기’를 누릅니다.</string>
 	<key>Preview</key>
 	<string>미리보기</string>
 	<key>Preview %@ for this app</key>
@@ -1008,6 +1066,8 @@
 	<string>공개 저장소. Hue는 GitHub에 최대 30분마다 한 번 요청하고 개수를 캐시합니다.</string>
 	<key>Put %@ on your desktop</key>
 	<string>데스크탑에 %@ 배치</string>
+	<key>Put Hue in Applications</key>
+	<string>Hue를 응용 프로그램에 넣기</string>
 	<key>Put back the original icon of every app Hue changed (%lld)</key>
 	<string>Hue가 변경한 모든 앱의 원본 아이콘 되돌리기(%lld개)</string>
 	<key>Put back the original icons of the apps you just changed</key>
@@ -1100,6 +1160,8 @@
 	<string>Dock 재시작</string>
 	<key>Restore</key>
 	<string>복원</string>
+	<key>Restore all</key>
+	<string>모두 복원</string>
 	<key>Restore all…</key>
 	<string>모두 복원…</string>
 	<key>Restore original</key>
@@ -1170,6 +1232,8 @@
 	<string>홈 오버레이 보기</string>
 	<key>Show all-day events</key>
 	<string>하루 종일 이벤트 보기</string>
+	<key>Show details (for developers)</key>
+	<string>자세히 보기(개발자용)</string>
 	<key>Show in Finder</key>
 	<string>Finder에서 보기</string>
 	<key>Show on desktop</key>
@@ -1190,6 +1254,8 @@
 	<string>추가한 명령이나 URL에서 가져온 숫자, 게이지, 레이블 또는 막대 차트를 표시합니다.</string>
 	<key>Size</key>
 	<string>크기</string>
+	<key>Skip the password (optional)</key>
+	<string>암호 생략하기(선택)</string>
 	<key>Small</key>
 	<string>작게</string>
 	<key>Smooth frosted glass (the classic Clear look).</key>
@@ -1198,6 +1264,8 @@
 	<string>눈</string>
 	<key>Solid window (no transparency)</key>
 	<string>불투명한 창(투명 효과 없음)</string>
+	<key>Some apps belong to the system, so your Mac asks for your password each time Hue changes them. Install Hue's small helper once and it won't ask again.</key>
+	<string>일부 앱은 시스템 소유라서 Hue가 바꿀 때마다 Mac이 암호를 묻습니다. Hue의 작은 도우미를 한 번 설치하면 더 이상 묻지 않습니다.</string>
 	<key>Space</key>
 	<string>빈칸</string>
 	<key>Spacing</key>
@@ -1206,6 +1274,8 @@
 	<string>Spotlight</string>
 	<key>Star counts of public repositories (no account needed).</key>
 	<string>공개 저장소의 별 개수(계정 불필요).</string>
+	<key>Start</key>
+	<string>시작</string>
 	<key>Stopped after %@ s (time limit).</key>
 	<string>%@초 후 중지됨(시간 제한).</string>
 	<key>Strength</key>
@@ -1224,6 +1294,8 @@
 	<string>윈도우 전환</string>
 	<key>System</key>
 	<string>시스템</string>
+	<key>System Settings › Privacy &amp; Security › App Management. Hue checks it with a harmless test: it sets and immediately removes a private extended attribute on one of your apps.</key>
+	<string>시스템 설정 › 개인정보 보호 및 보안 › 앱 관리. Hue는 무해한 테스트로 확인합니다. 앱 하나에 비공개 확장 속성을 설정했다가 바로 제거합니다.</string>
 	<key>System Settings › Screen Saver</key>
 	<string>시스템 설정 › 화면 보호기</string>
 	<key>System: macOS doesn't let any app change its icon</key>
@@ -1238,6 +1310,8 @@
 	<string>이 빌드에서는 Hue 도우미를 사용할 수 없습니다.</string>
 	<key>The administrator prompt failed.</key>
 	<string>관리자 확인 창이 실패했습니다.</string>
+	<key>The copy you opened now is left where it is. You can delete it afterwards.</key>
+	<string>지금 연 사본은 그대로 남겨 둡니다. 나중에 지워도 됩니다.</string>
 	<key>The download is larger than Hue allows for recipes.</key>
 	<string>내려받은 파일이 Hue가 레시피에 허용하는 크기보다 큽니다.</string>
 	<key>The file includes only the colors, not the photo.</key>
@@ -1272,6 +1346,8 @@
 	<string>테마 이름</string>
 	<key>Themes made from your photos</key>
 	<string>내 사진으로 만든 테마</string>
+	<key>There is already a Hue in Applications. Hue won't replace it. Open that one, or move the old one to the Trash and press the button again.</key>
+	<string>응용 프로그램에 이미 Hue가 있습니다. 덮어쓰지 않습니다. 그 Hue를 열거나, 오래된 것을 휴지통으로 옮긴 뒤 다시 누르세요.</string>
 	<key>These apps' shapes can't be cut out cleanly, so Clear styles may look noisy or faint.</key>
 	<string>이 앱들은 모양을 깔끔하게 오려낼 수 없어서 투명 스타일이 지저분하거나 흐릿하게 보일 수 있습니다.</string>
 	<key>This app has no bundle ID, so it can't have a recipe.</key>
@@ -1284,6 +1360,8 @@
 	<string>이 파일은 Hue 사진 테마가 아닙니다.</string>
 	<key>This file is not a Hue theme.</key>
 	<string>이 파일은 Hue 테마가 아닙니다.</string>
+	<key>This guide takes about a minute.</key>
+	<string>이 안내는 1분 정도 걸립니다.</string>
 	<key>This is a macOS system app. macOS doesn't let any app change its icon.</key>
 	<string>macOS 시스템 앱입니다. macOS는 어떤 앱도 이 앱의 아이콘을 변경할 수 없게 합니다.</string>
 	<key>This recipe isn't valid: </key>
@@ -1318,6 +1396,8 @@
 	<string>위</string>
 	<key>Try It</key>
 	<string>사용해 보기</string>
+	<key>Try again</key>
+	<string>다시 시도</string>
 	<key>Tune an app in the inspector and use Export recipe… to contribute one.</key>
 	<string>인스펙터에서 앱을 조정한 뒤 레시피 내보내기…로 기여하세요.</string>
 	<key>Tune glyph</key>
@@ -1328,6 +1408,8 @@
 	<string>모든 데스크탑 위젯 켜기 또는 끄기</string>
 	<key>Turn off auto re-apply</key>
 	<string>자동 재적용 끄기</string>
+	<key>Turn on the switch next to Hue. If Hue isn't in the list, press + and choose Hue.</key>
+	<string>Hue 옆의 스위치를 켭니다. 목록에 Hue가 없으면 +를 눌러 Hue를 고릅니다.</string>
 	<key>Turn the recipe off to see Hue's automatic separation for this app</key>
 	<string>레시피를 끄고 이 앱에 대한 Hue의 자동 분리 보기</string>
 	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
@@ -1404,6 +1486,8 @@
 	<string>날씨</string>
 	<key>Weather service returned no data.</key>
 	<string>날씨 서비스에서 데이터를 반환하지 않았습니다.</string>
+	<key>Welcome to Hue</key>
+	<string>Hue에 오신 것을 환영합니다</string>
 	<key>What the badges mean</key>
 	<string>배지의 의미</string>
 	<key>Where the glass glyph comes from. Automatic works for most icons; pick a color or the brightest parts when it doesn't.</key>
@@ -1430,6 +1514,10 @@
 	<string>아이콘을 기록합니다. 실행 취소할 수 있습니다</string>
 	<key>Writes the new icons. You can undo it.</key>
 	<string>새 아이콘을 기록합니다. 실행 취소할 수 있습니다.</string>
+	<key>You can open this guide again from Help › Hue Guide.</key>
+	<string>이 안내는 도움말 › Hue 안내에서 언제든 다시 열 수 있습니다.</string>
+	<key>You can skip this. Hue then asks for your password when it needs it.</key>
+	<string>건너뛰어도 됩니다. 그러면 필요할 때 암호를 묻습니다.</string>
 	<key>You can still change apps that aren't protected</key>
 	<string>보호되지 않은 앱은 계속 변경할 수 있습니다</string>
 	<key>You have no desktop widgets yet. Add some with “Add Widget”, or pick a preset under Layout › Widgets.</key>
@@ -1484,6 +1572,8 @@
 	<string>macOS가 이 단축키를 '%@'에 사용합니다.</string>
 	<key>macOS protects %lld of your apps from being modified by other apps. To recolor their icons, turn Hue on under **App Management**.</key>
 	<string>macOS는 다른 앱이 사용자의 앱 %lld개를 수정하지 못하도록 보호합니다. 아이콘 색상을 바꾸려면 **앱 관리**에서 Hue를 켜십시오.</string>
+	<key>macOS protects some apps. Turn Hue on once in System Settings, and Hue can change those icons too.</key>
+	<string>macOS는 일부 앱을 보호합니다. 시스템 설정에서 Hue를 한 번 켜면 그 아이콘도 바꿀 수 있습니다.</string>
 	<key>macOS protects this app. Allow Hue once in System Settings › Privacy &amp; Security › App Management.</key>
 	<string>macOS가 이 앱을 보호합니다. 시스템 설정 › 개인정보 보호 및 보안 › 앱 관리에서 Hue를 한 번 허용하십시오.</string>
 	<key>macOS refused to change the icon of %@. Allow Hue in System Settings › Privacy &amp; Security › App Management.</key>

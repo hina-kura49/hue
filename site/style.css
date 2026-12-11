@@ -131,3 +131,11 @@ details p { margin-top: 10px; font-size: 15px; }
 .site-footer { padding: 28px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 .site-footer .wrap { display: flex; justify-content: space-between; }
 .shot.tall { max-width: 720px; margin: 0 auto; }
+
+/* Getting started pages (start.html, start.ja.html) */
+.start-steps { margin: 28px 0; }
+.start-h2 { margin: 36px 0 12px; font-size: 22px; }
+.start-details { margin-top: 24px; }
+.start-details summary { cursor: pointer; color: var(--muted); }
+.start-details p { margin-top: 8px; }
+.section-head h1 { font-size: clamp(30px, 4vw, 42px); margin-bottom: 10px; }

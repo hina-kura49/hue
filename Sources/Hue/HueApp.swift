@@ -50,6 +50,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 await LiveWidgetDemo.run(to: out); NSApp.terminate(nil)
             }
         }
+        if let out = env["HUE_GUIDE_SHOT"] {
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 4_000_000_000)
+                await GuideShots.run(to: out); NSApp.terminate(nil)
+            }
+        }
         if let out = env["HUE_SAVER_SAMPLE"] {
             Task { @MainActor in await SaverDemo.export(to: out); NSApp.terminate(nil) }
         }
@@ -78,6 +84,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.activate(ignoringOtherApps: true)
         NotificationCenter.default.post(name: .hueShowLauncherSet, object: nil)
         openWindowByID?("launcher")
+    }
+}
+
+/// Help › Hue Guide… opens the first-run guide again, from the start.
+struct GuideMenuButton: View {
+    @Environment(\.openWindow) private var openWindow
+    var body: some View {
+        Button(L("Hue Guide…")) {
+            if !GuideState.shared.isOpen { GuideState.shared.page = .welcome }
+            openWindow(id: "guide")
+        }
     }
 }
 
@@ -130,7 +147,15 @@ struct HueApp: App {
                 Button("Import Theme…") { model.importTheme() }.keyboardShortcut("o")
                 Button("Export Theme…") { model.exportTheme() }.keyboardShortcut("e", modifiers: [.command, .shift])
             }
+            CommandGroup(replacing: .help) { GuideMenuButton() }
         }
+
+        Window(L("Hue Guide"), id: "guide") {
+            GuideView().environmentObject(model)
+        }
+        .windowStyle(.hiddenTitleBar)
+        .windowResizability(.contentSize)
+        .defaultPosition(.center)
 
         Window("Desktop Widgets", id: "widgets") {
             WidgetsView().environmentObject(AppDelegate.widgets)

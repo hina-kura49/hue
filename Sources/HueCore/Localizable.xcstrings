@@ -1883,6 +1883,58 @@
         }
       }
     },
+    "A privileged helper (a launch daemon registered with SMAppService). It accepts requests only from this signed copy of Hue and can only set or remove custom icons of apps in /Applications and ~/Applications. Remove it in Hue › Settings › Permissions." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "特権の helper（SMAppService で登録する launch daemon）です。署名されたこの Hue からの依頼だけを受け、/Applications と ~/Applications のアプリのカスタムアイコンを付ける・外すことしかできません。Hue › 設定 › 権限 で外せます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "一个特权助手（通过 SMAppService 注册的 launch daemon）。它只接受这份已签名 Hue 的请求，只能设置或移除 /Applications 和 ~/Applications 中 App 的自定义图标。可在 Hue › 设置 › 权限 中移除。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "一個特權助手（透過 SMAppService 註冊的 launch daemon）。它只接受這份已簽名 Hue 的請求，只能設定或移除 /Applications 和 ~/Applications 中 App 的自訂圖示。可在 Hue › 設定 › 權限 中移除。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "권한 있는 도우미(SMAppService로 등록한 launch daemon)입니다. 서명된 이 Hue의 요청만 받으며 /Applications와 ~/Applications 앱의 사용자 아이콘을 설정하거나 제거하는 일만 합니다. Hue › 설정 › 권한에서 제거합니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un asistente con privilegios (un launch daemon registrado con SMAppService). Solo acepta peticiones de esta copia firmada de Hue y solo puede poner o quitar iconos personalizados de apps en /Applications y ~/Applications. Quítalo en Hue › Ajustes › Permisos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un assistant privilégié (un launch daemon enregistré avec SMAppService). Il n'accepte que les demandes de cette copie signée de Hue et ne peut que poser ou retirer les icônes personnalisées des apps dans /Applications et ~/Applications. Retirez-le dans Hue › Réglages › Autorisations."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ein privilegierter Helfer (ein mit SMAppService registrierter Launch-Daemon). Er nimmt nur Anfragen dieser signierten Hue-Kopie an und kann nur eigene Symbole von Apps in /Applications und ~/Applications setzen oder entfernen. Entferne ihn unter Hue › Einstellungen › Berechtigungen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Um ajudante privilegiado (um launch daemon registrado com SMAppService). Ele só aceita pedidos desta cópia assinada do Hue e só pode definir ou remover ícones personalizados de apps em /Applications e ~/Applications. Remova-o em Hue › Ajustes › Permissões."
+          }
+        }
+      }
+    },
     "A recipe holds only numbers, colors and text — no icons or images. Share it in the Hue recipes catalog." : {
       "localizations" : {
         "de" : {
@@ -3661,6 +3713,58 @@
         }
       }
     },
+    "Allow Hue to change app icons" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アイコンを変える許可を出す"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "允许 Hue 更改 App 图标"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "允許 Hue 更改 App 圖示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue가 앱 아이콘을 바꾸도록 허용"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permite que Hue cambie los iconos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Autorisez Hue à changer les icônes"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue erlauben, App-Symbole zu ändern"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permita que o Hue mude os ícones"
+          }
+        }
+      }
+    },
     "Allow Hue to change apps…" : {
       "localizations" : {
         "de" : {
@@ -4697,6 +4801,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "應用程式視窗"
+          }
+        }
+      }
+    },
+    "Applications" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アプリケーション"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "应用程序"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "應用程式"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "응용 프로그램"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplicaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Applications"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Programme"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplicativos"
           }
         }
       }
@@ -5813,6 +5969,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "A–Z"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "戻る"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "返回"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "返回"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "뒤로"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atrás"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Retour"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zurück"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voltar"
           }
         }
       }
@@ -7689,6 +7897,58 @@
         }
       }
     },
+    "Changed your mind? Undo, or Restore all, puts the original icons back." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "やめたいときは「取り消す」か「すべて元に戻す」で、元のアイコンに戻ります。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "改变主意了？“撤销”或“全部恢复”会放回原来的图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "改變主意了？「還原」或「全部復原」會放回原來的圖示。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "마음이 바뀌었나요? ‘실행 취소’나 ‘모두 복원’으로 원래 아이콘이 돌아옵니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Has cambiado de idea? Deshacer o Restaurar todo devuelve los iconos originales."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous avez changé d'avis ? Annuler ou Tout restaurer remet les icônes d'origine."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Doch nicht? „Widerrufen“ oder „Alle wiederherstellen“ holt die Originalsymbole zurück."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mudou de ideia? Desfazer ou Restaurar tudo devolve os ícones originais."
+          }
+        }
+      }
+    },
     "Changing %lld icons…" : {
       "localizations" : {
         "de" : {
@@ -8035,6 +8295,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "檢查預覽"
+          }
+        }
+      }
+    },
+    "Check the previews. Click an app to fine-tune it." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "見本を確かめます。アプリを押すと細かく調整できます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "查看预览。点按某个 App 可微调。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "查看預覽。按一下某個 App 可微調。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "미리보기를 확인합니다. 앱을 누르면 세부 조정할 수 있습니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Revisa las vistas previas. Haz clic en una app para ajustarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vérifiez les aperçus. Cliquez sur une app pour l'ajuster."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prüfe die Vorschau. Klicke auf eine App, um sie anzupassen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Confira as prévias. Clique em um app para ajustá-lo."
           }
         }
       }
@@ -10011,6 +10323,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "回到 Hue 後會自動再次檢查。"
+          }
+        }
+      }
+    },
+    "Come back to Hue. It checks by itself and shows a check mark." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue に戻ります。Hue が自分で確かめて ✓ を出します。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "回到 Hue。它会自行检查并显示勾号。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "回到 Hue。它會自行檢查並顯示勾號。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue로 돌아옵니다. Hue가 스스로 확인하고 체크 표시를 보여 줍니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vuelve a Hue. Lo comprueba solo y muestra una marca."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Revenez dans Hue. Il vérifie tout seul et affiche une coche."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kehre zu Hue zurück. Es prüft selbst und zeigt ein Häkchen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Volte ao Hue. Ele verifica sozinho e mostra uma marca."
           }
         }
       }
@@ -16515,6 +16879,110 @@
         }
       }
     },
+    "Hue Guide" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "使い方ガイド"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 指南"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 指南"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 안내"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guía de Hue"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guide de Hue"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue-Anleitung"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guia do Hue"
+          }
+        }
+      }
+    },
+    "Hue Guide…" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "使い方ガイド…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 指南…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 指南…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 안내…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guía de Hue…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guide de Hue…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue-Anleitung…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guia do Hue…"
+          }
+        }
+      }
+    },
     "Hue adds a screen saver with your widgets in Liquid Glass. Set up copies it to your Mac and opens Screen Saver settings, where you choose “Hue” yourself. Hue never changes your screen saver or lock settings." : {
       "localizations" : {
         "de" : {
@@ -16723,6 +17191,162 @@
         }
       }
     },
+    "Hue changes the colors of your apps' icons. The apps themselves stay as they are, and you can put every icon back at any time." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue は、Mac のアプリのアイコンの色を変えるアプリです。アプリそのものは変えません。アイコンはいつでも元に戻せます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 可以更改 App 图标的颜色。App 本身保持不变，你可以随时恢复所有图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 可以更改 App 圖示的顏色。App 本身保持不變，你可以隨時復原所有圖示。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue는 앱 아이콘의 색을 바꿉니다. 앱 자체는 그대로이며, 언제든지 모든 아이콘을 되돌릴 수 있습니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue cambia los colores de los iconos de tus apps. Las apps no cambian y puedes recuperar todos los iconos cuando quieras."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue change les couleurs des icônes de vos apps. Les apps elles-mêmes ne changent pas, et vous pouvez remettre toutes les icônes à tout moment."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue ändert die Farben deiner App-Symbole. Die Apps selbst bleiben unverändert, und du kannst jederzeit alle Symbole zurückholen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Hue muda as cores dos ícones dos seus apps. Os apps continuam iguais, e você pode voltar todos os ícones a qualquer momento."
+          }
+        }
+      }
+    },
+    "Hue copies itself to /Applications (or ~/Applications when /Applications isn't writable), never replaces an existing Hue.app, and leaves the copy you opened in place." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue は自分を /Applications（書き込めないときは ~/Applications）にコピーします。既にある Hue.app は置き換えず、開いた方もそのまま残します。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 会将自己拷贝到 /Applications（不可写时为 ~/Applications），绝不替换已有的 Hue.app，并保留你打开的那份。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 會將自己拷貝到 /Applications（不可寫入時為 ~/Applications），絕不取代已有的 Hue.app，並保留你打開的那份。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue는 자신을 /Applications(쓸 수 없으면 ~/Applications)에 복사하며, 기존 Hue.app은 바꾸지 않고 연 사본도 그대로 둡니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue se copia en /Applications (o en ~/Applications si /Applications no admite escritura), nunca reemplaza un Hue.app existente y deja la copia que abriste donde está."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue se copie dans /Applications (ou ~/Applications si /Applications n'est pas accessible en écriture), ne remplace jamais un Hue.app existant et laisse la copie ouverte en place."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue kopiert sich nach /Applications (oder ~/Applications, wenn /Applications nicht beschreibbar ist), ersetzt nie ein vorhandenes Hue.app und lässt die geöffnete Kopie, wo sie ist."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Hue se copia para /Applications (ou ~/Applications quando /Applications não permite gravação), nunca substitui um Hue.app existente e mantém a cópia que você abriu."
+          }
+        }
+      }
+    },
+    "Hue couldn't copy itself: %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "コピーできませんでした: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 无法拷贝自身：%@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 無法拷貝自身：%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue를 복사하지 못했습니다: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue no ha podido copiarse: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue n'a pas pu se copier : %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue konnte sich nicht kopieren: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Hue não conseguiu se copiar: %@"
+          }
+        }
+      }
+    },
     "Hue couldn't read your Dock's apps; using A–Z instead." : {
       "localizations" : {
         "de" : {
@@ -16823,6 +17447,110 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Hue 沒有更改過「%@」的紀錄。"
+          }
+        }
+      }
+    },
+    "Hue is in your Applications folder." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue はアプリケーション フォルダに入っています。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 已在“应用程序”文件夹中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 已在「應用程式」檔案夾中。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue가 응용 프로그램 폴더에 있습니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue está en la carpeta Aplicaciones."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue est dans le dossier Applications."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue liegt im Ordner „Programme“."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Hue está na pasta Aplicativos."
+          }
+        }
+      }
+    },
+    "Hue isn't in the Applications folder yet." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue はまだアプリケーション フォルダに入っていません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 还不在“应用程序”文件夹中。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 還不在「應用程式」檔案夾中。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue가 아직 응용 프로그램 폴더에 없습니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue aún no está en la carpeta Aplicaciones."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue n'est pas encore dans le dossier Applications."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue liegt noch nicht im Ordner „Programme“."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Hue ainda não está na pasta Aplicativos."
           }
         }
       }
@@ -18529,6 +19257,58 @@
         }
       }
     },
+    "In Login Items, turn on Hue under “Allow in the Background”." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「ログイン項目」が開いたら、「バックグラウンドでの実行を許可」の Hue をオンにします。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在“登录项”中，打开“允许在后台”下的 Hue。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在「登入項目」中，打開「允許在背景執行」下的 Hue。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "로그인 항목에서 ‘백그라운드에서 허용’ 아래의 Hue를 켭니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En Ítems de inicio, activa Hue en «Permitir en segundo plano»."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dans Ouverture, activez Hue sous « Autoriser en arrière-plan »."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schalte unter Anmeldeobjekte bei „Im Hintergrund erlauben“ Hue ein."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Em Itens de Início, ative o Hue em “Permitir em Segundo Plano”."
+          }
+        }
+      }
+    },
     "Include %lld anyway" : {
       "localizations" : {
         "de" : {
@@ -19451,6 +20231,58 @@
         }
       }
     },
+    "Later" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "あとで"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "稍后"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "稍後"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "나중에"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Más tarde"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plus tard"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Später"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mais tarde"
+          }
+        }
+      }
+    },
     "Launcher" : {
       "localizations" : {
         "de" : {
@@ -20279,6 +21111,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "鎖定螢幕"
+          }
+        }
+      }
+    },
+    "Login Items" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ログイン項目"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "登录项"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "登入項目"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "로그인 항목"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ítems de inicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouverture"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anmeldeobjekte"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Itens de Início"
           }
         }
       }
@@ -21427,6 +22311,58 @@
         }
       }
     },
+    "Move to Applications" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アプリケーションに移す"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "移到“应用程序”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "移到「應用程式」"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "응용 프로그램으로 옮기기"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mover a Aplicaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Placer dans Applications"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In „Programme“ legen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mover para Aplicativos"
+          }
+        }
+      }
+    },
     "Move widgets" : {
       "localizations" : {
         "de" : {
@@ -22047,6 +22983,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "新增啟動器"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "次へ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "下一步"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "下一步"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "다음"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Siguiente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suivant"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Weiter"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avançar"
           }
         }
       }
@@ -22883,6 +23871,110 @@
         }
       }
     },
+    "Not allowed yet." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "まだ許可されていません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "尚未允许。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "尚未允許。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "아직 허용되지 않았습니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aún no está permitido."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas encore autorisé."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noch nicht erlaubt."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ainda não permitido."
+          }
+        }
+      }
+    },
+    "Not available in this copy of Hue." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この Hue では使えません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此 Hue 副本不支持。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此 Hue 副本不支援。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 Hue에서는 사용할 수 없습니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No disponible en esta copia de Hue."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non disponible dans cette copie de Hue."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In dieser Kopie von Hue nicht verfügbar."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não disponível nesta cópia do Hue."
+          }
+        }
+      }
+    },
     "Not checked yet." : {
       "localizations" : {
         "de" : {
@@ -23295,6 +24387,110 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "沒有排定的行程"
+          }
+        }
+      }
+    },
+    "Nothing to allow right now." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "今は許可しなくても大丈夫です。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "目前无需授权。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "目前不需授權。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "지금은 허용할 것이 없습니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ahora no hace falta permitir nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rien à autoriser pour l'instant."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Im Moment ist nichts zu erlauben."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada a permitir agora."
+          }
+        }
+      }
+    },
+    "Nothing to do here. Press Next." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ここですることはありません。「次へ」を押してください。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这里无需操作。请点按“下一步”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "這裡不需操作。請按「下一步」。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "여기서는 할 일이 없습니다. 다음을 누르세요."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No hay nada que hacer aquí. Pulsa Siguiente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rien à faire ici. Cliquez sur Suivant."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hier ist nichts zu tun. Klicke auf „Weiter“."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada a fazer aqui. Clique em Avançar."
           }
         }
       }
@@ -24859,6 +26055,58 @@
         }
       }
     },
+    "Open the one in Applications" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アプリケーションの Hue を開く"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开“应用程序”中的 Hue"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打開「應用程式」中的 Hue"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "응용 프로그램의 Hue 열기"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir el de Aplicaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrir celui d'Applications"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das in „Programme“ öffnen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir o de Aplicativos"
+          }
+        }
+      }
+    },
     "Open the widget gallery" : {
       "localizations" : {
         "de" : {
@@ -26263,6 +27511,110 @@
         }
       }
     },
+    "Pick a theme and apply" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "テーマを選んで、適用する"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "选择主题并应用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "選擇主題並套用"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "테마를 고르고 적용하기"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elige un tema y aplícalo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisissez un thème et appliquez-le"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thema wählen und anwenden"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolha um tema e aplique"
+          }
+        }
+      }
+    },
+    "Pick a theme at the top of the window." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ウィンドウの上でテーマを選びます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在窗口顶部选择一个主题。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在視窗頂部選擇一個主題。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "창 위쪽에서 테마를 고릅니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elige un tema en la parte superior de la ventana."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisissez un thème en haut de la fenêtre."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wähle oben im Fenster ein Thema."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolha um tema no topo da janela."
+          }
+        }
+      }
+    },
     "Pick a theme or check some apps first." : {
       "localizations" : {
         "de" : {
@@ -26991,6 +28343,58 @@
         }
       }
     },
+    "Press Apply at the bottom right." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "右下の「適用」を押します。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "点按右下角的“应用”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "按右下角的「套用」。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "오른쪽 아래의 ‘적용’을 누릅니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pulsa Aplicar abajo a la derecha."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cliquez sur Appliquer en bas à droite."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klicke unten rechts auf „Anwenden“."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clique em Aplicar no canto inferior direito."
+          }
+        }
+      }
+    },
     "Press Apply to write the icons." : {
       "localizations" : {
         "de" : {
@@ -27043,6 +28447,58 @@
         }
       }
     },
+    "Press the button. Hue copies itself into Applications and opens again from there." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ボタンを押してください。Hue が自分をアプリケーション フォルダにコピーして、そこから開き直します。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "点按按钮。Hue 会将自己拷贝到“应用程序”并从那里重新打开。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "按下按鈕。Hue 會將自己拷貝到「應用程式」並從那裡重新打開。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "버튼을 누르세요. Hue가 자신을 응용 프로그램에 복사하고 그곳에서 다시 엽니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pulsa el botón. Hue se copia en Aplicaciones y se vuelve a abrir desde allí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cliquez sur le bouton. Hue se copie dans Applications et se rouvre depuis là."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klicke auf die Taste. Hue kopiert sich in „Programme“ und öffnet sich von dort neu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clique no botão. O Hue se copia para Aplicativos e abre de novo a partir de lá."
+          }
+        }
+      }
+    },
     "Press the shortcut anywhere to see all your launchers over a blurred screen. Type to filter, Return opens the first match, Esc closes." : {
       "localizations" : {
         "de" : {
@@ -27091,6 +28547,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "在任何地方按下快速鍵，即可在模糊的螢幕上看到所有啟動器。輸入文字可篩選，按 Return 開啟第一個結果，按 Esc 關閉。"
+          }
+        }
+      }
+    },
+    "Press “Open System Settings” below." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "下の「システム設定を開く」を押します。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "点按下方的“打开系统设置”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "按下方的「打開系統設定」。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "아래의 ‘시스템 설정 열기’를 누릅니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pulsa «Abrir Ajustes del Sistema» abajo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cliquez sur « Ouvrir Réglages Système » ci-dessous."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klicke unten auf „Systemeinstellungen öffnen“."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clique em “Abrir Ajustes do Sistema” abaixo."
           }
         }
       }
@@ -27715,6 +29223,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "將「%@」放到桌面"
+          }
+        }
+      }
+    },
+    "Put Hue in Applications" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue をアプリケーションに入れる"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "将 Hue 放入“应用程序”"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "將 Hue 放入「應用程式」"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue를 응용 프로그램에 넣기"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pon Hue en Aplicaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Placez Hue dans Applications"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue in „Programme“ legen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Coloque o Hue em Aplicativos"
           }
         }
       }
@@ -30679,6 +32239,58 @@
         }
       }
     },
+    "Restore all" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "すべて元に戻す"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "全部恢复"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "全部復原"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "모두 복원"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Restaurar todo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tout restaurer"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle wiederherstellen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Restaurar tudo"
+          }
+        }
+      }
+    },
     "Restore all…" : {
       "localizations" : {
         "de" : {
@@ -32641,6 +34253,58 @@
         }
       }
     },
+    "Show details (for developers)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "くわしく見る（開発者向け）"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "查看详情（开发者）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "查看詳情（開發者）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "자세히 보기(개발자용)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver detalles (para desarrolladores)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voir les détails (développeurs)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Details anzeigen (für Entwickler)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver detalhes (para desenvolvedores)"
+          }
+        }
+      }
+    },
     "Show in Finder" : {
       "localizations" : {
         "de" : {
@@ -33161,6 +34825,58 @@
         }
       }
     },
+    "Skip the password (optional)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "パスワードを省く（しなくてもよい）"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "免输密码（可选）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "免輸入密碼（可選）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "암호 생략하기(선택)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin contraseña (opcional)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sans mot de passe (facultatif)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ohne Passwort (optional)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem senha (opcional)"
+          }
+        }
+      }
+    },
     "Small" : {
       "localizations" : {
         "de" : {
@@ -33369,6 +35085,58 @@
         }
       }
     },
+    "Some apps belong to the system, so your Mac asks for your password each time Hue changes them. Install Hue's small helper once and it won't ask again." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "システムのものになっているアプリは、変えるたびに Mac のパスワードを聞かれます。Hue の小さな手伝い役を一度入れると、もう聞かれません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "有些 App 属于系统，因此每次 Hue 更改它们时 Mac 都会要求输入密码。安装一次 Hue 的小助手后就不会再问。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "有些 App 屬於系統，因此每次 Hue 更改它們時 Mac 都會要求輸入密碼。安裝一次 Hue 的小助手後就不會再問。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "일부 앱은 시스템 소유라서 Hue가 바꿀 때마다 Mac이 암호를 묻습니다. Hue의 작은 도우미를 한 번 설치하면 더 이상 묻지 않습니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Algunas apps pertenecen al sistema, así que tu Mac pide la contraseña cada vez que Hue las cambia. Instala una vez el pequeño asistente de Hue y no volverá a pedirla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Certaines apps appartiennent au système : votre Mac demande votre mot de passe chaque fois que Hue les change. Installez une fois le petit assistant de Hue et il ne le demandera plus."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Manche Apps gehören dem System, daher fragt dein Mac jedes Mal nach dem Passwort, wenn Hue sie ändert. Installiere einmal den kleinen Hue-Helfer, dann fragt er nicht mehr."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alguns apps pertencem ao sistema, então o Mac pede sua senha toda vez que o Hue os muda. Instale uma vez o pequeno ajudante do Hue e ele não pedirá mais."
+          }
+        }
+      }
+    },
     "Space" : {
       "localizations" : {
         "de" : {
@@ -33573,6 +35341,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "公開儲存庫的星星數（無需帳號）。"
+          }
+        }
+      }
+    },
+    "Start" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "はじめる"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "开始"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "開始"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "시작"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Empezar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Commencer"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los geht's"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Começar"
           }
         }
       }
@@ -34045,6 +35865,58 @@
         }
       }
     },
+    "System Settings › Privacy & Security › App Management. Hue checks it with a harmless test: it sets and immediately removes a private extended attribute on one of your apps." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "システム設定 › プライバシーとセキュリティ › アプリ管理。Hue は無害な試しで確かめます（アプリの 1 つに私用の拡張属性を付けて、すぐに外します）。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "系统设置 › 隐私与安全性 › App 管理。Hue 用一个无害的测试检查：在一个 App 上设置并立即移除一个私有扩展属性。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "系統設定 › 隱私權與安全性 › App 管理。Hue 用一個無害的測試檢查：在一個 App 上設定並立即移除一個私有延伸屬性。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "시스템 설정 › 개인정보 보호 및 보안 › 앱 관리. Hue는 무해한 테스트로 확인합니다. 앱 하나에 비공개 확장 속성을 설정했다가 바로 제거합니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajustes del Sistema › Privacidad y seguridad › Gestión de las apps. Hue lo comprueba con una prueba inofensiva: pone y quita al instante un atributo extendido privado en una de tus apps."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réglages Système › Confidentialité et sécurité › Gestion des apps. Hue vérifie avec un test inoffensif : il pose puis retire aussitôt un attribut étendu privé sur une de vos apps."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Systemeinstellungen › Datenschutz & Sicherheit › App-Verwaltung. Hue prüft das mit einem harmlosen Test: Es setzt ein privates erweitertes Attribut an einer deiner Apps und entfernt es sofort wieder."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajustes do Sistema › Privacidade e Segurança › Gerenciamento de Apps. O Hue verifica com um teste inofensivo: define e remove na hora um atributo estendido privado em um dos seus apps."
+          }
+        }
+      }
+    },
     "System Settings › Screen Saver" : {
       "localizations" : {
         "de" : {
@@ -34405,6 +36277,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "管理者提示失敗。"
+          }
+        }
+      }
+    },
+    "The copy you opened now is left where it is. You can delete it afterwards." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "今開いている方は、そのまま残します。あとで消してかまいません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你现在打开的这份会保留在原处，之后可以删除。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你現在打開的這份會保留在原處，之後可以刪除。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "지금 연 사본은 그대로 남겨 둡니다. 나중에 지워도 됩니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La copia que has abierto se queda donde está. Puedes borrarla después."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La copie ouverte maintenant reste où elle est. Vous pourrez la supprimer ensuite."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die gerade geöffnete Kopie bleibt, wo sie ist. Du kannst sie danach löschen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A cópia que você abriu fica onde está. Você pode apagá-la depois."
           }
         }
       }
@@ -35293,6 +37217,58 @@
         }
       }
     },
+    "There is already a Hue in Applications. Hue won't replace it. Open that one, or move the old one to the Trash and press the button again." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "アプリケーション フォルダには、もう Hue があります。上書きはしません。そちらを開くか、古い方をゴミ箱に入れてから、もう一度押してください。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“应用程序”中已有 Hue，Hue 不会替换它。请打开那一份，或将旧的移到废纸篓后再点按按钮。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "「應用程式」中已有 Hue，Hue 不會取代它。請打開那一份，或將舊的移到垃圾桶後再按一次按鈕。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "응용 프로그램에 이미 Hue가 있습니다. 덮어쓰지 않습니다. 그 Hue를 열거나, 오래된 것을 휴지통으로 옮긴 뒤 다시 누르세요."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya hay un Hue en Aplicaciones. Hue no lo reemplaza. Abre ese o mueve el antiguo a la Papelera y vuelve a pulsar el botón."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il y a déjà un Hue dans Applications. Hue ne le remplace pas. Ouvrez celui-là, ou mettez l'ancien à la corbeille et cliquez à nouveau."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In „Programme“ gibt es schon ein Hue. Hue ersetzt es nicht. Öffne dieses, oder lege das alte in den Papierkorb und klicke erneut."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Já existe um Hue em Aplicativos. O Hue não o substitui. Abra esse ou mova o antigo para o Lixo e clique de novo."
+          }
+        }
+      }
+    },
     "These apps' shapes can't be cut out cleanly, so Clear styles may look noisy or faint." : {
       "localizations" : {
         "de" : {
@@ -35601,6 +37577,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "此檔案不是 Hue 主題。"
+          }
+        }
+      }
+    },
+    "This guide takes about a minute." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この案内は 1 分ほどで終わります。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "本指南大约需要一分钟。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "本指南大約需要一分鐘。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 안내는 1분 정도 걸립니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta guía dura un minuto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce guide prend environ une minute."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Anleitung dauert etwa eine Minute."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este guia leva cerca de um minuto."
           }
         }
       }
@@ -36489,6 +38517,58 @@
         }
       }
     },
+    "Try again" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "もう一度"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "再试一次"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "再試一次"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "다시 시도"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reintentar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réessayer"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erneut versuchen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tentar de novo"
+          }
+        }
+      }
+    },
     "Tune an app in the inspector and use Export recipe… to contribute one." : {
       "localizations" : {
         "de" : {
@@ -36745,6 +38825,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "關閉自動重新套用"
+          }
+        }
+      }
+    },
+    "Turn on the switch next to Hue. If Hue isn't in the list, press + and choose Hue." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "一覧の Hue の右のスイッチをオンにします。一覧に Hue が無いときは「＋」を押して Hue を選びます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打开 Hue 旁边的开关。如果列表中没有 Hue，请点按 + 并选择 Hue。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "打開 Hue 旁邊的開關。如果列表中沒有 Hue，請按 + 並選擇 Hue。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue 옆의 스위치를 켭니다. 목록에 Hue가 없으면 +를 눌러 Hue를 고릅니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Activa el interruptor junto a Hue. Si Hue no está en la lista, pulsa + y elige Hue."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Activez l'interrupteur à côté de Hue. Si Hue n'est pas dans la liste, cliquez sur + et choisissez Hue."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schalte den Schalter neben Hue ein. Steht Hue nicht in der Liste, klicke auf + und wähle Hue."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ative a chave ao lado do Hue. Se o Hue não estiver na lista, clique em + e escolha o Hue."
           }
         }
       }
@@ -38867,6 +40999,58 @@
         }
       }
     },
+    "Welcome to Hue" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue へようこそ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "欢迎使用 Hue"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "歡迎使用 Hue"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hue에 오신 것을 환영합니다"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Te damos la bienvenida a Hue"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bienvenue dans Hue"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Willkommen bei Hue"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Boas-vindas ao Hue"
+          }
+        }
+      }
+    },
     "What the badges mean" : {
       "localizations" : {
         "de" : {
@@ -39539,6 +41723,110 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "寫入新圖像。你可以還原。"
+          }
+        }
+      }
+    },
+    "You can open this guide again from Help › Hue Guide." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "この案内は、メニューの「ヘルプ › 使い方ガイド」からいつでも開けます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你可以随时从“帮助 › Hue 指南”再次打开本指南。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你可以隨時從「輔助說明 › Hue 指南」再次打開本指南。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "이 안내는 도움말 › Hue 안내에서 언제든 다시 열 수 있습니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puedes volver a abrir esta guía desde Ayuda › Guía de Hue."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous pouvez rouvrir ce guide depuis Aide › Guide de Hue."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du kannst diese Anleitung jederzeit über Hilfe › Hue-Anleitung öffnen."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Você pode abrir este guia de novo em Ajuda › Guia do Hue."
+          }
+        }
+      }
+    },
+    "You can skip this. Hue then asks for your password when it needs it." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "飛ばしてもかまいません。そのときは、必要なときにパスワードを聞きます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "可以跳过。之后 Hue 会在需要时询问密码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "可以略過。之後 Hue 會在需要時詢問密碼。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "건너뛰어도 됩니다. 그러면 필요할 때 암호를 묻습니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puedes saltarte este paso. Hue pedirá la contraseña cuando la necesite."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous pouvez passer cette étape. Hue demandera votre mot de passe au besoin."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du kannst das überspringen. Hue fragt dann bei Bedarf nach dem Passwort."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Você pode pular isto. O Hue pedirá a senha quando precisar."
           }
         }
       }
@@ -41227,6 +43515,58 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "macOS 會保護你的 %lld 個 App 不被其他 App 修改。若要為其圖像重新上色，請在**App管理**中開啟 Hue。"
+          }
+        }
+      }
+    },
+    "macOS protects some apps. Turn Hue on once in System Settings, and Hue can change those icons too." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mac は一部のアプリを守っています。システム設定で Hue を一度オンにすると、それらのアイコンも変えられます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "macOS 会保护部分 App。在“系统设置”中打开 Hue 一次，Hue 就能更改这些图标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "macOS 會保護部分 App。在「系統設定」中打開 Hue 一次，Hue 就能更改這些圖示。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "macOS는 일부 앱을 보호합니다. 시스템 설정에서 Hue를 한 번 켜면 그 아이콘도 바꿀 수 있습니다."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "macOS protege algunas apps. Activa Hue una vez en Ajustes del Sistema y Hue también podrá cambiar esos iconos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "macOS protège certaines apps. Activez Hue une fois dans Réglages Système, et Hue pourra aussi changer ces icônes."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "macOS schützt einige Apps. Schalte Hue einmal in den Systemeinstellungen ein, dann kann Hue auch diese Symbole ändern."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O macOS protege alguns apps. Ative o Hue uma vez nos Ajustes do Sistema e ele também poderá mudar esses ícones."
           }
         }
       }

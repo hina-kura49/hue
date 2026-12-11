@@ -58,6 +58,8 @@
 	<string>自分の写真をすりガラス越しに。</string>
 	<key>A picture of yours in a glass frame.</key>
 	<string>お気に入りの写真をガラスのフレームに。</string>
+	<key>A privileged helper (a launch daemon registered with SMAppService). It accepts requests only from this signed copy of Hue and can only set or remove custom icons of apps in /Applications and ~/Applications. Remove it in Hue › Settings › Permissions.</key>
+	<string>特権の helper（SMAppService で登録する launch daemon）です。署名されたこの Hue からの依頼だけを受け、/Applications と ~/Applications のアプリのカスタムアイコンを付ける・外すことしかできません。Hue › 設定 › 権限 で外せます。</string>
 	<key>A recipe holds only numbers, colors and text — no icons or images. Share it in the Hue recipes catalog.</key>
 	<string>レシピに入るのは数値・色・テキストだけで、アイコンや画像は入りません。Hue のレシピカタログで共有できます。</string>
 	<key>A recipe tunes this app's glass glyph</key>
@@ -110,6 +112,8 @@
 	<string>すべて成功</string>
 	<key>Allow Calendar access for Hue in System Settings › Privacy &amp; Security › Calendars.</key>
 	<string>システム設定 › プライバシーとセキュリティ › カレンダー で、Hue のカレンダーへのアクセスを許可してください。</string>
+	<key>Allow Hue to change app icons</key>
+	<string>アイコンを変える許可を出す</string>
 	<key>Allow Hue to change apps…</key>
 	<string>Hue にアプリの変更を許可…</string>
 	<key>Allow Hue to change your apps</key>
@@ -150,6 +154,8 @@
 	<string>外観</string>
 	<key>Application windows</key>
 	<string>アプリケーションウインドウ</string>
+	<key>Applications</key>
+	<string>アプリケーション</string>
 	<key>Applied</key>
 	<string>適用済み</string>
 	<key>Apply</key>
@@ -182,6 +188,8 @@
 	<string>自動</string>
 	<key>A–Z</key>
 	<string>A〜Z</string>
+	<key>Back</key>
+	<string>戻る</string>
 	<key>Back to the plain style</key>
 	<string>通常のスタイルに戻す</string>
 	<key>Back to the recipe, or to automatic separation</key>
@@ -254,6 +262,8 @@
 	<string>Hue › 設定 › レシピ で変更できます</string>
 	<key>Change photo…</key>
 	<string>写真を変更…</string>
+	<key>Changed your mind? Undo, or Restore all, puts the original icons back.</key>
+	<string>やめたいときは「取り消す」か「すべて元に戻す」で、元のアイコンに戻ります。</string>
 	<key>Charging</key>
 	<string>充電中</string>
 	<key>Check again</key>
@@ -262,6 +272,8 @@
 	<string>アプリにチェックを入れると、それらのアプリだけでテーマをプレビューできます</string>
 	<key>Check the previews</key>
 	<string>プレビューを確認</string>
+	<key>Check the previews. Click an app to fine-tune it.</key>
+	<string>見本を確かめます。アプリを押すと細かく調整できます。</string>
 	<key>Checked apps (or the first 10 apps Hue can change), A–Z.</key>
 	<string>チェックしたアプリ（なければ Hue で変更できる最初の10個）を A〜Z 順に。</string>
 	<key>Chess club</key>
@@ -338,6 +350,8 @@
 	<string>列</string>
 	<key>Come back to Hue. It checks again automatically.</key>
 	<string>Hue に戻ってください。自動的にもう一度確認します。</string>
+	<key>Come back to Hue. It checks by itself and shows a check mark.</key>
+	<string>Hue に戻ります。Hue が自分で確かめて ✓ を出します。</string>
 	<key>Community tuning for apps whose glass glyph needs help. Recipes are data only — no images, no code.</key>
 	<string>ガラスのグリフがうまく出ないアプリ向けの、みんなの調整です。レシピはデータだけで、画像もコードも入りません。</string>
 	<key>Copy the newest version and your current widgets</key>
@@ -588,6 +602,10 @@
 	<string>グリフの色からどこまで離れたピクセルまで含めるか。</string>
 	<key>Hue</key>
 	<string>Hue</string>
+	<key>Hue Guide</key>
+	<string>使い方ガイド</string>
+	<key>Hue Guide…</key>
+	<string>使い方ガイド…</string>
 	<key>Hue adds a screen saver with your widgets in Liquid Glass. Set up copies it to your Mac and opens Screen Saver settings, where you choose “Hue” yourself. Hue never changes your screen saver or lock settings.</key>
 	<string>Hue は、ウィジェットを Liquid Glass で表示するスクリーンセーバを追加します。「設定」を押すとそれを Mac にコピーしてスクリーンセーバの設定を開くので、そこで自分で「Hue」を選んでください。Hue がスクリーンセーバやロックの設定を変えることはありません。</string>
 	<key>Hue also checks by itself when you come back</key>
@@ -596,10 +614,20 @@
 	<string>Hue でこのアイコンを変更できます。</string>
 	<key>Hue can't read “%@” as an image. Use PNG, JPEG, HEIC, SVG or ICNS.</key>
 	<string>「%@」を画像として読み込めません。PNG、JPEG、HEIC、SVG、ICNS を使ってください。</string>
+	<key>Hue changes the colors of your apps' icons. The apps themselves stay as they are, and you can put every icon back at any time.</key>
+	<string>Hue は、Mac のアプリのアイコンの色を変えるアプリです。アプリそのものは変えません。アイコンはいつでも元に戻せます。</string>
+	<key>Hue copies itself to /Applications (or ~/Applications when /Applications isn't writable), never replaces an existing Hue.app, and leaves the copy you opened in place.</key>
+	<string>Hue は自分を /Applications（書き込めないときは ~/Applications）にコピーします。既にある Hue.app は置き換えず、開いた方もそのまま残します。</string>
+	<key>Hue couldn't copy itself: %@</key>
+	<string>コピーできませんでした: %@</string>
 	<key>Hue couldn't read your Dock's apps; using A–Z instead.</key>
 	<string>Dock のアプリを読み取れなかったため、A〜Z 順にしました。</string>
 	<key>Hue has no record of changing %@.</key>
 	<string>Hue が %@ を変更した記録はありません。</string>
+	<key>Hue is in your Applications folder.</key>
+	<string>Hue はアプリケーション フォルダに入っています。</string>
+	<key>Hue isn't in the Applications folder yet.</key>
+	<string>Hue はまだアプリケーション フォルダに入っていません。</string>
 	<key>Hue looks the city up with Open-Meteo. It never uses your Mac's location.</key>
 	<string>Hue は Open-Meteo で都市を検索します。Mac の位置情報は使いません。</string>
 	<key>Hue only writes each app's Finder icon. It never changes the app's code, and **Restore all** puts every icon back.</key>
@@ -660,6 +688,8 @@
 	<string>読み込む…</string>
 	<key>In **Privacy &amp; Security › App Management**, turn on **Hue**. (Use **+** to add it if it is not listed.)</key>
 	<string>**プライバシーとセキュリティ › アプリ管理** で **Hue** をオンにします（一覧にない場合は **+** で追加します）。</string>
+	<key>In Login Items, turn on Hue under “Allow in the Background”.</key>
+	<string>「ログイン項目」が開いたら、「バックグラウンドでの実行を許可」の Hue をオンにします。</string>
 	<key>Include %lld anyway</key>
 	<string>%lld個をそのまま含める</string>
 	<key>Include the photo in exported files</key>
@@ -690,6 +720,8 @@
 	<string>ラベル</string>
 	<key>Large</key>
 	<string>大</string>
+	<key>Later</key>
+	<string>あとで</string>
 	<key>Launcher</key>
 	<string>ランチャー</string>
 	<key>Launcher %lld</key>
@@ -722,6 +754,8 @@
 	<string>ロック画面</string>
 	<key>Lock screen</key>
 	<string>ロック画面</string>
+	<key>Login Items</key>
+	<string>ログイン項目</string>
 	<key>Look</key>
 	<string>外観</string>
 	<key>Look ahead (days)</key>
@@ -766,6 +800,8 @@
 	<string>左の操作スペースへ移動</string>
 	<key>Move one space right</key>
 	<string>右の操作スペースへ移動</string>
+	<key>Move to Applications</key>
+	<string>アプリケーションに移す</string>
 	<key>Move widgets</key>
 	<string>ウィジェットを移動</string>
 	<key>Move widgets in Hue › Widgets with “Move widgets”. Launchers always take clicks, even when other widgets let clicks pass through.</key>
@@ -790,6 +826,8 @@
 	<string>再適用が必要</string>
 	<key>New Launcher</key>
 	<string>新規ランチャー</string>
+	<key>Next</key>
+	<string>次へ</string>
 	<key>No app</key>
 	<string>アプリがありません</string>
 	<key>No app selected</key>
@@ -822,6 +860,10 @@
 	<string>まだありません</string>
 	<key>Not a valid widget description: %@</key>
 	<string>ウィジェットの記述が正しくありません：%@</string>
+	<key>Not allowed yet.</key>
+	<string>まだ許可されていません。</string>
+	<key>Not available in this copy of Hue.</key>
+	<string>この Hue では使えません。</string>
 	<key>Not checked yet.</key>
 	<string>まだ確認していません。</string>
 	<key>Not found</key>
@@ -838,6 +880,10 @@
 	<string>未設定</string>
 	<key>Nothing scheduled</key>
 	<string>予定はありません</string>
+	<key>Nothing to allow right now.</key>
+	<string>今は許可しなくても大丈夫です。</string>
+	<key>Nothing to do here. Press Next.</key>
+	<string>ここですることはありません。「次へ」を押してください。</string>
 	<key>Nothing to restore: Hue hasn't changed any icons yet.</key>
 	<string>元に戻すものはありません。Hue はまだアイコンを変更していません。</string>
 	<key>Nothing tuned yet.</key>
@@ -898,6 +944,8 @@
 	<string>システム設定を開く</string>
 	<key>Open the Home overlay now</key>
 	<string>いますぐホーム画面を開く</string>
+	<key>Open the one in Applications</key>
+	<string>アプリケーションの Hue を開く</string>
 	<key>Open the widget gallery</key>
 	<string>ウィジェットギャラリーを開く</string>
 	<key>Open with a keyboard shortcut</key>
@@ -952,6 +1000,10 @@
 	<string>自分の写真か、使ってよい写真を選ぶ</string>
 	<key>Pick a theme</key>
 	<string>テーマを選択</string>
+	<key>Pick a theme and apply</key>
+	<string>テーマを選んで、適用する</string>
+	<key>Pick a theme at the top of the window.</key>
+	<string>ウィンドウの上でテーマを選びます。</string>
 	<key>Pick a theme or check some apps first.</key>
 	<string>先にテーマを選ぶか、アプリにチェックを入れてください。</string>
 	<key>Pick a theme to preview it on your apps.</key>
@@ -980,10 +1032,16 @@
 	<string>プリセット：時計・天気・システム</string>
 	<key>Presets are always centered. Choose “My desktop widgets” to change this.</key>
 	<string>プリセットは常に中央に配置されます。変更するには「マイ・デスクトップウィジェット」を選んでください。</string>
+	<key>Press Apply at the bottom right.</key>
+	<string>右下の「適用」を押します。</string>
 	<key>Press Apply to write the icons.</key>
 	<string>「適用」を押すとアイコンが書き込まれます。</string>
+	<key>Press the button. Hue copies itself into Applications and opens again from there.</key>
+	<string>ボタンを押してください。Hue が自分をアプリケーション フォルダにコピーして、そこから開き直します。</string>
 	<key>Press the shortcut anywhere to see all your launchers over a blurred screen. Type to filter, Return opens the first match, Esc closes.</key>
 	<string>どこでもショートカットを押すと、ぼかした画面の上にすべてのランチャーが出ます。文字を打つと絞り込み、Return で最初の候補を開き、Esc で閉じます。</string>
+	<key>Press “Open System Settings” below.</key>
+	<string>下の「システム設定を開く」を押します。</string>
 	<key>Preview</key>
 	<string>プレビュー</string>
 	<key>Preview %@ for this app</key>
@@ -1008,6 +1066,8 @@
 	<string>公開リポジトリ。Hue が GitHub に問い合わせるのは最大で30分に1回で、数はキャッシュされます。</string>
 	<key>Put %@ on your desktop</key>
 	<string>%@ をデスクトップに置く</string>
+	<key>Put Hue in Applications</key>
+	<string>Hue をアプリケーションに入れる</string>
 	<key>Put back the original icon of every app Hue changed (%lld)</key>
 	<string>Hue が変更したすべてのアプリのアイコンをオリジナルに戻す（%lld）</string>
 	<key>Put back the original icons of the apps you just changed</key>
@@ -1100,6 +1160,8 @@
 	<string>Dock を再起動</string>
 	<key>Restore</key>
 	<string>元に戻す</string>
+	<key>Restore all</key>
+	<string>すべて元に戻す</string>
 	<key>Restore all…</key>
 	<string>すべて元に戻す…</string>
 	<key>Restore original</key>
@@ -1170,6 +1232,8 @@
 	<string>ホーム画面を表示</string>
 	<key>Show all-day events</key>
 	<string>終日の予定を表示</string>
+	<key>Show details (for developers)</key>
+	<string>くわしく見る（開発者向け）</string>
 	<key>Show in Finder</key>
 	<string>Finder で表示</string>
 	<key>Show on desktop</key>
@@ -1190,6 +1254,8 @@
 	<string>追加したコマンドや URL から、数値・ゲージ・ラベル・棒グラフを表示します。</string>
 	<key>Size</key>
 	<string>サイズ</string>
+	<key>Skip the password (optional)</key>
+	<string>パスワードを省く（しなくてもよい）</string>
 	<key>Small</key>
 	<string>小</string>
 	<key>Smooth frosted glass (the classic Clear look).</key>
@@ -1198,6 +1264,8 @@
 	<string>雪</string>
 	<key>Solid window (no transparency)</key>
 	<string>ウインドウを透けさせない</string>
+	<key>Some apps belong to the system, so your Mac asks for your password each time Hue changes them. Install Hue's small helper once and it won't ask again.</key>
+	<string>システムのものになっているアプリは、変えるたびに Mac のパスワードを聞かれます。Hue の小さな手伝い役を一度入れると、もう聞かれません。</string>
 	<key>Space</key>
 	<string>スペース</string>
 	<key>Spacing</key>
@@ -1206,6 +1274,8 @@
 	<string>Spotlight</string>
 	<key>Star counts of public repositories (no account needed).</key>
 	<string>公開リポジトリのスターの数（アカウント不要）。</string>
+	<key>Start</key>
+	<string>はじめる</string>
 	<key>Stopped after %@ s (time limit).</key>
 	<string>%@ 秒で停止しました（制限時間）。</string>
 	<key>Strength</key>
@@ -1224,6 +1294,8 @@
 	<string>ウインドウの切り替え</string>
 	<key>System</key>
 	<string>システム</string>
+	<key>System Settings › Privacy &amp; Security › App Management. Hue checks it with a harmless test: it sets and immediately removes a private extended attribute on one of your apps.</key>
+	<string>システム設定 › プライバシーとセキュリティ › アプリ管理。Hue は無害な試しで確かめます（アプリの 1 つに私用の拡張属性を付けて、すぐに外します）。</string>
 	<key>System Settings › Screen Saver</key>
 	<string>システム設定 › スクリーンセーバ</string>
 	<key>System: macOS doesn't let any app change its icon</key>
@@ -1238,6 +1310,8 @@
 	<string>このビルドでは Hue のヘルパーを使えません。</string>
 	<key>The administrator prompt failed.</key>
 	<string>管理者確認に失敗しました。</string>
+	<key>The copy you opened now is left where it is. You can delete it afterwards.</key>
+	<string>今開いている方は、そのまま残します。あとで消してかまいません。</string>
 	<key>The download is larger than Hue allows for recipes.</key>
 	<string>ダウンロードしたデータが、レシピとして許される大きさを超えています。</string>
 	<key>The file includes only the colors, not the photo.</key>
@@ -1272,6 +1346,8 @@
 	<string>テーマ名</string>
 	<key>Themes made from your photos</key>
 	<string>自分の写真から作ったテーマ</string>
+	<key>There is already a Hue in Applications. Hue won't replace it. Open that one, or move the old one to the Trash and press the button again.</key>
+	<string>アプリケーション フォルダには、もう Hue があります。上書きはしません。そちらを開くか、古い方をゴミ箱に入れてから、もう一度押してください。</string>
 	<key>These apps' shapes can't be cut out cleanly, so Clear styles may look noisy or faint.</key>
 	<string>これらのアプリは形をきれいに切り抜けないため、クリア系のスタイルではノイズが出たり薄く見えたりすることがあります。</string>
 	<key>This app has no bundle ID, so it can't have a recipe.</key>
@@ -1284,6 +1360,8 @@
 	<string>このファイルは Hue の写真テーマではありません。</string>
 	<key>This file is not a Hue theme.</key>
 	<string>このファイルは Hue のテーマではありません。</string>
+	<key>This guide takes about a minute.</key>
+	<string>この案内は 1 分ほどで終わります。</string>
 	<key>This is a macOS system app. macOS doesn't let any app change its icon.</key>
 	<string>これは macOS のシステムアプリです。macOS では、どのアプリもこのアイコンを変更できません。</string>
 	<key>This recipe isn't valid: </key>
@@ -1318,6 +1396,8 @@
 	<string>上</string>
 	<key>Try It</key>
 	<string>試す</string>
+	<key>Try again</key>
+	<string>もう一度</string>
 	<key>Tune an app in the inspector and use Export recipe… to contribute one.</key>
 	<string>インスペクタでアプリを調整し、「レシピを書き出す…」で投稿できます。</string>
 	<key>Tune glyph</key>
@@ -1328,6 +1408,8 @@
 	<string>すべてのデスクトップウィジェットのオン／オフ</string>
 	<key>Turn off auto re-apply</key>
 	<string>自動再適用をオフにする</string>
+	<key>Turn on the switch next to Hue. If Hue isn't in the list, press + and choose Hue.</key>
+	<string>一覧の Hue の右のスイッチをオンにします。一覧に Hue が無いときは「＋」を押して Hue を選びます。</string>
 	<key>Turn the recipe off to see Hue's automatic separation for this app</key>
 	<string>レシピをオフにして、このアプリでの Hue の自動の切り出しを見る</string>
 	<key>Turns off the see-through glass in Hue's own windows so text is easier to read. Your icons and widgets are not affected.</key>
@@ -1404,6 +1486,8 @@
 	<string>天気</string>
 	<key>Weather service returned no data.</key>
 	<string>天気サービスからデータが返されませんでした。</string>
+	<key>Welcome to Hue</key>
+	<string>Hue へようこそ</string>
 	<key>What the badges mean</key>
 	<string>バッジの意味</string>
 	<key>Where the glass glyph comes from. Automatic works for most icons; pick a color or the brightest parts when it doesn't.</key>
@@ -1430,6 +1514,10 @@
 	<string>アイコンを書き込みます。取り消しできます</string>
 	<key>Writes the new icons. You can undo it.</key>
 	<string>新しいアイコンを書き込みます。取り消すこともできます。</string>
+	<key>You can open this guide again from Help › Hue Guide.</key>
+	<string>この案内は、メニューの「ヘルプ › 使い方ガイド」からいつでも開けます。</string>
+	<key>You can skip this. Hue then asks for your password when it needs it.</key>
+	<string>飛ばしてもかまいません。そのときは、必要なときにパスワードを聞きます。</string>
 	<key>You can still change apps that aren't protected</key>
 	<string>保護されていないアプリは引き続き変更できます</string>
 	<key>You have no desktop widgets yet. Add some with “Add Widget”, or pick a preset under Layout › Widgets.</key>
@@ -1484,6 +1572,8 @@
 	<string>このショートカットは macOS が「%@」に使っています。</string>
 	<key>macOS protects %lld of your apps from being modified by other apps. To recolor their icons, turn Hue on under **App Management**.</key>
 	<string>macOS は、%lld個のアプリをほかのアプリによる変更から保護しています。アイコンの色を変えるには、**アプリ管理** で Hue をオンにしてください。</string>
+	<key>macOS protects some apps. Turn Hue on once in System Settings, and Hue can change those icons too.</key>
+	<string>Mac は一部のアプリを守っています。システム設定で Hue を一度オンにすると、それらのアイコンも変えられます。</string>
 	<key>macOS protects this app. Allow Hue once in System Settings › Privacy &amp; Security › App Management.</key>
 	<string>macOS がこのアプリを保護しています。システム設定 › プライバシーとセキュリティ › アプリ管理 で、Hue を一度許可してください。</string>
 	<key>macOS refused to change the icon of %@. Allow Hue in System Settings › Privacy &amp; Security › App Management.</key>

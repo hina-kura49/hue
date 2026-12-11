@@ -41,13 +41,46 @@ Hue doesn't bundle, download or require any Apple tools. Screenshots use fiction
 2. In the window that opens, drag **Hue** onto the **Applications** folder next to it, then eject the DMG.
    (A **Hue-1.1.1-macOS.zip** with the same app is there too: unzip it and move Hue.app to Applications.)
 3. Open **Hue** from Applications. Hue is signed with a Developer ID and notarized by Apple, so it opens like any other
-   app.
+   app. A short guide opens on the first launch (see [Getting started](#getting-started) below). Opened Hue from the
+   DMG or Downloads by mistake? The guide's **Move to Applications** button copies it there and reopens it.
 4. Follow the three steps at the top of the window: pick a theme, check the previews (click an app to fine-tune
    it), then press **Apply to N apps** at the bottom right (⌘↩). The bar at the bottom shows what changed with an
    **Undo** button, and **Restore all…** puts every original icon back at any time. A button that can't be used
    yet looks flat with a dashed outline; hover or click it to see why.
 
 If the Dock still shows an old icon, choose **More › Restart Dock**.
+
+## Getting started
+
+No Terminal and no settings files. The first time Hue opens, a five-page guide (in your Mac's language) walks you
+through everything, and checks each step by itself:
+
+1. **Welcome**: what Hue does, and that every icon can be put back.
+2. **Applications**: a check mark when Hue is in Applications, or a **Move to Applications** button.
+3. **Permission**: **Open System Settings**, turn on the switch next to Hue, come back. Hue sees it and moves on.
+4. **No password (optional)**: install the small helper once so system-owned apps don't ask for your password.
+5. **Use**: pick a theme, check the previews, press **Apply**. **Undo** and **Restore all** put the icons back.
+
+Open it again any time from **Help › Hue Guide…**. A step-by-step page with pictures is on the site:
+[Getting started](https://hina-kura49.github.io/hue/start.html).
+
+<img src="docs/guide-en.gif" width="420" alt="The first-run guide: Next, Move to Applications, Open System Settings, a check mark appears, the optional helper, then Start">
+
+### はじめての使い方（日本語）
+
+ターミナルも設定ファイルも使いません。はじめて開くと、5 枚の案内が Mac の言語で出て、それぞれの手順が済んだかを Hue が自分で
+確かめて ✓ を出します。
+
+1. **ようこそ**: Hue が何をするか。アイコンはいつでも元に戻せること。
+2. **アプリケーション**: Hue がアプリケーション フォルダにあれば ✓。無ければ **「アプリケーションに移す」** を押すだけです。
+3. **許可**: **「システム設定を開く」** を押し、一覧の Hue のスイッチをオンにして戻ります。Hue が気づいて次へ進みます。
+4. **パスワードを省く（しなくてもよい）**: 小さな手伝い役を一度入れると、システムのアプリでもパスワードを聞かれません。
+5. **使う**: テーマを選び、見本を確かめて **「適用」**。**「取り消す」** と **「すべて元に戻す」** で元に戻ります。
+
+案内は、メニューの **「ヘルプ › 使い方ガイド…」** からいつでも開けます。絵付きの手順はサイトの
+[はじめての使い方](https://hina-kura49.github.io/hue/start.ja.html) にあります。
+
+<img src="docs/guide-ja.gif" width="420" alt="初回の案内：「次へ」→「アプリケーションに移す」→「システム設定を開く」→ ✓ →（しなくてもよい）パスワードを省く →「はじめる」">
 
 ## Styles
 
@@ -224,10 +257,11 @@ macOS protects apps in three different ways. Each app card shows which one appli
 | **System** | Apple's apps on the read-only system volume (Safari, Mail…) | Cannot be changed by anyone. Hidden unless you check *System apps*. |
 
 **App Management.** Hue checks it with a harmless test write (it sets and immediately removes a private
-extended attribute on one app). When macOS blocks it, Hue shows a short guide with an **Open System Settings**
-button. Turn Hue on in that list (use **+** if it isn't there), come back, and Hue checks again on its own.
+extended attribute on one app). When macOS blocks it, Hue opens its guide on the permission page, with pictures and an
+**Open System Settings** button. Turn Hue on in that list (use **+** if it isn't there), come back, and Hue checks
+again on its own and shows a check mark.
 
-<img src="docs/onboarding.png" width="560" alt="The App Management guide">
+<img src="docs/onboarding.png" width="420" alt="The permission page of the guide">
 
 **Administrator apps.** Hue prepares the icon itself, then asks macOS to run its small bundled tool,
 `hue-helper`, with administrator rights. You type your password into the standard macOS dialog; Hue never sees
@@ -307,6 +341,11 @@ open build/Hue.app
 ```
 
 `ARCHS=native ./scripts/make-app.sh` builds only for your Mac. Set `SIGN_IDENTITY` to sign with a Developer ID.
+
+The first-run guide's images: `HUE_GUIDE_SHOT=/tmp/guide/en build/Hue.app/Contents/MacOS/Hue -AppleLanguages '(en)'`
+renders every page (and the states before and after each button) to PNG, then
+`python3 scripts/guide-gif.py /tmp/guide/en en docs/guide-en.gif` builds the GIF (needs Pillow; uses ffmpeg when
+installed).
 
 The DMG window (Hue, an arrow and the Applications link) is laid out in `scripts/dmg/settings.py`; its background is
 `Resources/dmg/background.svg`, rendered to `background.png` and `background@2x.png` with

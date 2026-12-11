@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hue のはじめての使い方</title>
+  <meta name="description" content="Hue を入れて、アプリのアイコンの色を変えるまで。ターミナルは使いません。">
+  <link rel="canonical" href="https://hina-kura49.github.io/hue/start.ja.html">
+  <link rel="alternate" hreflang="en" href="https://hina-kura49.github.io/hue/start.html">
+  <link rel="alternate" hreflang="ja" href="https://hina-kura49.github.io/hue/start.ja.html">
+  <meta name="theme-color" content="#6d4aff">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="30" height="30">Hue</a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">トップ</a>
+      <a href="start.html" hreflang="en" lang="en">English</a>
+      <a class="gh" href="https://github.com/hina-kura49/hue">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <h1>はじめての使い方</h1>
+        <p>ターミナルも、設定ファイルも使いません。ダウンロードして開き、出てくる案内のとおりに押すだけです。</p>
+      </div>
+      <figure class="shot tall">
+        <img src="assets/guide-ja.gif" alt="Hue の初回の案内：「次へ」→「アプリケーションに移す」→「システム設定を開く」→ ✓ が出る →（しなくてもよい）パスワードを省く →「はじめる」。" width="560" height="740">
+      </figure>
+      <ol class="steps start-steps">
+        <li><b>ダウンロードする。</b><a href="https://github.com/hina-kura49/hue/releases/latest">ダウンロードのページ</a>から Hue の <b>.dmg</b>（または .zip）を落として、開きます。</li>
+        <li><b>アプリケーションに入れる。</b>開いた窓で、<b>Hue</b> を <b>アプリケーション</b> のフォルダへドラッグします。忘れても大丈夫です。案内の <b>「アプリケーションに移す」</b> を押すと、Hue が自分で移ります。</li>
+        <li><b>Hue を開く。</b>アプリケーションの Hue をダブルクリックします。短い案内が出ます（Mac の言語で出ます）。</li>
+        <li><b>一度だけ許可する。</b><b>「システム設定を開く」</b> を押し、一覧の <b>Hue</b> のスイッチをオンにして、Hue に戻ります。Hue が自分で確かめて ✓ を出します。</li>
+        <li><b>（しなくてもよい）パスワードを省く。</b>システムのものになっているアプリは、変えるたびに Mac のパスワードを聞かれます。<b>「すべてのアプリの変更を許可…」</b> を押すと 1 回だけ聞かれ、そのあとは聞かれません。飛ばしてもかまいません。</li>
+        <li><b>使う。</b>上でテーマを選び、見本を確かめて、<b>「適用」</b> を押します。<b>「取り消す」</b> か <b>「すべて元に戻す」</b> で、いつでも元のアイコンに戻ります。</li>
+      </ol>
+      <figure class="shot tall">
+        <img src="assets/guide-permission-ja.png" alt="案内の許可のページ。絵の付いた 3 つの手順と「システム設定を開く」ボタン。" width="620" height="748" loading="lazy">
+      </figure>
+      <h2 class="start-h2">困ったとき</h2>
+      <ul class="steps">
+        <li>案内をもう一度見る：メニューの <b>「ヘルプ › 使い方ガイド…」</b>。</li>
+        <li>Dock のアイコンが古いまま：<b>「その他 › Dock を再起動」</b>。</li>
+        <li>システム設定で Hue をオンにしたのに変えられない：Hue を一度終了して、開き直します。</li>
+      </ul>
+      <details class="start-details"><summary>くわしく見る（開発者向け）</summary><p>権限・helper・コマンドラインの道具・自分でのビルドは、<a href="https://github.com/hina-kura49/hue#readme">README</a>（英語）にあります。</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Hue · MIT License · made by kura</span>
+    <a href="https://github.com/hina-kura49/hue">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>
