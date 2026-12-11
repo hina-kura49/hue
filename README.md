@@ -37,9 +37,10 @@ Hue doesn't bundle, download or require any Apple tools. Screenshots use fiction
 
 ## Download and open
 
-1. Download **Hue-1.1.0-macOS.zip** from [Releases](https://github.com/hina-kura49/hue/releases/latest) and unzip it.
-2. Move **Hue.app** to **Applications**.
-3. Double-click **Hue.app**. Hue is signed with a Developer ID and notarized by Apple, so it opens like any other
+1. Download **Hue-1.1.0-macOS.dmg** from [Releases](https://github.com/hina-kura49/hue/releases/latest) and open it.
+2. In the window that opens, drag **Hue** onto the **Applications** folder next to it, then eject the DMG.
+   (A **Hue-1.1.0-macOS.zip** with the same app is there too: unzip it and move Hue.app to Applications.)
+3. Open **Hue** from Applications. Hue is signed with a Developer ID and notarized by Apple, so it opens like any other
    app.
 4. Follow the three steps at the top of the window: pick a theme, check the previews (click an app to fine-tune
    it), then press **Apply to N apps** at the bottom right (⌘↩). The bar at the bottom shows what changed with an
@@ -300,11 +301,16 @@ Requires macOS 14+ and Xcode 16 / Swift 6 (Command Line Tools are enough; Xcode 
 swift build
 swift test
 ./scripts/make-app.sh          # universal build/Hue.app (with Hue.saver inside) + build/Hue-1.1.0-macOS.zip
+./scripts/make-dmg.sh          # build/Hue-1.1.0-macOS.dmg around that app (installs dmgbuild in a venv on first use)
 ./scripts/make-saver.sh        # just build/Hue.saver
 open build/Hue.app
 ```
 
 `ARCHS=native ./scripts/make-app.sh` builds only for your Mac. Set `SIGN_IDENTITY` to sign with a Developer ID.
+
+The DMG window (Hue, an arrow and the Applications link) is laid out in `scripts/dmg/settings.py`; its background is
+`Resources/dmg/background.svg`, rendered to `background.png` and `background@2x.png` with
+`swift scripts/dmg/render-background.swift Resources/dmg/background.svg Resources/dmg/background`.
 
 The app icon's source is the Icon Composer document `Resources/AppIcon.icon`. SwiftPM can't compile `.icon` files
 (that needs Xcode's `actool`), so the build ships the committed `Resources/AppIcon.icns`. After editing the icon in

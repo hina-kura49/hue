@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Background of the Hue DMG window. 660 x 432 points, the same as the window frame set in
+     scripts/dmg/settings.py. The title bar (about 30 points, depending on the macOS version) takes the top of the frame,
+     so the image always fills the whole content area; only its bottom strip goes unseen, so keep content above y = 395.
+     Hue.app sits at (165, 185) and the Applications link at (495, 185), with 128-point icons.
+     Re-render the images with: swift scripts/dmg/render-background.swift Resources/dmg/background.svg Resources/dmg/background -->
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="432" viewBox="0 0 660 432">
+  <defs>
+    <!-- A pastel sweep through the colors of Hue's color wheel, like light through tinted glass. -->
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbd3f1"/>
+      <stop offset="0.35" stop-color="#e3d6ff"/>
+      <stop offset="0.7" stop-color="#c9ecff"/>
+      <stop offset="1" stop-color="#c8f7de"/>
+    </linearGradient>
+    <radialGradient id="glowWarm" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb46b" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffb46b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6f8bff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#6f8bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.25"/>
+    </linearGradient>
+    <!-- The colors of Hue's color wheel, from the app to Applications. -->
+    <linearGradient id="wheel" x1="246" y1="0" x2="414" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d62cf2"/>
+      <stop offset="0.25" stop-color="#ff3d6e"/>
+      <stop offset="0.5" stop-color="#ff9d1c"/>
+      <stop offset="0.75" stop-color="#22c7d8"/>
+      <stop offset="1" stop-color="#3550ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="660" height="432" fill="url(#paper)"/>
+  <ellipse cx="610" cy="40" rx="240" ry="170" fill="url(#glowWarm)"/>
+  <ellipse cx="60" cy="380" rx="260" ry="180" fill="url(#glowCool)"/>
+  <!-- A frosted glass band behind the text -->
+  <rect x="120" y="296" width="420" height="78" rx="22" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.7"/>
+
+  <!-- Arrow from the app to Applications -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#ffffff" stroke-opacity="0.8" stroke-width="20">
+      <path d="M252 185 H400"/>
+      <path d="M376 160 L404 185 L376 210"/>
+    </g>
+    <g stroke="url(#wheel)" stroke-width="12">
+      <path d="M252 185 H400"/>
+      <path d="M376 160 L404 185 L376 210"/>
+    </g>
+  </g>
+
+  <g font-family="Hiragino Sans, Helvetica Neue, sans-serif" text-anchor="middle">
+    <text x="330" y="330" font-size="18" font-weight="700" fill="#22182f">Hue を Applications フォルダへドラッグ</text>
+    <text x="330" y="356" font-size="15" font-weight="600" fill="#3f3556">Drag Hue to the Applications folder</text>
+  </g>
+</svg>
