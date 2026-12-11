@@ -24,8 +24,12 @@ jobs:
         run: swift test
       - name: Build the universal app
         run: ./scripts/make-app.sh
+      - name: Build the DMG
+        run: ./scripts/make-dmg.sh
       - uses: actions/upload-artifact@v7
         with:
           name: Hue-app
-          path: build/Hue-*-macOS.zip*
+          path: |
+            build/Hue-*-macOS.dmg*
+            build/Hue-*-macOS.zip*
           retention-days: 7

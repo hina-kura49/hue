@@ -1,9 +1,12 @@
-# Builds the universal Hue.app and publishes it to a GitHub Release when a version tag is pushed.
+# Builds the universal Hue.app, wraps it in a DMG and a zip, and publishes both to a GitHub Release when a
+# version tag is pushed. The DMG is the download for people (open it, drag Hue to Applications); the zip stays
+# for links that already point at it (the product page) and for scripted installs.
 #
 #   git tag v1.0.0 && git push origin v1.0.0
 #
 # Without signing secrets the app is ad-hoc signed (not notarized), as before. When the secrets below are
-# set, the same job signs Hue.app with the Developer ID (hardened runtime), notarizes and staples it.
+# set, the same job signs Hue.app with the Developer ID (hardened runtime), notarizes and staples it, then
+# signs, notarizes and staples the DMG.
 # See docs/signing.md.
 #   MACOS_CERT_P12_BASE64, MACOS_CERT_PASSWORD, KEYCHAIN_PASSWORD           (signing)
 #   NOTARY_KEY_ID, NOTARY_ISSUER_ID, NOTARY_KEY_P8_BASE64                   (notarization)
@@ -69,10 +72,21 @@ jobs:
         run: |
           codesign -dv --verbose=2 build/Hue.app 2>&1 | grep -E "Authority|TeamIdentifier|Timestamp|flags" || true
           spctl -a -vv -t exec build/Hue.app || [ "$NOTARIZED" != true ]
+      # Hue on the left, an Applications link on the right, an arrow and "drag to Applications" in between.
+      # dmgbuild writes the Finder layout itself, so this needs no Finder or AppleScript on the runner.
+      - name: Build the DMG
+        env:
+          NOTARIZE: ${{ steps.mode.outputs.notarized == 'true' && '1' || '0' }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+          NOTARY_KEY_P8_BASE64: ${{ secrets.NOTARY_KEY_P8_BASE64 }}
+        run: ./scripts/make-dmg.sh
       - uses: actions/upload-artifact@v7
         with:
           name: release
-          path: build/Hue-*-macOS.zip*
+          path: |
+            build/Hue-*-macOS.dmg*
+            build/Hue-*-macOS.zip*
 
   publish:
     needs: build
@@ -91,12 +105,13 @@ jobs:
           GH_REPO: ${{ github.repository }}
           NOTARIZED: ${{ needs.build.outputs.notarized }}
         run: |
-          NOTES="Download **Hue-${GITHUB_REF_NAME#v}-macOS.zip**, unzip it and move Hue.app to Applications."
+          NOTES="Download **Hue-${GITHUB_REF_NAME#v}-macOS.dmg**, open it and drag Hue to the Applications folder."
           if [ "$NOTARIZED" = true ]; then
             NOTES="$NOTES Hue is signed with a Developer ID and notarized by Apple, so it opens normally."
           else
             NOTES="$NOTES Hue is not notarized: the first time, right-click Hue.app and choose Open (see the README)."
           fi
+          NOTES="$NOTES The .zip has the same app, for existing links and scripts."
           gh release create "$GITHUB_REF_NAME" dist/* \
             --title "Hue ${GITHUB_REF_NAME#v}" \
             --notes "$NOTES"

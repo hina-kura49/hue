@@ -27,6 +27,9 @@ If only the `NOTARY_*` secrets are missing, the app is signed but not notarized 
 3. With `NOTARIZE=1`, `scripts/signing/notarize.sh` submits the zip with `xcrun notarytool submit --wait`,
    then `xcrun stapler staple` staples Hue.app, `spctl -a -vv -t exec` must report
    `source=Notarized Developer ID`, and the stapled app is zipped again.
+4. `scripts/make-dmg.sh` wraps the stapled Hue.app in `Hue-<version>-macOS.dmg`, signs the DMG with
+   `codesign --timestamp`, notarizes it with the same `notarize.sh`, staples it, and checks it with
+   `spctl -a -vv -t open --context context:primary-signature` (`source=Notarized Developer ID`).
 
 ## Entitlements
 
@@ -40,6 +43,7 @@ for the administrator prompt (`NSAppleScript`'s `do shell script … with admini
 SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" ./scripts/make-app.sh
 # and to notarize too (reads NOTARY_KEY_ID, NOTARY_ISSUER_ID, NOTARY_KEY_P8_BASE64):
 SIGN_IDENTITY=… NOTARIZE=1 ./scripts/make-app.sh
+SIGN_IDENTITY=… NOTARIZE=1 ./scripts/make-dmg.sh   # the DMG around it
 ```
 
 ## Checking a release
@@ -48,4 +52,5 @@ SIGN_IDENTITY=… NOTARIZE=1 ./scripts/make-app.sh
 spctl -a -vv -t exec /Applications/Hue.app      # accepted, source=Notarized Developer ID
 xcrun stapler validate /Applications/Hue.app     # The validate action worked!
 codesign -dv --verbose=2 /Applications/Hue.app   # Authority=Developer ID Application: …, Runtime flag
+xcrun stapler validate Hue-<version>-macOS.dmg   # the DMG is stapled too
 ```
