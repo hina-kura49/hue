@@ -78,7 +78,7 @@ struct ContentView: View {
                     Button("Browse recipes…") { model.activeSheet = .recipes }
                     Button("Import recipe…") { model.importRecipeFile() }
                     Divider()
-                    Button("App Management permission…") { model.showOnboarding = true }
+                    Button("App Management permission…") { openGuide(.permission) }
                 } label: { Label("More", systemImage: "ellipsis.circle") }
                 .help("More actions")
                 Button { showInspector.toggle() } label: { Image(systemName: "sidebar.right") }
@@ -89,7 +89,13 @@ struct ContentView: View {
         .environment(\.hueAccent, WidgetTheme.named(model.activeThemeID).accent)
         .background(HueWindowBackground(themeID: model.activeThemeID))
         .background(TransparentWindow())
-        .sheet(isPresented: $model.showOnboarding) { OnboardingView().environmentObject(model) }
+        .onChange(of: model.showOnboarding) { _, show in
+            // macOS blocked Hue: open the guide on the permission page (unless it is already open on another page).
+            guard show else { return }
+            model.showOnboarding = false
+            if !GuideState.shared.isOpen { GuideState.shared.page = .permission }
+            openWindow(id: "guide")
+        }
         .sheet(item: $model.activeSheet) { sheet in
             Group {
                 switch sheet {
@@ -111,10 +117,26 @@ struct ContentView: View {
             if ProcessInfo.processInfo.environment["HUE_DEMO_WIDGETS_WINDOW"] != nil { openWindow(id: "widgets") }
             AppDelegate.openWindowByID = { [openWindow] id in openWindow(id: id) }
             if ProcessInfo.processInfo.environment["HUE_DEMO_LAUNCHER_WINDOW"] != nil { openWindow(id: "launcher") }
+            openGuideOnFirstLaunch()
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             model.didBecomeActive()
         }
+    }
+
+    /// Opens the first-run guide on `page` (it may have been closed, or open on another page).
+    private func openGuide(_ page: GuidePage) {
+        GuideState.shared.page = page
+        openWindow(id: "guide")
+    }
+
+    /// The guide opens by itself until it was finished or skipped once (or after "Move to Applications").
+    private func openGuideOnFirstLaunch() {
+        let env = ProcessInfo.processInfo.environment
+        if env["HUE_GUIDE_SHOT"] != nil { openWindow(id: "guide"); return }
+        let demo = env.keys.contains { $0.hasPrefix("HUE_DEMO_") || $0 == "HUE_APP_SHOT" || $0 == "HUE_SNAPSHOT" }
+        let resume = UserDefaults.standard.object(forKey: GuideKeys.resumePage) != nil
+        if !demo && (resume || !UserDefaults.standard.bool(forKey: GuideKeys.done)) { openWindow(id: "guide") }
     }
 
     /// Step 1: themes. The common themes are pills; Metal sits in "More".
@@ -238,7 +260,7 @@ struct ContentView: View {
                       unavailable: avail == .nothingChecked ? avail.hint : nil, help: avail.hint) {
                 switch avail {
                 case .ready: model.apply(Array(model.included))
-                case .needsAppManagement: model.showOnboarding = true
+                case .needsAppManagement: openGuide(.permission)
                 case .nothingChecked: break
                 }
             }
@@ -620,64 +642,6 @@ struct InspectorView: View {
                 s[keyPath: key] = RGBA(Double(ns.redComponent), Double(ns.greenComponent), Double(ns.blueComponent))
                 model.update(path, s)
             })
-    }
-}
-
-/// Explains App Management and sends the user to the right settings pane.
-struct OnboardingView: View {
-    @EnvironmentObject var model: AppModel
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 12) {
-                Image(systemName: "hand.raised.app.fill").font(.system(size: 40)).foregroundStyle(.purple)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Allow Hue to change your apps").font(.title2.bold())
-                    Text(statusLine).font(.callout).foregroundStyle(model.appManagement == .allowed ? .green : .secondary)
-                }
-            }
-            Text("macOS protects \(model.protectedCount) of your apps from being modified by other apps. To recolor their icons, turn Hue on under **App Management**.")
-                .fixedSize(horizontal: false, vertical: true)
-            VStack(alignment: .leading, spacing: 8) {
-                step(1, "Click **Open System Settings** below.")
-                step(2, "In **Privacy & Security › App Management**, turn on **Hue**. (Use **+** to add it if it is not listed.)")
-                step(3, "Come back to Hue. It checks again automatically.")
-            }
-            Text("Hue only writes each app's Finder icon. It never changes the app's code, and **Restore all** puts every icon back.")
-                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            HStack {
-                HueButton(L("Not now"), help: L("You can still change apps that aren't protected")) { model.dismissOnboarding() }
-                Spacer()
-                HueButton(L("Check again"), help: L("Hue also checks by itself when you come back")) { model.checkAppManagement() }
-                HueButton(L("Open System Settings"), kind: .prominent, help: L("Opens Privacy & Security › App Management")) {
-                    model.openAppManagementSettings()
-                }
-                .keyboardShortcut(.defaultAction)
-            }
-        }
-        .padding(24)
-        .glassSurface(cornerRadius: 24)
-        .padding(12)
-        .frame(width: 544)
-        .environment(\.hueAccent, WidgetTheme.named(model.activeThemeID).accent)
-        .background(HueWindowBackground(themeID: model.activeThemeID))
-        .presentationBackground(.clear)
-    }
-
-    private var statusLine: String {
-        switch model.appManagement {
-        case .allowed: L("Allowed. You are all set.")
-        case .denied: L("Currently blocked by macOS.")
-        case .unknown: L("Not checked yet.")
-        }
-    }
-
-    private func step(_ n: Int, _ text: LocalizedStringKey) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text(verbatim: "\(n)").font(.callout.bold()).frame(width: 22, height: 22)
-                .background(Circle().fill(Color.accentColor.opacity(0.18)))
-            Text(text).fixedSize(horizontal: false, vertical: true)
-        }
     }
 }
 
