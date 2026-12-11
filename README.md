@@ -37,9 +37,9 @@ Hue doesn't bundle, download or require any Apple tools. Screenshots use fiction
 
 ## Download and open
 
-1. Download **Hue-1.1.1-macOS.dmg** from [Releases](https://github.com/hina-kura49/hue/releases/latest) and open it.
+1. Download **Hue-1.2.0-macOS.dmg** from [Releases](https://github.com/hina-kura49/hue/releases/latest) and open it.
 2. In the window that opens, drag **Hue** onto the **Applications** folder next to it, then eject the DMG.
-   (A **Hue-1.1.1-macOS.zip** with the same app is there too: unzip it and move Hue.app to Applications.)
+   (A **Hue-1.2.0-macOS.zip** with the same app is there too: unzip it and move Hue.app to Applications.)
 3. Open **Hue** from Applications. Hue is signed with a Developer ID and notarized by Apple, so it opens like any other
    app. A short guide opens on the first launch (see [Getting started](#getting-started) below). Opened Hue from the
    DMG or Downloads by mistake? The guide's **Move to Applications** button copies it there and reopens it.
@@ -334,8 +334,8 @@ Requires macOS 14+ and Xcode 16 / Swift 6 (Command Line Tools are enough; Xcode 
 ```sh
 swift build
 swift test
-./scripts/make-app.sh          # universal build/Hue.app (with Hue.saver inside) + build/Hue-1.1.1-macOS.zip
-./scripts/make-dmg.sh          # build/Hue-1.1.1-macOS.dmg around that app (installs dmgbuild in a venv on first use)
+./scripts/make-app.sh          # universal build/Hue.app (with Hue.saver inside) + build/Hue-1.2.0-macOS.zip
+./scripts/make-dmg.sh          # build/Hue-1.2.0-macOS.dmg around that app (installs dmgbuild in a venv on first use)
 ./scripts/make-saver.sh        # just build/Hue.saver
 open build/Hue.app
 ```
