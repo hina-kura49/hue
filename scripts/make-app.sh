@@ -11,7 +11,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-VERSION="1.1.0"
+VERSION="1.1.1"
 BUILD_NUMBER="${BUILD_NUMBER:-1}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 ARCHS="${ARCHS:-universal}"
