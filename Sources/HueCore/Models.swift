@@ -3,7 +3,7 @@ import CoreGraphics
 
 public enum HueInfo {
     /// Keep in sync with VERSION in scripts/make-app.sh.
-    public static let version = "1.1.0"
+    public static let version = "1.1.1"
 }
 
 /// An sRGB color with components in 0...1.
